@@ -96,7 +96,7 @@ export default function Converter(props: ConverterProps): JSX.Element {
               step="any"
               value={inputString()}
               oninput={(e) => setInputString(e.currentTarget.value)}
-              class="w-full rounded-lg border border-slate-300 px-3 py-3 text-lg font-medium text-slate-900 shadow-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-200"
+              class="uc-field flex-1 w-full min-w-0 rounded-lg border border-slate-300 px-3 py-3 text-lg font-medium text-slate-900 shadow-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-200"
               placeholder="Enter value"
               aria-label="Value to convert"
             />
@@ -104,9 +104,9 @@ export default function Converter(props: ConverterProps): JSX.Element {
               aria-label="Convert from unit"
               value={fromId()}
               onchange={(e) => setFromId(e.currentTarget.value)}
-              class="w-full rounded-lg border border-slate-300 px-3 py-3 text-base shadow-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-200"
+              class="uc-field uc-select flex-1 w-full min-w-0 rounded-lg border border-slate-300 px-3 py-3 text-base shadow-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-200"
             >
-              <For each={local.units}>{(u) => <option value={u.id}>{labelFor(u)}</option>}</For>
+              <For each={local.units}>{(u) => <option value={u.id} selected={u.id === fromId()}>{labelFor(u)}</option>}</For>
             </select>
           </div>
         </div>
@@ -132,7 +132,7 @@ export default function Converter(props: ConverterProps): JSX.Element {
             <output
               id="uc-to"
               for="uc-from"
-              class="flex-1 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-3 text-lg font-semibold text-slate-900 shadow-inner"
+              class="uc-field uc-output flex-1 w-full min-w-0 overflow-x-auto rounded-lg border border-slate-200 bg-slate-50 px-3 py-3 text-lg font-semibold text-slate-900 shadow-inner"
               aria-live="polite"
             >
               {(() => {
@@ -146,9 +146,9 @@ export default function Converter(props: ConverterProps): JSX.Element {
               aria-label="Convert to unit"
               value={toId()}
               onchange={(e) => setToId(e.currentTarget.value)}
-              class="w-full rounded-lg border border-slate-300 px-3 py-3 text-base shadow-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-200"
+              class="uc-field uc-select flex-1 w-full min-w-0 rounded-lg border border-slate-300 px-3 py-3 text-base shadow-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-200"
             >
-              <For each={local.units}>{(u) => <option value={u.id}>{labelFor(u)}</option>}</For>
+              <For each={local.units}>{(u) => <option value={u.id} selected={u.id === toId()}>{labelFor(u)}</option>}</For>
             </select>
           </div>
         </div>
