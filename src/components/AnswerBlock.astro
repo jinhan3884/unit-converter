@@ -1,0 +1,12 @@
+---
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+---
+<section class="rounded-xl border border-brand-100 bg-brand-50 p-4 sm:p-5">
+  <h2 class="sr-only">Answer</h2>
+  <p class="text-base leading-relaxed text-slate-800 sm:text-lg">
+    {text}
+  </p>
+</section>

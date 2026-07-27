@@ -1,0 +1,19 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+const title = 'About — QConvert';
+const description = 'About QConvert — a fast, free, static unit conversion tool with exact SI conversion factors and engineering units.';
+---
+<BaseLayout title={title} description={description} canonical="https://qconvert.app/about">
+  <article class="container-page prose prose-slate max-w-none py-12">
+    <h1 class="text-2xl font-bold text-slate-900">About QConvert</h1>
+    <p class="mt-4">QConvert is a free, fast online tool for converting between metric, imperial, and engineering units. Built for accuracy and speed, every page uses internationally recognized conversion factors (SI / BIPM) and only a tiny converter widget loads on the client — everything else is static HTML.</p>
+    <h2 class="mt-8 text-lg font-semibold">What we cover</h2>
+    <ul class="mt-2 list-disc pl-6">
+      <li>Everyday units: length, mass, temperature, volume, area, speed</li>
+      <li>Engineering units: pressure/stress, force, torque, density, flow rate, power, energy</li>
+      <li>Exact factors; temperature uses proper offset formulas (Celsius ⇄ Fahrenheit, Kelvin, Rankine)</li>
+    </ul>
+    <h2 class="mt-8 text-lg font-semibold">Performance & privacy</h2>
+    <p class="mt-2">No accounts, no tracking cookies, no database. Pages render instantly and only the converter widget hydrates client-side.</p>
+  </article>
+</BaseLayout>

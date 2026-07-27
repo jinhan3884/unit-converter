@@ -1,0 +1,28 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  breadCrumbs?: Array<{ name: string; url: string }>;
+}
+
+const { title, description, canonical, breadCrumbs = [] } = Astro.props;
+---
+<BaseLayout title={title} description={description} canonical={canonical}>
+  <section class="container-page py-3">
+    <nav aria-label="Breadcrumb" class="text-xs text-slate-500">
+      <ol class="flex flex-wrap gap-1">
+        <li><a href="/" class="hover:text-brand-700">Home</a></li>
+        {breadCrumbs.map((c) => (
+          <li class="flex items-center gap-1">
+            <span class="text-slate-300">/</span>
+            <a href={c.url} class="hover:text-brand-700">{c.name}</a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  </section>
+  <slot />
+</BaseLayout>

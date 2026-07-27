@@ -1,0 +1,30 @@
+---
+import type { Unit } from '@/types/units';
+
+interface Props {
+  from: Unit;
+  to: Unit;
+  rows: Array<{ input: number; output: number }>;
+}
+
+const { from, to, rows } = Astro.props;
+import { formatNumber } from '@/lib/format';
+---
+<div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+  <table class="w-full border-collapse text-sm">
+    <thead>
+      <tr class="bg-slate-50 text-left">
+        <th scope="col" class="px-3 py-2 font-semibold text-slate-700">{from.name} ({from.symbol})</th>
+        <th scope="col" class="px-3 py-2 font-semibold text-slate-700">{to.name} ({to.symbol})</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr class="border-t border-slate-100">
+          <td class="px-3 py-2 tabular-nums">{formatNumber(r.input)}</td>
+          <td class="px-3 py-2 tabular-nums font-medium text-slate-900">{formatNumber(r.output)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

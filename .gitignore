@@ -1,0 +1,32 @@
+# build output
+dist/
+.output/
+
+# dependencies
+node_modules/
+
+# astro
+.astro/
+
+# dev server logs
+dev-server.out.log
+dev-server.err.log
+dev-server.pid
+
+# logs
+*.log
+npm-debug.log*
+
+# editor / os
+.DS_Store
+.vscode/
+.idea/
+Thumbs.db
+
+# env
+.env
+.env.*
+!.env.example
+
+# typescript
+*.tsbuildinfo

@@ -1,0 +1,114 @@
+---
+import type { CategoryId } from '@/types/units';
+import { categories, getUnits, unitIdToSlug, getUnit } from '@/data';
+import { buildPageContext } from '@/lib/pages';
+import { breadcrumb, faqPage, webApplication, schemaToString } from '@/lib/schema';
+import { formatNumber } from '@/lib/format';
+import ConversionLayout from '@/layouts/ConversionLayout.astro';
+import Converter from '@/components/Converter';
+import AnswerBlock from '@/components/AnswerBlock.astro';
+import QuickTable from '@/components/QuickTable.astro';
+import Formula from '@/components/Formula.astro';
+import HowTo from '@/components/HowTo.astro';
+import RelatedConversions from '@/components/RelatedConversions.astro';
+import FAQ from '@/components/FAQ.astro';
+
+export function getStaticPaths() {
+  const paths: Array<{ params: { category: string; pair: string }; props: any }> = [];
+  for (const cat of categories) {
+    const units = getUnits(cat.id);
+    for (const f of units) {
+      for (const t of units) {
+        if (f.id === t.id) continue;
+        const pairSlug = `${unitIdToSlug(cat.id, f.id)}-to-${unitIdToSlug(cat.id, t.id)}`;
+        paths.push({
+          params: { category: cat.slug, pair: pairSlug },
+          props: { category: cat.id, fromId: f.id, toId: t.id },
+        });
+      }
+    }
+  }
+  return paths;
+}
+
+interface Props {
+  category: CategoryId;
+  fromId: string;
+  toId: string;
+}
+const { category, fromId, toId } = Astro.props as Props;
+
+const ctx = buildPageContext(category, fromId, toId);
+const units = getUnits(category);
+
+const fromName = ctx.from.name;
+const toName = ctx.to.name;
+
+const title = `${ctx.from.name} to ${ctx.to.name} | Convert ${ctx.from.name} to ${ctx.to.name}`;
+const description = `Free online ${ctx.from.name.toLowerCase()} to ${ctx.to.name.toLowerCase()} converter. ${ctx.answer}`;
+
+const breadcrumbs = [
+  { name: ctx.categoryName, url: `/${ctx.categorySlug}` },
+  { name: `${ctx.from.name} to ${ctx.to.name}`, url: ctx.pairPath },
+];
+
+const breadcrumbSchema = breadcrumb(category, ctx.pairPath);
+const faqSchema = faqPage(ctx.faq);
+const webappSchema = webApplication(
+  ctx.pairPath,
+  `${ctx.from.name} to ${ctx.to.name} Converter`,
+  description,
+);
+
+const hr1 = `${fromName} to ${toName} Converter`;
+---
+<ConversionLayout title={title} description={description} canonical={ctx.canonical} breadCrumbs={breadcrumbs}>
+  <article class="container-page space-y-7 pb-16">
+    <header>
+      <h1 id="converter" class="text-2xl font-bold text-slate-900 sm:text-3xl">{hr1}</h1>
+      <p class="mt-2 text-slate-600">Convert {fromName} to {toName} instantly — live results with exact {category === 'temperature' ? 'temperature formulas' : 'conversion factors'}.</p>
+    </header>
+
+    <Converter
+      client:load
+      category={category}
+      units={units}
+      initialFrom={fromId}
+      initialTo={toId}
+      initialValue={1}
+    />
+
+    <AnswerBlock text={ctx.answer} />
+
+    <section>
+      <h2 class="mb-3 text-lg font-semibold text-slate-900">Quick Reference Table</h2>
+      <QuickTable from={ctx.from} to={ctx.to} rows={ctx.tableRows} />
+    </section>
+
+    <Formula formula={ctx.formula} from={`${ctx.from.name} (${ctx.from.symbol})`} to={`${ctx.to.name} (${ctx.to.symbol})`} />
+
+    <HowTo steps={ctx.steps} />
+
+    <section>
+      <h2 class="mb-3 text-lg font-semibold text-slate-900">Reverse Conversion</h2>
+      <p class="text-sm text-slate-700">
+        Need it the other direction? <a href={ctx.reversePath} class="text-brand-700 hover:underline">{ctx.to.name} to {ctx.from.name} conversion</a>.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="mb-3 text-lg font-semibold text-slate-900">All {ctx.categoryName} Conversions</h2>
+      <p class="text-sm text-slate-600">
+        See the full list of <a href={`/${ctx.categorySlug}`} class="text-brand-700 hover:underline">{ctx.categoryName} conversions</a>.
+      </p>
+    </section>
+
+    <RelatedConversions category={category} units={ctx.related.map((u) => u)} fromId={ctx.from.id} />
+
+    <FAQ items={ctx.faq} />
+  </article>
+
+  <script type="application/ld+json" set:html={schemaToString(breadcrumbSchema)} />
+  <script type="application/ld+json" set:html={schemaToString(faqSchema)} />
+  <script type="application/ld+json" set:html={schemaToString(webappSchema)} />
+</ConversionLayout>

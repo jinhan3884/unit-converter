@@ -1,0 +1,116 @@
+---
+import '@/styles/global.css';
+import type { CategoryId } from '@/types/units';
+import { categories } from '@/data';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  ogType = 'website',
+  noindex = false,
+} = Astro.props;
+
+const SITE_URL = 'https://qconvert.app';
+const canonicalUrl = canonical ?? new URL(Astro.url.pathname, SITE_URL).href;
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL + '/' },
+  ],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex,nofollow" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="QConvert" />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a href="#converter" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-brand-700 focus:shadow">Skip to converter</a>
+    <header class="border-b border-slate-200 bg-white">
+      <div class="container-page flex h-14 items-center justify-between">
+        <a href="/" class="flex items-center gap-2 text-base font-semibold text-brand-700">
+          <img src="/favicon.svg" alt="" width="22" height="22" />
+          QConvert
+        </a>
+        <nav class="hidden items-center gap-1 text-sm text-slate-600 sm:flex">
+          <a href="/" class="rounded px-2 py-1 hover:bg-slate-100">Home</a>
+          <div class="relative group">
+            <button class="rounded px-2 py-1 hover:bg-slate-100" type="button">Categories ▾</button>
+            <div class="invisible absolute right-0 top-full w-56 rounded-md border border-slate-200 bg-white p-2 opacity-0 shadow-lg transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+              {categories.map((c) => (
+                <a href={`/${c.slug}`} class="block rounded px-3 py-1.5 text-sm hover:bg-slate-100">{c.name}</a>
+              ))}
+            </div>
+          </div>
+          <a href="/about" class="rounded px-2 py-1 hover:bg-slate-100">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="border-t border-slate-200 bg-slate-50">
+      <div class="container-page py-8 text-sm text-slate-600">
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div>
+            <p class="font-semibold text-slate-800">QConvert</p>
+            <p class="mt-2">Fast, free online unit conversion — engineering units included.</p>
+          </div>
+          <div>
+            <p class="font-semibold text-slate-800">Categories</p>
+            <ul class="mt-2 grid grid-cols-2 gap-x-3 gap-y-1">
+              {categories.map((c) => (
+                <li><a href={`/${c.slug}`} class="hover:text-brand-700">{c.shortName}</a></li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p class="font-semibold text-slate-800">Site</p>
+            <ul class="mt-2 space-y-1">
+              <li><a href="/" class="hover:text-brand-700">Home</a></li>
+              <li><a href="/about" class="hover:text-brand-700">About</a></li>
+              <li><a href="/privacy" class="hover:text-brand-700">Privacy</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="mt-6 text-xs text-slate-500">© {new Date().getFullYear()} QConvert. Unit factors sourced from SI / international definitions.</p>
+      </div>
+    </footer>
+  </body>
+</html>
