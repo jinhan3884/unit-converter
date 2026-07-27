@@ -13,7 +13,8 @@ const { cat } = Astro.props as Props;
 
 const units = getUnits(cat.id);
 const isHigh = cat.depth === 'high' || cat.depth === 'medium';
-const popularPairs = units.slice(0, 6);
+const firstUnit = units[0];
+const popularPairs = units.filter((u) => u.id !== firstUnit.id).slice(0, 6);
 
 const title = `${cat.name} Converter | Convert ${cat.shortName} Units`;
 const description = cat.description;
@@ -30,10 +31,10 @@ const adjacent = categories
     <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {popularPairs.map((u) => (
         <a
-          href={`/${cat.slug}/${unitIdToSlug(cat.id, units[0].id)}-to-${unitIdToSlug(cat.id, u.id)}`}
+          href={`/${cat.slug}/${unitIdToSlug(cat.id, firstUnit.id)}-to-${unitIdToSlug(cat.id, u.id)}`}
           class="rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-brand-700 shadow-sm hover:bg-slate-50"
         >
-          {units[0].name} to {u.name}
+          {firstUnit.name} to {u.name}
         </a>
       ))}
     </div>
