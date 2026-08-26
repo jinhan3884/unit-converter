@@ -48,7 +48,7 @@ const title = `${ctx.from.name} to ${ctx.to.name} | Convert ${ctx.from.name} to 
 const description = `Free online ${ctx.from.name.toLowerCase()} to ${ctx.to.name.toLowerCase()} converter. ${ctx.answer}`;
 
 const breadcrumbs = [
-  { name: ctx.categoryName, url: `/${ctx.categorySlug}` },
+  { name: ctx.categoryName, url: `/${ctx.categorySlug}/` },
   { name: `${ctx.from.name} to ${ctx.to.name}`, url: ctx.pairPath },
 ];
 
@@ -99,7 +99,7 @@ const hr1 = `${fromName} to ${toName} Converter`;
     <section>
       <h2 class="mb-3 text-lg font-semibold text-slate-900">All {ctx.categoryName} Conversions</h2>
       <p class="text-sm text-slate-600">
-        See the full list of <a href={`/${ctx.categorySlug}`} class="text-brand-700 hover:underline">{ctx.categoryName} conversions</a>.
+        See the full list of <a href={`/${ctx.categorySlug}/`} class="text-brand-700 hover:underline">{ctx.categoryName} conversions</a>.
       </p>
     </section>
 

@@ -7,6 +7,7 @@ const SITE_URL = 'https://qconvert.app';
 
 export default defineConfig({
   site: SITE_URL,
+  trailingSlash: 'always',
   output: 'static',
   integrations: [
     solid({ clientOnly: false }),

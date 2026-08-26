@@ -59,7 +59,7 @@ export function buildPairSlug(category: CategoryId, fromId: string, toId: string
 }
 
 export function buildPairPath(category: CategoryId, pairSlug: string): string {
-  return `/${category}/${pairSlug}`;
+  return `/${category}/${pairSlug}/`;
 }
 
 /** Generate ConversionPageParams for all pairs of a category. */

@@ -19,21 +19,21 @@ for (const cat of categories) {
         categoryName: cat.shortName,
         fromName: f.name,
         toName: t.name,
-        url: `/${cat.slug}/${unitIdToSlug(cat.id, f.id)}-to-${unitIdToSlug(cat.id, t.id)}`,
+        url: `/${cat.slug}/${unitIdToSlug(cat.id, f.id)}-to-${unitIdToSlug(cat.id, t.id)}/`,
       });
     }
   }
 }
 
 const popular: Array<{ label: string; url: string }> = [
-  { label: 'cm to inches', url: '/length/cm-to-inches' },
-  { label: 'kg to lbs', url: '/mass/kg-to-lb' },
-  { label: 'kPa to psi', url: '/pressure/kpa-to-psi' },
-  { label: 'Celsius to Fahrenheit', url: '/temperature/celsius-to-fahrenheit' },
-  { label: 'mi to km', url: '/length/mi-to-km' },
-  { label: 'liters to gallons', url: '/volume/l-to-gal-us' },
-  { label: 'N·m to lbf·ft', url: '/torque/nm-to-lb-ft' },
-  { label: 'BTU to kWh', url: '/energy/btu-to-kwh' },
+  { label: 'cm to inches', url: '/length/cm-to-inches/' },
+  { label: 'kg to lbs', url: '/mass/kg-to-lb/' },
+  { label: 'kPa to psi', url: '/pressure/kpa-to-psi/' },
+  { label: 'Celsius to Fahrenheit', url: '/temperature/celsius-to-fahrenheit/' },
+  { label: 'mi to km', url: '/length/mi-to-km/' },
+  { label: 'liters to gallons', url: '/volume/l-to-gal-us/' },
+  { label: 'N·m to lbf·ft', url: '/torque/nm-to-lb-ft/' },
+  { label: 'BTU to kWh', url: '/energy/btu-to-kwh/' },
 ];
 
 const cards = [...categories].sort((a, b) => a.order - b.order);
@@ -62,7 +62,7 @@ const cards = [...categories].sort((a, b) => a.order - b.order);
     <p class="mt-1 text-slate-600">14 categories of conversions — collectingly exhaustive practical + engineering units.</p>
     <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {cards.map((c) => (
-        <a href={`/${c.slug}`} class="group rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-brand-300 hover:shadow-md">
+        <a href={`/${c.slug}/`} class="group rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-brand-300 hover:shadow-md">
           <h3 class="text-base font-semibold text-slate-900 group-hover:text-brand-700">{c.name}</h3>
           <p class="mt-1 text-sm text-slate-600">{c.description}</p>
         </a>

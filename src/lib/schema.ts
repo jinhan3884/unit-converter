@@ -8,7 +8,7 @@ export function breadcrumb(category: CategoryId, pairPath?: string) {
   const cat = categoryMap[category];
   const itemList: Array<{ name: string; url: string }> = [
     { name: 'Home', url: SITE_URL + '/' },
-    { name: cat.name, url: `${SITE_URL}/${cat.slug}` },
+    { name: cat.name, url: `${SITE_URL}/${cat.slug}/` },
   ];
   if (pairPath) itemList.push({ name: pairPath, url: SITE_URL + pairPath });
 
@@ -63,13 +63,13 @@ export function schemaToString(obj: unknown): string {
 
 /** Internal category-link URL helper used by astro templates. */
 export function categoryUrl(category: CategoryId): string {
-  return `/${category}`;
+  return `/${category}/`;
 }
 
 export function pairUrl(category: CategoryId, fromId: string, toId: string): string {
   const fromSlug = unitIdToSlug(category, fromId);
   const toSlug = unitIdToSlug(category, toId);
-  return `/${category}/${fromSlug}-to-${toSlug}`;
+  return `/${category}/${fromSlug}-to-${toSlug}/`;
 }
 
 export function categoryHref(u: Unit): string {
