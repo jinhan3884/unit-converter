@@ -15,6 +15,7 @@ export const GET: APIRoute = async () => {
         category: cat.id,
         id: unit.id,
         slug: unitIdToSlug(cat.id, unit.id),
+        reviewed: unit.content?.reviewed === true,
         published: isUnitPublished(unit),
         path: `/${cat.slug}/units/${unitIdToSlug(cat.id, unit.id)}/`,
       });
@@ -49,13 +50,23 @@ export const GET: APIRoute = async () => {
     path: `/guides/${entry.id}/`,
   }));
 
+  const pageEntries = await getCollection('pages');
+  const staticPages = pageEntries.map((entry) => ({
+    slug: entry.id,
+    reviewed: entry.data.reviewed === true,
+  }));
+
   return new Response(
     JSON.stringify({
       draft: isDraftBuild,
       categories: categories.map((c) => c.slug),
+      reviewedCategories: categories
+        .filter((c) => c.content?.reviewed === true)
+        .map((c) => c.slug),
       units,
       pairs,
       guides,
+      staticPages,
       legacyPairs,
     }),
     { headers: { 'content-type': 'application/json; charset=utf-8' } },

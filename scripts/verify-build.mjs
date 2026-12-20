@@ -36,6 +36,13 @@ const manifest = JSON.parse(readFileSync(manifestFile, 'utf8'));
 // Verify always removes the build-only manifest so it can never be deployed.
 rmSync(manifestFile, { force: true });
 
+const releaseConfigFile = path.join(ROOT, 'release.config.json');
+if (!existsSync(releaseConfigFile)) {
+  console.error('verify-build: release.config.json not found');
+  process.exit(1);
+}
+const releaseConfig = JSON.parse(readFileSync(releaseConfigFile, 'utf8'));
+
 const categorySlugs = new Set(manifest.categories);
 const unitByPath = new Map(manifest.units.map((u) => [u.path, u]));
 const pairByPath = new Map(manifest.pairs.map((p) => [p.path, p]));
@@ -437,6 +444,58 @@ console.log(`broken internal links: ${broken.length}`);
 const publishedLegacy = legacyPairs.filter((p) => pages.has(p.path)).length;
 console.log(`legacy pair coverage: ${legacyPairs.length} URLs (${publishedLegacy} published, ${redirectRowCount} _redirects)`);
 
+// ---------- content readiness gate ----------
+const strictMode = !DRAFT && !ALLOW_CONTENT_GAPS;
+const reviewedCategories = (manifest.reviewedCategories ?? []).length;
+const reviewedUnits = manifest.units.filter((u) => u.reviewed === true).length;
+const reviewedPairs = manifest.pairs.filter((p) => p.reviewed === true).length;
+const publishedGuides = manifest.guides.filter((g) => g.published === true).length;
+const requiredStatic = releaseConfig.requiredStaticPages ?? [];
+const staticChecks = requiredStatic.map((slug) => {
+  const meta = (manifest.staticPages ?? []).find((p) => p.slug === slug);
+  const page = pages.get(`/${slug}/`);
+  const chars = page ? mainText(page.raw).replace(/\s/g, '').length : 0;
+  return {
+    slug,
+    reviewed: meta?.reviewed === true,
+    chars,
+    ok: meta?.reviewed === true && Boolean(page) && chars >= 200,
+  };
+});
+const passedStatic = staticChecks.filter((s) => s.ok).length;
+const readinessRows = [
+  { label: 'minReviewedCategories', current: reviewedCategories, required: releaseConfig.minReviewedCategories },
+  { label: 'minPublishedUnits', current: reviewedUnits, required: releaseConfig.minPublishedUnits },
+  { label: 'minPublishedPairs', current: reviewedPairs, required: releaseConfig.minPublishedPairs },
+  { label: 'minPublishedGuides', current: publishedGuides, required: releaseConfig.minPublishedGuides },
+  { label: 'requiredStaticPages', current: passedStatic, required: requiredStatic.length },
+];
+for (const row of readinessRows) row.ok = row.current >= row.required;
+const readinessOk = readinessRows.every((r) => r.ok);
+
+console.log('');
+if (strictMode) {
+  if (readinessOk) {
+    console.log('READINESS PASS');
+  } else {
+    console.log('READINESS FAIL');
+    for (const row of readinessRows) {
+      console.log(`  ${row.label}: ${row.current}/${row.required}${row.ok ? ' (OK)' : ' (MISSING)'}`);
+    }
+    for (const s of staticChecks.filter((x) => !x.ok)) {
+      console.log(`  static ${s.slug}: reviewed=${s.reviewed} chars=${s.chars} (required: reviewed=true, chars>=200)`);
+    }
+  }
+} else {
+  console.log('READINESS (report only)');
+  for (const row of readinessRows) {
+    console.log(`  ${row.label}: ${row.current}/${row.required}${row.ok ? ' (OK)' : ' (MISSING)'}`);
+  }
+  for (const s of staticChecks.filter((x) => !x.ok)) {
+    console.log(`  static ${s.slug}: reviewed=${s.reviewed} chars=${s.chars} (required: reviewed=true, chars>=200)`);
+  }
+}
+
 if (contentGaps.length > 0) {
   console.log(`CONTENT GAPS (${ALLOW_CONTENT_GAPS ? 'reported, allowed' : 'FAILING'}): ${contentGaps.length}`);
   for (const g of contentGaps) console.log(`  GAP: ${g}`);
@@ -446,6 +505,6 @@ if (failures.length > 0) {
   for (const f of failures) console.log(`  FAIL: ${f}`);
 }
 // When ALLOW_CONTENT_GAPS=1 content issues are routed to contentGaps (not failures).
-const exitFail = failures.length > 0;
+const exitFail = failures.length > 0 || (strictMode && !readinessOk);
 console.log(exitFail ? 'RESULT: FAIL' : 'RESULT: PASS');
 process.exit(exitFail ? 1 : 0);

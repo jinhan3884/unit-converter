@@ -1,0 +1,65 @@
+{
+  "deg__rad": {
+    "context": "Degrees to radians is needed whenever angles go into trigonometric functions in code, spreadsheets, or physics formulas, which almost always expect radians.",
+    "example": {
+      "scenario": "A slope has an inclination of 30°; convert it to radians for a spreadsheet SIN function.",
+      "value": 30
+    },
+    "shortcut": "Multiply by π/180, about 0.017 45. Key values: 30° = π/6, 45° = π/4, 90° = π/2.",
+    "tableValues": [
+      1,
+      10,
+      15,
+      30,
+      45,
+      60,
+      90,
+      180,
+      270,
+      360
+    ],
+    "faq": [
+      {
+        "q": "Why do spreadsheets need radians?",
+        "a": "Functions such as SIN, COS, and TAN in Excel, Python, and JavaScript use radians. Use RADIANS() or multiply by π/180."
+      },
+      {
+        "q": "What is 1 degree in radians?",
+        "a": "π/180 ≈ 0.017 453 rad."
+      }
+    ],
+    "reviewed": false,
+    "pitfall": "Feeding degrees into SIN() gives wrong results; convert first."
+  },
+  "rad__deg": {
+    "context": "Radians to degrees is used to make results from calculations, code, and physics formulas readable as everyday angles.",
+    "example": {
+      "scenario": "A calculation returns a friction angle of 0.6 rad; express it in degrees.",
+      "value": 0.6
+    },
+    "shortcut": "Multiply by 180/π, about 57.3.",
+    "tableValues": [
+      0.01,
+      0.1,
+      0.5,
+      0.6,
+      1,
+      1.5708,
+      2,
+      3.1416,
+      4.7124,
+      6.2832
+    ],
+    "faq": [
+      {
+        "q": "What is 1 radian in degrees?",
+        "a": "57.2958°."
+      },
+      {
+        "q": "How many radians in a full circle?",
+        "a": "2π, about 6.283."
+      }
+    ],
+    "reviewed": false
+  }
+}

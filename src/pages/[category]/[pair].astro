@@ -7,7 +7,7 @@ import { isDraftBuild } from '@/lib/buildMode';
 import { buildPageContext } from '@/lib/pages';
 import { convert, convertTemperature, isTemperatureCategory } from '@/lib/convert';
 import { breadcrumbSchema, faqPage, pairUrl, webApplication, type BreadcrumbItem } from '@/lib/schema';
-import { formatNumber } from '@/lib/format';
+import { formatFactor, formatNumber } from '@/lib/format';
 import ConversionLayout from '@/layouts/ConversionLayout.astro';
 import Converter from '@/components/Converter';
 import AnswerBlock from '@/components/AnswerBlock.astro';
@@ -60,11 +60,19 @@ const faqItems = featured?.faq && featured.faq.length > 0 ? featured.faq : ctx.f
 const hasAuthoredFaq = Boolean(featured?.faq && featured.faq.length > 0);
 
 const workedExample = featured?.example
-  ? {
-      scenario: featured.example.scenario,
-      value: featured.example.value,
-      result: convertValue(featured.example.value),
-    }
+  ? (() => {
+      const value = featured.example!.value;
+      const result = convertValue(value);
+      const equation = isTemp
+        ? ctx.formula
+        : `${formatNumber(value)} ${ctx.from.symbol} × ${formatFactor(ctx.factor ?? 1)} = ${formatNumber(result)} ${ctx.to.symbol}`;
+      return {
+        scenario: featured.example!.scenario,
+        value,
+        result,
+        equation,
+      };
+    })()
   : null;
 
 const unitName = (id: string): string => unitMap[id]?.name ?? id;
@@ -128,9 +136,20 @@ const hr1 = `${fromName} to ${toName} Converter`;
       <section>
         <h2 class="mb-2 text-lg font-semibold text-slate-900">Worked Example</h2>
         {workedExample.scenario && <p class="text-sm text-slate-700">{workedExample.scenario}</p>}
-        <p class="mt-2 text-sm font-medium text-slate-800">
-          {formatNumber(workedExample.value)} {ctx.from.symbol} = {formatNumber(workedExample.result)} {ctx.to.symbol}
-        </p>
+        <dl class="mt-3 space-y-1 text-sm">
+          <div class="flex gap-2">
+            <dt class="font-medium text-slate-600">Input:</dt>
+            <dd class="text-slate-800">{formatNumber(workedExample.value)} {ctx.from.symbol}</dd>
+          </div>
+          <div class="flex gap-2">
+            <dt class="font-medium text-slate-600">Result:</dt>
+            <dd class="font-semibold text-slate-900">{formatNumber(workedExample.result)} {ctx.to.symbol}</dd>
+          </div>
+          <div class="flex gap-2">
+            <dt class="font-medium text-slate-600">Calculation:</dt>
+            <dd class="text-slate-800">{workedExample.equation}</dd>
+          </div>
+        </dl>
       </section>
     )}
 
@@ -143,7 +162,7 @@ const hr1 = `${fromName} to ${toName} Converter`;
 
     {featured?.pitfall && (
       <section>
-        <h2 class="mb-2 text-lg font-semibold text-slate-900">Watch Out</h2>
+        <h2 class="mb-2 text-lg font-semibold text-slate-900">Watch out</h2>
         <p class="text-sm text-slate-700">{featured.pitfall}</p>
       </section>
     )}

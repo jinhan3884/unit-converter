@@ -1,0 +1,7 @@
+{
+  "minReviewedCategories": 14,
+  "minPublishedUnits": 60,
+  "minPublishedPairs": 60,
+  "minPublishedGuides": 10,
+  "requiredStaticPages": ["about", "contact", "privacy", "terms", "disclaimer", "sources"]
+}

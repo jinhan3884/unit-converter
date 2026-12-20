@@ -1,0 +1,188 @@
+{
+  "knm3__lbft3": {
+    "context": "kN/m³ to pcf (lb/ft³) is used to report soil, rock, and concrete unit weights from SI geotechnical work to US clients and codes.",
+    "example": {
+      "scenario": "A clay layer has a total unit weight of 18 kN/m³; express it in pcf.",
+      "value": 18
+    },
+    "shortcut": "Multiply by 6.37.",
+    "tableValues": [
+      1,
+      9.81,
+      10,
+      15,
+      16,
+      18,
+      19,
+      20,
+      22,
+      24
+    ],
+    "faq": [
+      {
+        "q": "What is 9.81 kN/m³ in pcf?",
+        "a": "62.45 pcf, the unit weight of water."
+      },
+      {
+        "q": "Is pcf density or unit weight?",
+        "a": "In US geotechnical practice, pcf usually means unit weight (pound-force per cubic foot)."
+      }
+    ],
+    "reviewed": false
+  },
+  "lbft3__knm3": {
+    "context": "pcf to kN/m³ is used to convert US soil and material unit weights into SI units for design calculations.",
+    "example": {
+      "scenario": "A US boring log gives a moist unit weight of 120 pcf; express it in kN/m³.",
+      "value": 120
+    },
+    "shortcut": "Divide by 6.37, or multiply by 0.157.",
+    "tableValues": [
+      1,
+      50,
+      62.4,
+      90,
+      100,
+      110,
+      120,
+      125,
+      130,
+      150
+    ],
+    "faq": [
+      {
+        "q": "What is 150 pcf in kN/m³?",
+        "a": "23.56 kN/m³, a typical unit weight for normal-weight concrete."
+      },
+      {
+        "q": "What is the unit weight of water in pcf?",
+        "a": "About 62.4 pcf."
+      }
+    ],
+    "reviewed": false
+  },
+  "kgm3__lbft3": {
+    "context": "kg/m³ to lb/ft³ is used to convert material densities for US specifications, shipping calculations, and engineering data sheets.",
+    "example": {
+      "scenario": "A concrete mix has a density of 2 400 kg/m³; express it in lb/ft³.",
+      "value": 2400
+    },
+    "shortcut": "Divide by 16 for a quick estimate (exact 16.018).",
+    "tableValues": [
+      1,
+      100,
+      500,
+      1000,
+      1500,
+      1800,
+      2000,
+      2400,
+      2700,
+      7850
+    ],
+    "faq": [
+      {
+        "q": "What is the density of water in lb/ft³?",
+        "a": "About 62.43 lb/ft³ (1 000 kg/m³)."
+      },
+      {
+        "q": "What is the density of steel in lb/ft³?",
+        "a": "About 490 lb/ft³ (7 850 kg/m³)."
+      }
+    ],
+    "reviewed": false
+  },
+  "lbft3__kgm3": {
+    "context": "lb/ft³ to kg/m³ is used to convert US material densities, aggregate and soil data, and supplier data sheets into SI units.",
+    "example": {
+      "scenario": "Dry sand from a US supplier is listed at 100 lb/ft³; find its density in kg/m³.",
+      "value": 100
+    },
+    "shortcut": "Multiply by 16 for a quick estimate.",
+    "tableValues": [
+      1,
+      10,
+      30,
+      62.4,
+      90,
+      100,
+      110,
+      120,
+      150,
+      490
+    ],
+    "faq": [
+      {
+        "q": "How many kg/m³ is 1 lb/ft³?",
+        "a": "16.0185 kg/m³."
+      },
+      {
+        "q": "Is the result a density or a unit weight?",
+        "a": "The conversion treats lb/ft³ as mass per volume, so the result is a density in kg/m³."
+      }
+    ],
+    "reviewed": false
+  },
+  "knm3__tfm3": {
+    "context": "kN/m³ to tf/m³ is used to compare SI unit weights with older Korean and Japanese geotechnical reports that give soil unit weights in tf/m³.",
+    "example": {
+      "scenario": "A design uses a saturated unit weight of 19 kN/m³; express it in tf/m³.",
+      "value": 19
+    },
+    "shortcut": "Divide by 10 for a quick estimate (2% low). Exact: ÷ 9.806 65.",
+    "tableValues": [
+      1,
+      9.81,
+      10,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      24
+    ],
+    "faq": [
+      {
+        "q": "What is 18 kN/m³ in tf/m³?",
+        "a": "1.835 tf/m³."
+      },
+      {
+        "q": "Is 1 tf/m³ the same as 1 t/m³?",
+        "a": "As a unit weight under standard gravity, yes: 1 tf/m³ corresponds to a density of 1 t/m³."
+      }
+    ],
+    "reviewed": false
+  },
+  "tfm3__knm3": {
+    "context": "tf/m³ to kN/m³ is used to convert soil and concrete unit weights from older reports into SI units for modern design.",
+    "example": {
+      "scenario": "An older report gives a soil unit weight of 1.8 tf/m³; express it in kN/m³.",
+      "value": 1.8
+    },
+    "shortcut": "Multiply by 10 for a quick estimate (2% high). Exact: × 9.806 65.",
+    "tableValues": [
+      1,
+      1.5,
+      1.6,
+      1.7,
+      1.8,
+      1.9,
+      2,
+      2.1,
+      2.3,
+      2.5
+    ],
+    "faq": [
+      {
+        "q": "What is 1 tf/m³ in kN/m³?",
+        "a": "Exactly 9.806 65 kN/m³."
+      },
+      {
+        "q": "Why do older reports use tf/m³?",
+        "a": "Metric technical units were standard in Korean and Japanese geotechnical practice before SI adoption."
+      }
+    ],
+    "reviewed": false
+  }
+}

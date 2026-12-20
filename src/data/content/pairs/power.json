@@ -1,0 +1,127 @@
+{
+  "kw__hp-mech": {
+    "context": "kW to hp is used to compare engine and motor ratings between metric specifications and US or UK horsepower figures.",
+    "example": {
+      "scenario": "A car engine is rated at 110 kW; express its power in mechanical horsepower.",
+      "value": 110
+    },
+    "shortcut": "Multiply by 1.34.",
+    "tableValues": [
+      1,
+      5,
+      10,
+      50,
+      75,
+      100,
+      110,
+      150,
+      250,
+      1000
+    ],
+    "faq": [
+      {
+        "q": "How many hp is 100 kW?",
+        "a": "134.10 hp (mechanical); 135.96 PS (metric)."
+      },
+      {
+        "q": "Is hp the same as PS?",
+        "a": "No. PS (metric horsepower) is 735.5 W, about 1.4% less than mechanical horsepower."
+      }
+    ],
+    "reviewed": false,
+    "pitfall": "European and Asian car specs often use PS, which is not the same as hp."
+  },
+  "hp-mech__kw": {
+    "context": "hp to kW is used to convert US and UK engine, pump, compressor, and motor ratings into SI units for specifications and calculations.",
+    "example": {
+      "scenario": "A boat engine is rated at 250 hp; express its power in kilowatts.",
+      "value": 250
+    },
+    "shortcut": "Multiply by 0.75 (exact 0.7457).",
+    "tableValues": [
+      1,
+      5,
+      10,
+      50,
+      100,
+      150,
+      200,
+      250,
+      500,
+      1000
+    ],
+    "faq": [
+      {
+        "q": "How many kW is 1 hp?",
+        "a": "0.74570 kW (mechanical horsepower)."
+      },
+      {
+        "q": "What horsepower is used for electric motors?",
+        "a": "Electric horsepower, exactly 746 W, almost the same as mechanical horsepower."
+      }
+    ],
+    "reviewed": false
+  },
+  "btuh__w": {
+    "context": "BTU/h to watts is used to convert air conditioner, furnace, and heat pump capacities from US ratings into SI units.",
+    "example": {
+      "scenario": "An air conditioner is rated at 12 000 BTU/h; express the capacity in watts.",
+      "value": 12000
+    },
+    "shortcut": "Multiply by 0.293, or divide by 3.41.",
+    "tableValues": [
+      1000,
+      5000,
+      9000,
+      12000,
+      18000,
+      24000,
+      36000,
+      48000,
+      60000,
+      100000
+    ],
+    "faq": [
+      {
+        "q": "How many watts is 12 000 BTU/h?",
+        "a": "3517 W, which is one ton of refrigeration."
+      },
+      {
+        "q": "Is BTU/h the same as BTU?",
+        "a": "No. BTU/h is power; BTU is energy."
+      }
+    ],
+    "reviewed": false
+  },
+  "w__btuh": {
+    "context": "Watts to BTU/h is used to express heating and cooling capacities or electrical heat output in US HVAC units.",
+    "example": {
+      "scenario": "A server rack dissipates 5 000 W of heat; express the cooling load in BTU/h.",
+      "value": 5000
+    },
+    "shortcut": "Multiply by 3.41.",
+    "tableValues": [
+      1,
+      100,
+      500,
+      1000,
+      2000,
+      3517,
+      5000,
+      10000,
+      50000,
+      100000
+    ],
+    "faq": [
+      {
+        "q": "How many BTU/h is 1 kW?",
+        "a": "3412.1 BTU/h."
+      },
+      {
+        "q": "Why convert equipment watts to BTU/h?",
+        "a": "Almost all electrical power used by equipment ends up as heat, which the cooling system must remove."
+      }
+    ],
+    "reviewed": false
+  }
+}
