@@ -68,16 +68,6 @@ function urlForFile(file) {
   return `/${rel}`;
 }
 
-function isRedirectStub(raw) {
-  return (
-    /<meta\b[^>]*http-equiv=["']refresh["'][^>]*content=["']0;\s*url=\/[^"']+["']/i.test(raw) &&
-    /<meta\b[^>]*name=["']robots["'][^>]*content=["']noindex["']/i.test(raw) &&
-    !/<script\b/i.test(raw) &&
-    !/<header\b/i.test(raw) &&
-    !/adsbygoogle/i.test(raw)
-  );
-}
-
 function typeForUrl(url) {
   if (url === '/') return 'home';
   if (url === '/404.html') return '404';
@@ -94,15 +84,10 @@ function typeForUrl(url) {
 
 const htmlFiles = existsSync(DIST) ? walk(DIST) : [];
 const pages = new Map();
-const stubs = new Map();
 for (const file of htmlFiles) {
   const url = urlForFile(file);
   const raw = readFileSync(file, 'utf8');
-  if (isRedirectStub(raw)) {
-    stubs.set(url, { url, file, raw });
-  } else {
-    pages.set(url, { url, file, raw, type: typeForUrl(url) });
-  }
+  pages.set(url, { url, file, raw, type: typeForUrl(url) });
 }
 
 // ---------- helpers ----------
@@ -217,49 +202,64 @@ function countBreadcrumbLd(html) {
   return count;
 }
 
-// ---------- redirect stubs & legacy coverage ----------
+// ---------- Cloudflare Pages _redirects & legacy coverage ----------
 const legacyPairs = manifest.legacyPairs ?? [];
 if (legacyPairs.length === 0) fail('manifest legacyPairs is empty');
-const sitemapFile = path.join(DIST, 'sitemap-0.xml');
-const sitemapLocs = existsSync(sitemapFile)
-  ? new Set((readFileSync(sitemapFile, 'utf8').match(/<loc>.*?<\/loc>/g) ?? []).map((x) => x.replace(/<\/?loc>/g, '')))
-  : new Set();
 
-for (const pair of legacyPairs) {
-  const target = `/${pair.category}/`;
-  const stub = stubs.get(pair.path);
-  if (stub) {
-    const refresh = /<meta\b[^>]*http-equiv=["']refresh["'][^>]*content=["']0;\s*url=([^"']+)["']/i.exec(stub.raw);
-    const robots = /<meta\b[^>]*name=["']robots["'][^>]*content=["']([^"']+)["']/i.exec(stub.raw);
-    const canonicalTags = extractTags(stub.raw, 'link').filter((t) => /\brel\s*=\s*["']canonical["']/i.test(t));
-    const canonicalHref = canonicalTags.length > 0 ? extractAttr(canonicalTags[0], 'href') : null;
-    if (!refresh || refresh[1].trim() !== target) {
-      fail(`${pair.path}: redirect stub meta refresh target invalid (expected ${target})`);
+const redirectsFile = path.join(DIST, '_redirects');
+const redirectSources = new Map();
+if (!existsSync(redirectsFile)) {
+  fail('dist/_redirects is missing');
+} else {
+  const lines = readFileSync(redirectsFile, 'utf8').split(/\r?\n/);
+  lines.forEach((line, idx) => {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) return;
+    const parts = trimmed.split(/\s+/);
+    if (parts.length < 3) {
+      fail(`_redirects line ${idx + 1}: invalid format`);
+      return;
     }
-    if (!robots || !/\bnoindex\b/i.test(robots[1])) {
-      fail(`${pair.path}: redirect stub missing robots noindex`);
+    const [source, target, status] = parts;
+    if (redirectSources.has(source)) {
+      fail(`_redirects: duplicate source ${source}`);
     }
-    if (canonicalHref !== `${SITE}${target}`) {
-      fail(`${pair.path}: redirect stub canonical ${canonicalHref} != ${SITE}${target}`);
-    }
-    const bodyLinks = extractTags(stub.raw, 'a').map((t) => extractAttr(t, 'href'));
-    if (!bodyLinks.includes(target)) {
-      fail(`${pair.path}: redirect stub body link missing ${target}`);
-    }
-    if (sitemapLocs.has(`${SITE}${pair.path}`)) {
-      fail(`${pair.path}: redirect stub must be excluded from sitemap`);
-    }
-    if (/adsbygoogle/i.test(stub.raw) || /<header\b/i.test(stub.raw)) {
-      fail(`${pair.path}: redirect stub contains layout/AdSense markup`);
-    }
-  } else if (pages.has(pair.path)) {
-    // Actual published page (gating checks cover reviewed status).
-  } else {
-    fail(`${pair.path}: legacy conversion URL missing (no actual page or redirect stub)`);
+    redirectSources.set(source, { target, status });
+  });
+}
+const redirectRowCount = redirectSources.size;
+if (redirectRowCount > 2000) {
+  fail(`_redirects rows ${redirectRowCount} exceeds limit 2000`);
+}
+
+const legacyPathSet = new Set(legacyPairs.map((p) => p.path));
+for (const [source, row] of redirectSources) {
+  if (pages.has(source)) {
+    fail(`_redirects source conflicts with published page: ${source}`);
+  }
+  if (!legacyPathSet.has(source)) {
+    fail(`_redirects source is not a legacy conversion URL: ${source}`);
+  }
+  const seg = source.split('/').filter(Boolean);
+  if (seg.length === 2 && row.target !== `/${seg[0]}/`) {
+    fail(`_redirects target invalid for ${source}: ${row.target}`);
+  }
+  if (row.status !== '301') {
+    fail(`_redirects status invalid for ${source}: ${row.status}`);
   }
 }
 
-// ---------- checks on real pages (stubs excluded) ----------
+for (const pair of legacyPairs) {
+  const isPublished = pages.has(pair.path);
+  const hasRedirect = redirectSources.has(pair.path);
+  if (isPublished && hasRedirect) {
+    fail(`${pair.path}: both published page and _redirects row`);
+  } else if (!isPublished && !hasRedirect) {
+    fail(`${pair.path}: legacy URL has neither published page nor _redirects row`);
+  }
+}
+
+// ---------- checks on real pages ----------
 const placeholderPatterns = [
   { label: 'TODO|lorem|PLACEHOLDER|undefined|null', re: /\b(TODO|lorem|PLACEHOLDER|undefined|null)\b/i },
   { label: '[[', re: /\[\[/ },
@@ -357,6 +357,7 @@ for (const page of pages.values()) {
     else internalRefCount.assets++;
     const target = fileForPath(p);
     if (!target) {
+      if (redirectSources.has(p)) continue; // 301 handled by _redirects
       broken.push(`${page.url} -> ${ref.href}`);
       continue;
     }
@@ -370,7 +371,7 @@ if (broken.length > 0) {
   for (const b of broken.slice(0, 20)) fail(`  broken: ${b}`);
 }
 
-// 7. BFS click depth from home (real pages only; stubs excluded)
+// 7. BFS click depth from home (real pages only)
 const depth = new Map([['/', 0]]);
 const queue = ['/'];
 while (queue.length > 0) {
@@ -424,7 +425,7 @@ const ratio = narrativeCount > 0 ? (templateCount / narrativeCount).toFixed(2) :
 console.log('=== QConvert build verification ===');
 console.log(`mode: ${manifest.draft ? 'draft' : 'production'}${ALLOW_CONTENT_GAPS ? ' (allow-content-gaps)' : ''}`);
 console.log(`pages total: ${pages.size}`);
-console.log(`redirect-stub: ${stubs.size}`);
+console.log(`_redirects rows: ${redirectRowCount}`);
 console.log('page types:');
 for (const [k, v] of Object.entries(typeCounts)) console.log(`  ${k}: ${v}`);
 console.log(`template pages (pair): ${templateCount}`);
@@ -434,7 +435,7 @@ console.log(`click depth distribution (indexable): 0=${depthDist[0]} 1=${depthDi
 console.log(`internal references checked: anchors=${internalRefCount.anchors} assets=${internalRefCount.assets}`);
 console.log(`broken internal links: ${broken.length}`);
 const publishedLegacy = legacyPairs.filter((p) => pages.has(p.path)).length;
-console.log(`legacy pair coverage: ${legacyPairs.length} URLs (${publishedLegacy} published, ${stubs.size} redirect-stub)`);
+console.log(`legacy pair coverage: ${legacyPairs.length} URLs (${publishedLegacy} published, ${redirectRowCount} _redirects)`);
 
 if (contentGaps.length > 0) {
   console.log(`CONTENT GAPS (${ALLOW_CONTENT_GAPS ? 'reported, allowed' : 'FAILING'}): ${contentGaps.length}`);

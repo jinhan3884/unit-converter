@@ -2,8 +2,6 @@
 dist/
 .output/
 
-# generated redirect CSV
-scripts/cloudflare-bulk-redirects.csv
 
 # dependencies
 node_modules/

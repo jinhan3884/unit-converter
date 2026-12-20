@@ -1,27 +1,44 @@
-name: Deploy to GitHub Pages
+name: Deploy to Cloudflare Pages
 
 on:
   push:
-    branches: [ master ]
+    branches: [master]
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Build and verify only (skip Cloudflare Pages deploy)"
+        type: boolean
+        default: true
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: "pages"
+  group: deploy-cloudflare-pages
   cancel-in-progress: false
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Install, build, and upload your site
-        uses: withastro/action@v3
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build (strict)
+        env:
+          QCONVERT_ALLOW_GAPS: ""
+          QCONVERT_DRAFT: ""
+        run: npm run build
+
       - name: Reject draft build artifacts
         run: |
           if [ -e dist/DRAFT_BUILD ]; then
@@ -29,13 +46,24 @@ jobs:
             exit 1
           fi
 
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Validate _redirects
+        run: |
+          if [ ! -f dist/_redirects ]; then
+            echo "::error::dist/_redirects is missing."
+            exit 1
+          fi
+          count=$(awk 'NF && $1 !~ /^#/' dist/_redirects | wc -l)
+          echo "_redirects rows: $count"
+          if [ "$count" -gt 2000 ]; then
+            echo "::error::dist/_redirects has $count rows (limit 2000)."
+            exit 1
+          fi
+
+      - name: Deploy to Cloudflare Pages
+        if: ${{ github.event_name != 'workflow_dispatch' || !inputs.dry_run }}
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4.40.0"
+          command: pages deploy dist --project-name=qconvert-app --branch=master

@@ -1,26 +1,7 @@
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-
-const SITE = 'https://qconvert.app';
-
-function stubHtml(category) {
-  return `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta http-equiv="refresh" content="0; url=/${category}/">
-<link rel="canonical" href="${SITE}/${category}/">
-<meta name="robots" content="noindex">
-<title>Redirecting to ${category} conversions</title>
-</head>
-<body>
-<p><a href="/${category}/">Continue to ${category} conversions</a></p>
-</body>
-</html>
-`;
-}
 
 export function qconvertBuildGate() {
   return {
@@ -51,37 +32,25 @@ export function qconvertBuildGate() {
         }
         const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
 
-        // Generate minimal redirect stubs for every legacy pair URL that was not
-        // published as a real page in this build (includes unreviewed featured pairs).
-        const legacyStatus = [];
+        // Cloudflare Pages native redirects: every legacy pair URL that was not
+        // published as a real page in this build redirects 301 to its category hub.
+        // Trailing-slash URLs only: adding slashless variants would exceed the 2,000-row limit.
+        const redirectLines = [];
         for (const pair of manifest.legacyPairs ?? []) {
           const rel = pair.path.replace(/^\/+/, '');
           const file = path.join(distDir, rel, 'index.html');
-          if (existsSync(file)) {
-            legacyStatus.push({ path: pair.path, category: pair.category, status: 'published' });
-          } else {
-            mkdirSync(path.dirname(file), { recursive: true });
-            writeFileSync(file, stubHtml(pair.category), 'utf8');
-            legacyStatus.push({ path: pair.path, category: pair.category, status: 'stub' });
+          if (!existsSync(file)) {
+            redirectLines.push(`${pair.path} /${pair.category}/ 301`);
           }
         }
-
-        // Persist actual publish state outside dist for optional CSV generation
-        // (scripts/gen-redirects.mjs) after verify deletes dist/verify-manifest.json.
-        const buildManifest = {
-          generatedAt: new Date().toISOString(),
-          draft,
-          legacyPairs: legacyStatus,
-          publishedPairs: legacyStatus.filter((p) => p.status === 'published').length,
-          stubPairs: legacyStatus.filter((p) => p.status === 'stub').length,
-        };
-        const cacheDir = path.join(root, '.astro');
-        mkdirSync(cacheDir, { recursive: true });
         writeFileSync(
-          path.join(cacheDir, 'qconvert-build-manifest.json'),
-          JSON.stringify(buildManifest, null, 2),
+          path.join(distDir, '_redirects'),
+          redirectLines.length > 0 ? `${redirectLines.join('\n')}\n` : '',
           'utf8',
         );
+
+        // Clean up any legacy manifest from earlier local builds.
+        rmSync(path.join(root, '.astro/qconvert-build-manifest.json'), { force: true });
 
         // Run verification inside astro build so `astro build` alone is gated.
         const verifyScript = path.join(root, 'scripts/verify-build.mjs');
