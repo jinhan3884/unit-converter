@@ -1,0 +1,114 @@
+{
+  "kpa": {
+    "definition": "The kilopascal (kPa) is one thousand pascals: 1 kPa = 1 000 Pa = 1 kN/m². The pascal, one newton per square meter, is the SI unit of pressure and stress.",
+    "history": "The pascal was named after the French scientist Blaise Pascal and adopted by the 14th CGPM in 1971. Because the pascal is very small, the kilopascal became the working unit in many fields.",
+    "usage": "Kilopascals are standard in geotechnical engineering for soil stresses, earth pressures, and bearing capacity, and are used for tire pressure and atmospheric pressure in many countries.",
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      }
+    ],
+    "reviewed": false
+  },
+  "mpa": {
+    "definition": "The megapascal (MPa) is a unit of pressure and stress equal to one million pascals: 1 MPa = 1 000 000 Pa = 1 N/mm².",
+    "history": "The megapascal came into wide use as engineering design codes changed to SI units in the second half of the 20th century, replacing kgf/cm² and psi for material strengths.",
+    "usage": "Megapascals are used for the strength of concrete, steel, and rock, for high hydraulic pressures, and for stresses in structural design.",
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      }
+    ],
+    "reviewed": false
+  },
+  "bar": {
+    "definition": "The bar is a unit of pressure equal to exactly 100 000 Pa (100 kPa). It is not an SI unit but is widely used.",
+    "history": "The bar was introduced in the early 20th century for meteorology; the name comes from the Greek word baros, meaning weight. Its convenient size, close to atmospheric pressure, kept it in industrial use.",
+    "usage": "Bar is used for hydraulic and pneumatic systems, compressors, pumps, diving cylinders, and pressure ratings of valves and pipes, mainly in Europe and Asia.",
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      },
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      }
+    ],
+    "reviewed": false
+  },
+  "psi": {
+    "definition": "The pound-force per square inch (psi) is a unit of pressure equal to one pound-force on one square inch, about 6 894.757 Pa.",
+    "history": "The psi follows from the pound-force and the inch and became the standard pressure unit in American and British engineering during the industrial era.",
+    "usage": "psi is used in the United States for tire pressure, hydraulics, pipelines, pressure vessels, and gas cylinders. Gauge readings are often written psig, absolute values psia.",
+    "sources": [
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      }
+    ],
+    "reviewed": false
+  },
+  "atm": {
+    "definition": "The standard atmosphere (atm) is a unit of pressure defined as exactly 101 325 Pa. It is close to the mean atmospheric pressure at sea level.",
+    "history": "The 10th CGPM defined the standard atmosphere as 101 325 Pa in 1954. It is a reference value, not a measurement of actual air pressure, which changes with weather and elevation.",
+    "usage": "The standard atmosphere is used as a reference pressure in chemistry, thermodynamics, and gas properties, and to describe pressures in multiples of atmospheric pressure.",
+    "sources": [
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      }
+    ],
+    "reviewed": false
+  },
+  "mmhg": {
+    "definition": "The millimeter of mercury (mmHg) is a unit of pressure defined as exactly 133.322 387 415 Pa, the pressure of a 1 mm column of mercury under standard conditions.",
+    "history": "The unit comes from the mercury barometer invented by Evangelista Torricelli in 1643. It is almost identical to the torr (101 325/760 Pa); the two differ by less than one part in six million.",
+    "usage": "mmHg is used for blood pressure, for vacuum measurement, and in some older barometric readings.",
+    "sources": [
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      }
+    ],
+    "reviewed": false
+  },
+  "kgfcm2": {
+    "definition": "The kilogram-force per square centimeter (kgf/cm²) is a unit of pressure equal to exactly 98 066.5 Pa, or 98.0665 kPa. It is also called the technical atmosphere (at).",
+    "history": "The kgf/cm² belongs to the metric technical system of units, based on kilogram-force. It was the standard pressure and stress unit in Korea, Japan, and continental Europe before SI units were adopted in design codes.",
+    "usage": "kgf/cm² still appears on pressure gauges, older drawings and reports, and in historical concrete strength values in Korea and Japan, such as 240 kgf/cm² (about 23.5 MPa).",
+    "sources": [
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      }
+    ],
+    "reviewed": false
+  },
+  "ksi": {
+    "definition": "The ksi (kilopound-force per square inch) is a unit of stress equal to 1 000 psi, about 6.894 757 MPa.",
+    "history": "The ksi follows from the kip (1 000 lbf) and the inch and became standard for material strengths in American structural engineering.",
+    "usage": "ksi is used in US practice for the yield and tensile strength of steel and the strength of concrete; for example, ASTM A36 steel has a minimum yield strength of 36 ksi (about 248 MPa).",
+    "sources": [
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      }
+    ],
+    "reviewed": false
+  },
+  "tfm2": {
+    "definition": "The ton-force per square meter (tf/m²) is a unit of pressure equal to exactly 9 806.65 Pa, or about 9.807 kPa.",
+    "history": "The tf/m² belongs to the metric technical system, based on the metric ton-force. It was the usual unit for soil pressures in Korean and Japanese geotechnical practice before SI units were adopted.",
+    "usage": "tf/m² appears in older geotechnical reports for bearing capacity, earth pressure, and overburden stress; for example, an allowable bearing pressure of 30 tf/m² is about 294 kPa.",
+    "sources": [
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      }
+    ],
+    "reviewed": false
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "kgm3": {
+    "definition": "The kilogram per cubic meter (kg/m³) is the SI unit of density: the mass in kilograms of one cubic meter of a substance.",
+    "history": "The kilogram per cubic meter follows from the kilogram and the meter. The density of pure water is close to 1 000 kg/m³ near 4 °C, a relationship that goes back to the original definition of the kilogram.",
+    "usage": "kg/m³ is used for material densities in concrete mix design, soil dry and bulk density, fluid properties, and material specifications.",
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      }
+    ],
+    "reviewed": false
+  },
+  "lbft3": {
+    "definition": "The pound per cubic foot (lb/ft³, also written pcf) is a unit of density, or of unit weight when pound-force is meant, equal to about 16.018 46 kg/m³.",
+    "history": "The unit follows from the avoirdupois pound and the foot. In US engineering practice, pcf is often used for unit weight, treating pounds as pound-force under standard gravity.",
+    "usage": "lb/ft³ is used in US geotechnical and structural practice; for example, soils typically weigh about 100 to 130 pcf and water about 62.4 pcf.",
+    "sources": [
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      }
+    ],
+    "reviewed": false
+  },
+  "knm3": {
+    "definition": "The kilonewton per cubic meter (kN/m³) is a unit of unit weight (specific weight): the weight in kilonewtons of one cubic meter of material. Under standard gravity, 1 kN/m³ corresponds to a density of about 101.97 kg/m³.",
+    "history": "kN/m³ became the standard unit for unit weight as geotechnical and structural codes changed to SI units, replacing tf/m³ and pcf.",
+    "usage": "kN/m³ is used for soil and rock unit weights in geotechnical design (typically about 16 to 22 kN/m³ for soils), the unit weight of water (about 9.81 kN/m³), and self-weight of concrete (about 24 to 25 kN/m³).",
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      },
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      }
+    ],
+    "reviewed": false
+  },
+  "tfm3": {
+    "definition": "The ton-force per cubic meter (tf/m³) is a unit of unit weight equal to exactly 9.806 65 kN/m³. Under standard gravity it corresponds to a density of 1 t/m³ (1 000 kg/m³).",
+    "history": "The tf/m³ belongs to the metric technical system. Older Korean and Japanese geotechnical reports give soil unit weights such as 1.8 tf/m³, which is about 17.65 kN/m³.",
+    "usage": "tf/m³ appears in older geotechnical and structural reports and is still used informally for soil and concrete unit weights.",
+    "sources": [
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      }
+    ],
+    "reviewed": false
+  }
+}

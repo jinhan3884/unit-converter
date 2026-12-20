@@ -1,0 +1,26 @@
+{
+  "deg": {
+    "definition": "The degree (°) is a unit of plane angle equal to 1/360 of a full turn, exactly π/180 rad. It is accepted for use with the SI.",
+    "history": "Dividing the circle into 360 parts goes back to ancient Babylonian astronomy, which used a base-60 number system. The same system gives 60 arcminutes per degree and 60 arcseconds per arcminute.",
+    "usage": "Degrees are used in everyday life, geometry, construction, slopes and friction angles in geotechnical engineering, and geographic latitude and longitude.",
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      }
+    ],
+    "reviewed": false
+  },
+  "rad": {
+    "definition": "The radian (rad) is the SI unit of plane angle: the angle subtended at the center of a circle by an arc equal in length to the radius. A full turn is 2π rad.",
+    "history": "The idea of measuring angles by arc length was used by Roger Cotes in the early 18th century. The name radian first appeared in print in 1873, in exam questions set by James Thomson.",
+    "usage": "Radians are used in mathematics, physics, and almost all programming languages and spreadsheet functions.",
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      }
+    ],
+    "reviewed": false
+  }
+}

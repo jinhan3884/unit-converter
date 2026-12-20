@@ -1,0 +1,54 @@
+{
+  "mps": {
+    "definition": "The meter per second (m/s) is the SI unit of speed and velocity: the speed of an object that travels one meter in one second.",
+    "history": "The meter per second follows directly from the meter and the second and has been the coherent SI unit of speed since the SI was established in 1960.",
+    "usage": "Meters per second are used for wind speed in many countries, flow velocity in pipes and channels, current and wave speeds, and in physics.",
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      }
+    ],
+    "reviewed": false
+  },
+  "kmh": {
+    "definition": "The kilometer per hour (km/h) is a unit of speed equal to exactly 1/3.6 m/s, about 0.2778 m/s.",
+    "history": "The kilometer per hour came into use with motor vehicles in metric countries in the early 20th century.",
+    "usage": "Kilometers per hour are used for vehicle speeds, speed limits, and train speeds in most countries, and for wind speed in some weather reports.",
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      },
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      }
+    ],
+    "reviewed": false
+  },
+  "mph": {
+    "definition": "The mile per hour (mph) is a unit of speed equal to exactly 0.447 04 m/s, or 1.609 344 km/h.",
+    "history": "The mile per hour follows from the statute mile and the hour. It became standard for road traffic in English-speaking countries with the rise of the automobile.",
+    "usage": "Miles per hour are used for speed limits and vehicle speeds in the United States and the United Kingdom, and for wind speed in US weather reports.",
+    "sources": [
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      }
+    ],
+    "reviewed": false
+  },
+  "kn": {
+    "definition": "The knot (kn) is a unit of speed equal to one nautical mile per hour, exactly 1.852 km/h or about 0.514 m/s.",
+    "history": "The name comes from the chip log used by sailors: a line with knots tied at regular intervals was let out behind a ship, and the number of knots passing in a set time gave the speed.",
+    "usage": "Knots are used for the speed of ships and aircraft, for wind speed in marine and aviation forecasts, and for current speeds at sea.",
+    "sources": [
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      }
+    ],
+    "reviewed": false
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "kwh": {
+    "definition": "The kilowatt-hour (kWh) is a unit of energy equal to one kilowatt sustained for one hour, exactly 3.6 MJ.",
+    "history": "The kilowatt-hour became the commercial unit of electrical energy as public electricity supply spread in the late 19th and early 20th centuries.",
+    "usage": "kWh is used for electricity bills, battery capacity, electric vehicle consumption, and the output of solar and wind generators.",
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      },
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      }
+    ],
+    "reviewed": false
+  },
+  "kj": {
+    "definition": "The kilojoule (kJ) is one thousand joules. The joule, one newton meter of work or one watt for one second, is the SI unit of energy.",
+    "history": "The joule is named after James Prescott Joule, whose experiments in the 1840s established the equivalence of heat and mechanical work.",
+    "usage": "Kilojoules are used on food labels alongside kilocalories, and for heat and work in engineering and chemistry.",
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      }
+    ],
+    "reviewed": false
+  },
+  "mj": {
+    "definition": "The megajoule (MJ) is one million joules: 1 MJ = 1 000 000 J. One kilowatt-hour is exactly 3.6 MJ.",
+    "history": "The megajoule follows from the joule with the SI prefix mega (10⁶).",
+    "usage": "Megajoules are used for the energy content of fuels, heating energy, and impact and blast energy in engineering.",
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      }
+    ],
+    "reviewed": false
+  },
+  "kcal": {
+    "definition": "The kilocalorie (kcal) is one thousand calories. QConvert uses the thermochemical calorie, so 1 kcal = exactly 4.184 kJ. The food Calorie (capital C) is a kilocalorie.",
+    "history": "The calorie was originally defined as the heat needed to raise one gram of water by one degree Celsius. Because this varies with temperature, fixed definitions such as the thermochemical calorie (4.184 J) and the International Table calorie (4.1868 J) were adopted.",
+    "usage": "Kilocalories are used for food energy on nutrition labels and diets, and in some older heating and chemistry data.",
+    "sources": [
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      }
+    ],
+    "reviewed": false
+  },
+  "btu": {
+    "definition": "The British thermal unit (BTU) is a unit of energy. QConvert uses the International Table BTU, exactly 1 055.055 852 62 J.",
+    "history": "The BTU was originally the heat needed to raise one pound of water by one degree Fahrenheit. Several definitions exist; the International Table BTU follows from the International Table calorie adopted in 1956.",
+    "usage": "BTU is used in the United States for heating and cooling energy, fuel energy content, and natural gas. Equipment capacity is given in BTU per hour.",
+    "sources": [
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      }
+    ],
+    "reviewed": false
+  },
+  "therm": {
+    "definition": "The US therm is a unit of energy equal to exactly 105 480 400 J, about 100 000 BTU or 29.3 kWh.",
+    "history": "The therm is defined as 100 000 BTU using a BTU based on water at 59 °F, which makes it slightly smaller than 100 000 International Table BTU.",
+    "usage": "Therms are used in the United States for natural gas billing and gas consumption.",
+    "sources": [
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      }
+    ],
+    "reviewed": false
+  }
+}

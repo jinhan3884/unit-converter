@@ -1,0 +1,62 @@
+{
+  "n": {
+    "definition": "The newton (N) is the SI unit of force: the force that gives a mass of one kilogram an acceleration of one meter per second squared (1 N = 1 kg·m/s²).",
+    "history": "The unit was named after Isaac Newton, whose second law of motion defines force as mass times acceleration. The name was adopted by the 9th CGPM in 1948.",
+    "usage": "Newtons are used throughout physics and engineering. The weight of a 100 g mass is about 0.98 N.",
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      }
+    ],
+    "reviewed": false
+  },
+  "kn": {
+    "definition": "The kilonewton (kN) is one thousand newtons: 1 kN = 1 000 N. It is roughly the weight of a 102 kg mass under standard gravity.",
+    "history": "The kilonewton came into wide use as structural and geotechnical design codes changed to SI units in the second half of the 20th century.",
+    "usage": "Kilonewtons are the working unit for loads, reactions, anchor and pile capacities, and member forces in structural and geotechnical design.",
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      }
+    ],
+    "reviewed": false
+  },
+  "lbf": {
+    "definition": "The pound-force (lbf) is a unit of force equal to the weight of one pound of mass under standard gravity, exactly 4.448 221 615 260 5 N.",
+    "history": "The pound-force follows from the avoirdupois pound and the standard acceleration of gravity, 9.806 65 m/s², adopted by the 3rd CGPM in 1901.",
+    "usage": "Pound-force is used in US engineering for loads, thrust, spring rates, and cable tension. It is the basis of psi and lbf·ft.",
+    "sources": [
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      }
+    ],
+    "reviewed": false
+  },
+  "kgf": {
+    "definition": "The kilogram-force (kgf) is a unit of force equal to the weight of one kilogram of mass under standard gravity, exactly 9.806 65 N. In German-speaking countries it was called the kilopond (kp).",
+    "history": "The kilogram-force is the base of the metric technical system, used widely in engineering before the SI. It is not part of the SI, and its use is discouraged in modern standards.",
+    "usage": "kgf appears on older drawings, test machines, scales, and equipment ratings, and remains common in informal engineering use in Korea, Japan, and elsewhere.",
+    "sources": [
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      }
+    ],
+    "reviewed": false
+  },
+  "tf": {
+    "definition": "The metric ton-force (tf) is a unit of force equal to the weight of one tonne under standard gravity, exactly 9 806.65 N or about 9.807 kN.",
+    "history": "The ton-force belongs to the metric technical system. It was the usual unit for large loads in Korean and Japanese structural and geotechnical practice before SI units were adopted.",
+    "usage": "tf appears in older load calculations, pile load test reports, crane and jack ratings, and mooring and anchor capacities. It should not be confused with the US short ton-force (2 000 lbf, about 8.90 kN).",
+    "sources": [
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      }
+    ],
+    "reviewed": false
+  }
+}
