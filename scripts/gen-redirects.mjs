@@ -1,72 +1,45 @@
 #!/usr/bin/env node
 /**
- * Generates a Cloudflare Bulk Redirects CSV for legacy conversion-pair URLs
- * that are not in the featured candidate list.
+ * Optional Cloudflare Bulk Redirects CSV generator.
+ * Reads the actual publish state saved by the build integration
+ * (.astro/qconvert-build-manifest.json) and emits redirect rows only for
+ * legacy conversion URLs that were generated as redirect stubs in that build.
  *
- * Requires Node with TypeScript type stripping (Node 22.6+ / 24) because it
- * imports the project's data modules directly.
+ * Cloudflare Bulk Redirects CSV format (no header row):
+ * <SOURCE_URL>,<TARGET_URL>,<STATUS_CODE>,<PRESERVE_QUERY_STRING>,<INCLUDE_SUBDOMAINS>,<SUBPATH_MATCHING>
  */
-import { readdirSync, writeFileSync } from 'node:fs';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://qconvert.app';
+const manifestFile = path.join(root, '.astro/qconvert-build-manifest.json');
 
-const { categories } = await import(pathToFileURL(path.join(root, 'src/data/categories.ts')).href);
-const { featuredPairs } = await import(pathToFileURL(path.join(root, 'src/data/featuredPairs.ts')).href);
-
-const unitsDir = path.join(root, 'src/data/units');
-const unitsByCategory = {};
-const slugsByCategory = {};
-for (const file of readdirSync(unitsDir).filter((f) => f.endsWith('.ts')).sort()) {
-  const mod = await import(pathToFileURL(path.join(unitsDir, file)).href);
-  const cat = file.replace(/\.ts$/, '');
-  const unitsExport = Object.keys(mod).find((k) => k.endsWith('Units'));
-  const slugsExport = Object.keys(mod).find((k) => k.endsWith('SlugMap'));
-  if (!unitsExport || !slugsExport) throw new Error(`Unexpected exports in ${file}`);
-  unitsByCategory[cat] = mod[unitsExport];
-  slugsByCategory[cat] = mod[slugsExport];
+if (!existsSync(manifestFile)) {
+  console.error('qconvert: .astro/qconvert-build-manifest.json not found. Run npm run build (or build:dev/build:draft) first.');
+  process.exit(1);
 }
 
-const featured = new Set(featuredPairs.map((p) => `${p.category}:${p.from}:${p.to}`));
+const manifest = JSON.parse(readFileSync(manifestFile, 'utf8'));
+const legacyPairs = manifest.legacyPairs ?? [];
+const rows = legacyPairs
+  .filter((p) => p.status === 'stub')
+  .map((p) => [
+    `${SITE}${p.path}`,
+    `${SITE}/${p.category}/`,
+    301,
+    true,
+    false,
+    false,
+  ]);
 
-const rows = [];
-let totalLegacy = 0;
-let kept = 0;
-for (const cat of categories) {
-  const units = unitsByCategory[cat.id];
-  const slugMap = slugsByCategory[cat.id];
-  if (!units || !slugMap) throw new Error(`Missing unit data for ${cat.id}`);
-  for (const from of units) {
-    for (const to of units) {
-      if (from.id === to.id) continue;
-      totalLegacy++;
-      if (featured.has(`${cat.id}:${from.id}:${to.id}`)) {
-        kept++;
-        continue;
-      }
-      const fromSlug = slugMap[from.id] ?? from.id;
-      const toSlug = slugMap[to.id] ?? to.id;
-      rows.push([
-        `${SITE}/${cat.slug}/${fromSlug}-to-${toSlug}/`,
-        `${SITE}/${cat.slug}/`,
-        301,
-        true,
-        false,
-        false,
-      ]);
-    }
-  }
-}
-
-// Cloudflare Bulk Redirects CSV format: no header row.
-// <SOURCE_URL>,<TARGET_URL>,<STATUS_CODE>,<PRESERVE_QUERY_STRING>,<INCLUDE_SUBDOMAINS>,<SUBPATH_MATCHING>
-const csv = rows.map((r) => r.join(',')).join('\n') + '\n';
+const csv = rows.map((r) => r.join(',')).join('\n') + (rows.length > 0 ? '\n' : '');
 const outFile = path.join(root, 'scripts/cloudflare-bulk-redirects.csv');
 writeFileSync(outFile, csv, 'utf8');
 
-console.log(`legacy pairs: ${totalLegacy}`);
-console.log(`featured candidates kept: ${kept}`);
-console.log(`redirect rows: ${rows.length}`);
+console.log(`build manifest draft: ${manifest.draft}`);
+console.log(`legacy pairs: ${legacyPairs.length}`);
+console.log(`published pairs: ${manifest.publishedPairs}`);
+console.log(`redirect rows (stub URLs): ${rows.length}`);
 console.log(`written: ${path.relative(root, outFile)}`);

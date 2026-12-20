@@ -1,57 +1,9 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import { breadcrumbSchema, type BreadcrumbItem } from '@/lib/schema';
-
-const title = 'Privacy Policy — QConvert';
-const description = 'Privacy policy for QConvert. How conversion data, advertising cookies, and analytics are handled.';
-const effectiveDate = 'December 20, 2026';
-
-const breadcrumbs: BreadcrumbItem[] = [
-  { name: 'Home', url: '/' },
-  { name: 'Privacy', url: '/privacy/' },
-];
+import StaticPage from '@/components/StaticPage.astro';
 ---
-<BaseLayout
-  title={title}
-  description={description}
-  breadcrumbs={breadcrumbs}
-  schemas={[breadcrumbSchema(breadcrumbs)]}
->
-  <article class="container-page prose prose-slate max-w-none py-10">
-    <h1 class="text-2xl font-bold text-slate-900">Privacy Policy</h1>
-    <p class="mt-2 text-sm text-slate-500">Effective date: {effectiveDate}</p>
-
-    <p class="mt-4">QConvert is a static website with no user accounts and no server-side data storage. Values you enter in the converter are processed in your browser and are not stored by QConvert.</p>
-
-    <h2 class="mt-8 text-lg font-semibold">Third-party advertising and cookies</h2>
-    <p class="mt-2">
-      This site may display ads from Google AdSense and its third-party advertising partners. Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to users based on their visits to this site and/or other sites on the Internet.
-    </p>
-    <p class="mt-2">
-      Users may opt out of personalized advertising by visiting
-      <a class="text-brand-700 underline" href="https://adssettings.google.com" rel="noopener noreferrer">Google Ads Settings</a>.
-      You can also learn how third-party vendors use cookies for advertising at
-      <a class="text-brand-700 underline" href="https://policies.google.com/technologies/ads" rel="noopener noreferrer">How Google uses cookies in advertising</a>.
-      You can manage or delete cookies through your browser settings.
-    </p>
-
-    <h2 class="mt-8 text-lg font-semibold">Analytics</h2>
-    <p class="mt-2">
-      QConvert uses Cloudflare Web Analytics (Cloudflare Insights) to collect aggregated, anonymous performance and usage metrics such as page views and Core Web Vitals. These metrics do not identify individual users and are not linked to conversion inputs. See
-      <a class="text-brand-700 underline" href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer">Cloudflare's Privacy Policy</a>
-      for details.
-    </p>
-
-    <h2 class="mt-8 text-lg font-semibold">Google Fonts</h2>
-    <p class="mt-2">
-      This site loads the Inter typeface from Google Fonts. When your browser requests those font files, Google may receive standard request information such as your IP address and browser user agent. See
-      <a class="text-brand-700 underline" href="https://policies.google.com/privacy" rel="noopener noreferrer">Google's Privacy Policy</a>.
-    </p>
-
-    <h2 class="mt-8 text-lg font-semibold">Contact</h2>
-    <p class="mt-2">
-      For privacy questions or requests, please use our
-      <a class="text-brand-700 underline" href="/contact/">contact page</a>.
-    </p>
-  </article>
-</BaseLayout>
+<StaticPage
+  slug="privacy"
+  fallbackTitle="Privacy Policy"
+  fallbackDescription="Privacy policy for QConvert. How conversion data, advertising cookies, and analytics are handled."
+  breadcrumbName="Privacy"
+/>

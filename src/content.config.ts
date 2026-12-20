@@ -1,6 +1,18 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
+const pages = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/pages' }),
+  schema: z
+    .object({
+      title: z.string(),
+      description: z.string(),
+      updated: z.coerce.date(),
+      reviewed: z.boolean().default(false),
+    })
+    .strict(),
+});
+
 const guides = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/guides' }),
   schema: z.object({
@@ -16,4 +28,4 @@ const guides = defineCollection({
   }),
 });
 
-export const collections = { guides };
+export const collections = { guides, pages };

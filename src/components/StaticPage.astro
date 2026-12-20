@@ -1,0 +1,42 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { breadcrumbSchema, type BreadcrumbItem } from '@/lib/schema';
+
+interface Props {
+  slug: 'about' | 'contact' | 'terms' | 'disclaimer' | 'sources' | 'privacy';
+  fallbackTitle: string;
+  fallbackDescription: string;
+  breadcrumbName: string;
+}
+
+const { slug, fallbackTitle, fallbackDescription, breadcrumbName } = Astro.props;
+const entry = await getEntry('pages', slug);
+const reviewed = entry?.data.reviewed === true;
+const rendered = entry && reviewed ? await render(entry) : null;
+const Content = rendered?.Content;
+
+const pageTitle = entry?.data.title ?? fallbackTitle;
+const title = pageTitle.includes('QConvert') ? pageTitle : `${pageTitle} — QConvert`;
+const description = entry?.data.description || fallbackDescription;
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { name: 'Home', url: '/' },
+  { name: breadcrumbName, url: `/${slug}/` },
+];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  breadcrumbs={breadcrumbs}
+  schemas={[breadcrumbSchema(breadcrumbs)]}
+>
+  <article class="container-page prose prose-slate max-w-none py-10">
+    <h1 class="text-2xl font-bold text-slate-900">{pageTitle}</h1>
+    {reviewed && Content && (
+      <div class="mt-4">
+        <Content />
+      </div>
+    )}
+  </article>
+</BaseLayout>

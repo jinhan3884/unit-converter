@@ -7,8 +7,10 @@ import { isDraftBuild } from '@/lib/buildMode';
 
 export const GET: APIRoute = async () => {
   const units = [];
+  const legacyPairs = [];
   for (const cat of categories) {
-    for (const unit of getUnits(cat.id)) {
+    const categoryUnits = getUnits(cat.id);
+    for (const unit of categoryUnits) {
       units.push({
         category: cat.id,
         id: unit.id,
@@ -16,6 +18,17 @@ export const GET: APIRoute = async () => {
         published: isUnitPublished(unit),
         path: `/${cat.slug}/units/${unitIdToSlug(cat.id, unit.id)}/`,
       });
+    }
+    for (const from of categoryUnits) {
+      for (const to of categoryUnits) {
+        if (from.id === to.id) continue;
+        legacyPairs.push({
+          category: cat.id,
+          from: from.id,
+          to: to.id,
+          path: `/${cat.slug}/${unitIdToSlug(cat.id, from.id)}-to-${unitIdToSlug(cat.id, to.id)}/`,
+        });
+      }
     }
   }
 
@@ -43,6 +56,7 @@ export const GET: APIRoute = async () => {
       units,
       pairs,
       guides,
+      legacyPairs,
     }),
     { headers: { 'content-type': 'application/json; charset=utf-8' } },
   );

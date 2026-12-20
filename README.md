@@ -1,5 +1,7 @@
 # Unit Converter — Handoff Package for Opencode
 
+> 쌍을 게시하면 다음 빌드에서 스텁이 자동으로 실제 페이지로 대체됨. Cloudflare Bulk Redirect를 쓰는 경우 해당 행 삭제 필요.
+
 This folder contains everything needed to hand the project to an AI coding agent (Opencode, etc.).
 
 ## Files

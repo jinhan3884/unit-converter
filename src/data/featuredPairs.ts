@@ -1,4 +1,5 @@
 import type { CategoryId } from '../types/units';
+import { applyPairContent } from './contentLoader';
 
 export interface FeaturedPairExample {
   scenario: string;
@@ -30,145 +31,101 @@ export interface FeaturedPair {
 type PairSeed = readonly [CategoryId, string, string];
 
 /**
- * Initial candidate seeds only. Content fields are intentionally empty.
- * Each seed expands to both directions (from -> to and to -> from).
- * Final selection is confirmed by the operator.
+ * Phase 1.1 featured candidate list (54 seeds x 2 directions = 108 directed pairs).
+ * Unit names were mapped to existing registry IDs; no units were added.
+ * Content fields are loaded from src/data/content/pairs/{category}.json.
  */
 const pairSeeds: PairSeed[] = [
-  // angle
-  ['angle', 'deg', 'rad'],
-  ['angle', 'deg', 'gon'],
-  ['angle', 'deg', 'arcmin'],
-  ['angle', 'deg', 'arcsec'],
-
-  // area
-  ['area', 'mm2', 'cm2'],
-  ['area', 'mm2', 'm2'],
-  ['area', 'mm2', 'km2'],
-  ['area', 'mm2', 'ha'],
-  ['area', 'mm2', 'in2'],
-  ['area', 'mm2', 'ft2'],
-
-  // density
-  ['density', 'kgm3', 'gcm3'],
-  ['density', 'kgm3', 'gml'],
-  ['density', 'kgm3', 'tm3'],
-  ['density', 'kgm3', 'lbft3'],
-  ['density', 'kgm3', 'lbin3'],
-  ['density', 'kgm3', 'pcf'],
-  ['density', 'kgm3', 'knm3'],
-  ['density', 'knm3', 'tfm3'],
-
-  // energy
-  ['energy', 'j', 'kj'],
-  ['energy', 'j', 'mj'],
-  ['energy', 'j', 'gj'],
-  ['energy', 'j', 'cal'],
-  ['energy', 'j', 'kcal'],
-  ['energy', 'j', 'wh'],
-  ['energy', 'btu', 'kwh'],
-  ['energy', 'kcal', 'btu'],
-
-  // flow
-  ['flow', 'm3s', 'm3h'],
-  ['flow', 'm3s', 'ls'],
-  ['flow', 'm3s', 'lmin'],
-  ['flow', 'm3s', 'lh'],
-  ['flow', 'm3s', 'ft3s'],
-  ['flow', 'm3s', 'cfm'],
-  ['flow', 'lmin', 'gpm'],
-
-  // force
-  ['force', 'n', 'kn'],
-  ['force', 'n', 'mn'],
-  ['force', 'n', 'dyn'],
-  ['force', 'n', 'lbf'],
-  ['force', 'n', 'kip'],
-  ['force', 'n', 'kgf'],
-  ['force', 'kn', 'lbf'],
-
-  // length
-  ['length', 'mm', 'cm'],
-  ['length', 'mm', 'dm'],
-  ['length', 'mm', 'm'],
-  ['length', 'mm', 'km'],
-  ['length', 'mm', 'inches'],
-  ['length', 'mm', 'ft'],
+  // length (7)
   ['length', 'cm', 'inches'],
-  ['length', 'mi', 'km'],
+  ['length', 'mm', 'inches'],
   ['length', 'm', 'ft'],
+  ['length', 'km', 'mi'],
+  ['length', 'inches', 'ft'],
+  ['length', 'm', 'yd'],
+  ['length', 'nmi', 'km'],
 
-  // mass
-  ['mass', 'ug', 'mg'],
-  ['mass', 'ug', 'g'],
-  ['mass', 'ug', 'kg'],
-  ['mass', 'ug', 't'],
-  ['mass', 'ug', 'oz'],
-  ['mass', 'ug', 'lb'],
+  // mass (5)
   ['mass', 'kg', 'lb'],
   ['mass', 'g', 'oz'],
+  ['mass', 'lb', 'oz'],
+  ['mass', 'kg', 'g'],
+  ['mass', 't', 'lb'],
 
-  // power
-  ['power', 'w', 'kw'],
-  ['power', 'w', 'mw'],
-  ['power', 'w', 'gw'],
-  ['power', 'w', 'hp-mech'],
-  ['power', 'w', 'hp-metric'],
-  ['power', 'w', 'hp-electric'],
-  ['power', 'kw', 'hp-mech'],
-
-  // pressure
-  ['pressure', 'pa', 'hpa'],
-  ['pressure', 'pa', 'kpa'],
-  ['pressure', 'pa', 'mpa'],
-  ['pressure', 'pa', 'gpa'],
-  ['pressure', 'pa', 'bar'],
-  ['pressure', 'pa', 'mbar'],
-  ['pressure', 'kpa', 'psi'],
-  ['pressure', 'mpa', 'psi'],
-  ['pressure', 'bar', 'psi'],
-
-  // speed
-  ['speed', 'mps', 'kmh'],
-  ['speed', 'mps', 'kms'],
-  ['speed', 'mps', 'fts'],
-  ['speed', 'mps', 'mph'],
-  ['speed', 'mps', 'kn'],
-  ['speed', 'kmh', 'mph'],
-
-  // temperature
+  // temperature (2)
   ['temperature', 'celsius', 'fahrenheit'],
   ['temperature', 'celsius', 'kelvin'],
-  ['temperature', 'celsius', 'rankine'],
-  ['temperature', 'fahrenheit', 'kelvin'],
-  ['temperature', 'fahrenheit', 'rankine'],
-  ['temperature', 'kelvin', 'rankine'],
 
-  // torque
-  ['torque', 'nm', 'knm'],
-  ['torque', 'nm', 'mnm'],
+  // volume (7)
+  ['volume', 'l', 'gal-us'],
+  ['volume', 'gal-us', 'gal-uk'],
+  ['volume', 'ml', 'floz-us'],
+  ['volume', 'cup-us', 'ml'],
+  ['volume', 'tbsp-us', 'ml'],
+  ['volume', 'tsp-us', 'ml'],
+  ['volume', 'm3', 'l'],
+
+  // area (4)
+  ['area', 'm2', 'ft2'],
+  ['area', 'ac', 'ha'],
+  ['area', 'ac', 'm2'],
+  ['area', 'km2', 'mi2'],
+
+  // speed (3)
+  ['speed', 'kmh', 'mph'],
+  ['speed', 'kn', 'kmh'],
+  ['speed', 'mps', 'kmh'],
+
+  // pressure (8)
+  ['pressure', 'kpa', 'psi'],
+  ['pressure', 'bar', 'psi'],
+  ['pressure', 'mpa', 'psi'],
+  ['pressure', 'atm', 'kpa'],
+  ['pressure', 'mmhg', 'kpa'],
+  ['pressure', 'kgfcm2', 'mpa'],
+  ['pressure', 'ksi', 'mpa'],
+  ['pressure', 'tfm2', 'kpa'],
+
+  // force (3)
+  ['force', 'n', 'lbf'],
+  ['force', 'kgf', 'n'],
+  ['force', 'kn', 'tf'],
+
+  // torque (3)
   ['torque', 'nm', 'lbfft'],
   ['torque', 'nm', 'lbfin'],
   ['torque', 'nm', 'kgfm'],
-  ['torque', 'nm', 'kgfcm'],
 
-  // volume
-  ['volume', 'ml', 'cl'],
-  ['volume', 'ml', 'dl'],
-  ['volume', 'ml', 'l'],
-  ['volume', 'ml', 'cm3'],
-  ['volume', 'ml', 'm3'],
-  ['volume', 'ml', 'tsp-us'],
-  ['volume', 'l', 'gal-us'],
-  ['volume', 'gal-us', 'gal-uk'],
-  ['volume', 'floz-us', 'cup-us'],
+  // density (3)
+  ['density', 'knm3', 'lbft3'],
+  ['density', 'kgm3', 'lbft3'],
+  ['density', 'knm3', 'tfm3'],
+
+  // flow (2)
+  ['flow', 'm3h', 'gpm'],
+  ['flow', 'cfm', 'm3h'],
+
+  // energy (4)
+  ['energy', 'kwh', 'btu'],
+  ['energy', 'kcal', 'kj'],
+  ['energy', 'kwh', 'mj'],
+  ['energy', 'therm', 'kwh'],
+
+  // power (2)
+  ['power', 'kw', 'hp-mech'],
+  ['power', 'btuh', 'w'],
+
+  // angle (1)
+  ['angle', 'deg', 'rad'],
 ];
 
-/** 200 directed candidate pairs (100 seeds x 2 directions). Content fields empty. */
-export const featuredPairs: FeaturedPair[] = pairSeeds.flatMap(([category, from, to]) => [
-  { category, from, to },
-  { category, from: to, to: from },
-]);
+/** 108 directed featured pairs. Pair content JSON is merged at load time. */
+export const featuredPairs: FeaturedPair[] = applyPairContent(
+  pairSeeds.flatMap(([category, from, to]) => [
+    { category, from, to },
+    { category, from: to, to: from },
+  ]),
+);
 
 const featuredPairKeys = new Set(featuredPairs.map((p) => `${p.category}:${p.from}:${p.to}`));
 

@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import solid from '@astrojs/solid-js';
 import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
+import { qconvertBuildGate } from './scripts/astro-integration.mjs';
 
 const SITE_URL = 'https://qconvert.app';
 
@@ -15,6 +16,7 @@ export default defineConfig({
     sitemap({
       filter: (page) => !page.includes('verify-manifest.json'),
     }),
+    qconvertBuildGate(),
   ],
   build: {
     inlineStylesheets: 'auto',

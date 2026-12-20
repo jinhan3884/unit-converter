@@ -15,7 +15,7 @@ export const pressureUnits: Unit[] = [
   { id: 'inhg', name: 'Inch of Mercury', plural: 'Inches of Mercury', symbol: 'inHg', category: 'pressure', toBase: 3386.389 },
   { id: 'psi', name: 'Pound per Square Inch', plural: 'Pounds per Square Inch', symbol: 'psi', category: 'pressure', toBase: 6894.757293168 },
   { id: 'psf', name: 'Pound per Square Foot', plural: 'Pounds per Square Foot', symbol: 'psf', category: 'pressure', toBase: 47.880208677314 },
-  { id: 'ksi', name: 'Kilopound per Square Inch', plural: 'Kilopounds per Square Inch', symbol: 'ksi', category: 'pressure', toBase: 6.894757293168e6 },
+  { id: 'ksi', name: 'Kilopound per Square Inch', plural: 'Kilopounds per Square Inch', symbol: 'ksi', category: 'pressure', toBase: 6894757.293168361 },
   { id: 'kgfcm2', name: 'Kilogram-force per cm²', plural: 'Kilograms-force per cm²', symbol: 'kgf/cm²', category: 'pressure', toBase: 98066.5 },
   { id: 'kgfm2', name: 'Kilogram-force per m²', plural: 'Kilograms-force per m²', symbol: 'kgf/m²', category: 'pressure', toBase: 9.80665 },
   { id: 'tsf', name: 'Ton per Square Foot', plural: 'Tons per Square Foot', symbol: 'tsf', category: 'pressure', toBase: 95760.517960922 },

@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /**
  * Build verification for QConvert (plain Node, Node 20 compatible).
+ * Invoked from the Astro integration (`astro:build:done`), so `astro build` alone is gated.
  *
- * Flags:
- *   --draft               verify a draft build (QCONVERT_DRAFT=1): reviewed/draft gates are not enforced
- *   --allow-content-gaps  do not fail on static pages that are still below 200 chars (Phase 1 gate reporting)
+ * Environment flags:
+ *   QCONVERT_DRAFT=1      draft build: reviewed/draft gates are not enforced
+ *   QCONVERT_ALLOW_GAPS=1 report content gaps (placeholders / short static pages) without failing
  */
 import { existsSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -14,9 +15,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
 const SITE = 'https://qconvert.app';
 
-const args = new Set(process.argv.slice(2));
-const DRAFT = args.has('--draft');
-const ALLOW_CONTENT_GAPS = args.has('--allow-content-gaps');
+const DRAFT = process.env.QCONVERT_DRAFT === '1';
+const ALLOW_CONTENT_GAPS = process.env.QCONVERT_ALLOW_GAPS === '1';
 
 const STATIC_PAGES = new Set(['about', 'privacy', 'contact', 'terms', 'disclaimer', 'sources']);
 const CONTENT_REQUIRED = ['contact', 'terms', 'disclaimer', 'sources', 'privacy'];
@@ -24,7 +24,7 @@ const CONTENT_REQUIRED = ['contact', 'terms', 'disclaimer', 'sources', 'privacy'
 const failures = [];
 const contentGaps = [];
 const fail = (msg) => failures.push(msg);
-const gap = (msg) => contentGaps.push(msg);
+const contentIssue = (msg) => (ALLOW_CONTENT_GAPS ? contentGaps.push(msg) : failures.push(msg));
 
 // ---------- manifest ----------
 const manifestFile = path.join(DIST, 'verify-manifest.json');
@@ -33,6 +33,7 @@ if (!existsSync(manifestFile)) {
   process.exit(1);
 }
 const manifest = JSON.parse(readFileSync(manifestFile, 'utf8'));
+// Verify always removes the build-only manifest so it can never be deployed.
 rmSync(manifestFile, { force: true });
 
 const categorySlugs = new Set(manifest.categories);
@@ -41,7 +42,10 @@ const pairByPath = new Map(manifest.pairs.map((p) => [p.path, p]));
 const guideByPath = new Map(manifest.guides.map((g) => [g.path, g]));
 
 if (manifest.draft && !DRAFT) {
-  fail('dist contains a draft build (verify-manifest.draft=true) but --draft was not passed');
+  fail('dist contains a draft build (verify-manifest.draft=true) but QCONVERT_DRAFT=1 was not set');
+}
+if (!manifest.draft && DRAFT) {
+  fail('QCONVERT_DRAFT=1 was set but dist is not a draft build');
 }
 
 // ---------- collect dist html ----------
@@ -64,6 +68,16 @@ function urlForFile(file) {
   return `/${rel}`;
 }
 
+function isRedirectStub(raw) {
+  return (
+    /<meta\b[^>]*http-equiv=["']refresh["'][^>]*content=["']0;\s*url=\/[^"']+["']/i.test(raw) &&
+    /<meta\b[^>]*name=["']robots["'][^>]*content=["']noindex["']/i.test(raw) &&
+    !/<script\b/i.test(raw) &&
+    !/<header\b/i.test(raw) &&
+    !/adsbygoogle/i.test(raw)
+  );
+}
+
 function typeForUrl(url) {
   if (url === '/') return 'home';
   if (url === '/404.html') return '404';
@@ -80,10 +94,15 @@ function typeForUrl(url) {
 
 const htmlFiles = existsSync(DIST) ? walk(DIST) : [];
 const pages = new Map();
+const stubs = new Map();
 for (const file of htmlFiles) {
   const url = urlForFile(file);
   const raw = readFileSync(file, 'utf8');
-  pages.set(url, { url, file, raw, type: typeForUrl(url) });
+  if (isRedirectStub(raw)) {
+    stubs.set(url, { url, file, raw });
+  } else {
+    pages.set(url, { url, file, raw, type: typeForUrl(url) });
+  }
 }
 
 // ---------- helpers ----------
@@ -158,9 +177,15 @@ function resolveInternal(href, baseUrl) {
 }
 
 function fileForPath(pathname) {
-  if (pathname === '/') return path.join(DIST, 'index.html');
+  if (pathname === '/') {
+    const rootIndex = path.join(DIST, 'index.html');
+    return existsSync(rootIndex) ? rootIndex : null;
+  }
   const clean = pathname.replace(/^\/+/, '');
-  if (pathname.endsWith('/')) return path.join(DIST, clean, 'index.html');
+  if (pathname.endsWith('/')) {
+    const indexed = path.join(DIST, clean, 'index.html');
+    return existsSync(indexed) ? indexed : null;
+  }
   const direct = path.join(DIST, clean);
   if (existsSync(direct) && statSync(direct).isFile()) return direct;
   const indexed = path.join(DIST, clean, 'index.html');
@@ -192,14 +217,67 @@ function countBreadcrumbLd(html) {
   return count;
 }
 
-// ---------- checks ----------
-const placeholderRe = /\b(TODO|lorem|PLACEHOLDER|undefined|null)\b/i;
+// ---------- redirect stubs & legacy coverage ----------
+const legacyPairs = manifest.legacyPairs ?? [];
+if (legacyPairs.length === 0) fail('manifest legacyPairs is empty');
+const sitemapFile = path.join(DIST, 'sitemap-0.xml');
+const sitemapLocs = existsSync(sitemapFile)
+  ? new Set((readFileSync(sitemapFile, 'utf8').match(/<loc>.*?<\/loc>/g) ?? []).map((x) => x.replace(/<\/?loc>/g, '')))
+  : new Set();
+
+for (const pair of legacyPairs) {
+  const target = `/${pair.category}/`;
+  const stub = stubs.get(pair.path);
+  if (stub) {
+    const refresh = /<meta\b[^>]*http-equiv=["']refresh["'][^>]*content=["']0;\s*url=([^"']+)["']/i.exec(stub.raw);
+    const robots = /<meta\b[^>]*name=["']robots["'][^>]*content=["']([^"']+)["']/i.exec(stub.raw);
+    const canonicalTags = extractTags(stub.raw, 'link').filter((t) => /\brel\s*=\s*["']canonical["']/i.test(t));
+    const canonicalHref = canonicalTags.length > 0 ? extractAttr(canonicalTags[0], 'href') : null;
+    if (!refresh || refresh[1].trim() !== target) {
+      fail(`${pair.path}: redirect stub meta refresh target invalid (expected ${target})`);
+    }
+    if (!robots || !/\bnoindex\b/i.test(robots[1])) {
+      fail(`${pair.path}: redirect stub missing robots noindex`);
+    }
+    if (canonicalHref !== `${SITE}${target}`) {
+      fail(`${pair.path}: redirect stub canonical ${canonicalHref} != ${SITE}${target}`);
+    }
+    const bodyLinks = extractTags(stub.raw, 'a').map((t) => extractAttr(t, 'href'));
+    if (!bodyLinks.includes(target)) {
+      fail(`${pair.path}: redirect stub body link missing ${target}`);
+    }
+    if (sitemapLocs.has(`${SITE}${pair.path}`)) {
+      fail(`${pair.path}: redirect stub must be excluded from sitemap`);
+    }
+    if (/adsbygoogle/i.test(stub.raw) || /<header\b/i.test(stub.raw)) {
+      fail(`${pair.path}: redirect stub contains layout/AdSense markup`);
+    }
+  } else if (pages.has(pair.path)) {
+    // Actual published page (gating checks cover reviewed status).
+  } else {
+    fail(`${pair.path}: legacy conversion URL missing (no actual page or redirect stub)`);
+  }
+}
+
+// ---------- checks on real pages (stubs excluded) ----------
+const placeholderPatterns = [
+  { label: 'TODO|lorem|PLACEHOLDER|undefined|null', re: /\b(TODO|lorem|PLACEHOLDER|undefined|null)\b/i },
+  { label: '[[', re: /\[\[/ },
+  { label: ']]', re: /\]\]/ },
+  { label: '{{', re: /\{\{/ },
+  { label: '}}', re: /\}\}/ },
+  { label: '운영자 기입', re: /운영자 기입/ },
+  { label: '확인:', re: /확인:/ },
+];
 
 for (const page of pages.values()) {
-  // 1. placeholder text
+  // 1. placeholder text / unfinished markers
   const text = visibleText(page.raw);
-  const m = text.match(placeholderRe);
-  if (m) fail(`${page.url}: placeholder-like text "${m[0]}" in rendered text`);
+  for (const pattern of placeholderPatterns) {
+    if (pattern.re.test(text)) {
+      contentIssue(`${page.url}: placeholder-like text "${pattern.label}" in rendered text`);
+    }
+  }
 
   // 2. reviewed gating (production only)
   if (!DRAFT) {
@@ -246,9 +324,7 @@ for (const slug of CONTENT_REQUIRED) {
   }
   const chars = mainText(page.raw).replace(/\s/g, '').length;
   if (chars < 200) {
-    const msg = `${url}: main content ${chars} chars < 200`;
-    if (ALLOW_CONTENT_GAPS) gap(msg);
-    else fail(msg);
+    contentIssue(`${url}: main content ${chars} chars < 200`);
   }
 }
 
@@ -284,9 +360,8 @@ for (const page of pages.values()) {
       broken.push(`${page.url} -> ${ref.href}`);
       continue;
     }
-    if (ref.kind === 'anchor' && p.endsWith('/')) {
-      const targetUrl = p;
-      if (pages.has(targetUrl)) adj.get(page.url).add(targetUrl);
+    if (ref.kind === 'anchor' && p.endsWith('/') && pages.has(p)) {
+      adj.get(page.url).add(p);
     }
   }
 }
@@ -295,7 +370,7 @@ if (broken.length > 0) {
   for (const b of broken.slice(0, 20)) fail(`  broken: ${b}`);
 }
 
-// 7. BFS click depth from home
+// 7. BFS click depth from home (real pages only; stubs excluded)
 const depth = new Map([['/', 0]]);
 const queue = ['/'];
 while (queue.length > 0) {
@@ -308,11 +383,9 @@ while (queue.length > 0) {
   }
 }
 const depthDist = { 0: 0, 1: 0, 2: 0, 3: 0, over3: 0, unreachable: 0 };
-const indexable = [];
 for (const page of pages.values()) {
   const isNoindex = /<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(page.raw);
   if (page.type === '404' || isNoindex) continue;
-  indexable.push(page);
   const d = depth.get(page.url);
   if (d === undefined) {
     depthDist.unreachable++;
@@ -349,8 +422,9 @@ const narrativeCount =
 const ratio = narrativeCount > 0 ? (templateCount / narrativeCount).toFixed(2) : 'n/a';
 
 console.log('=== QConvert build verification ===');
-console.log(`mode: ${manifest.draft ? 'draft' : 'production'}${DRAFT ? ' (--draft)' : ''}${ALLOW_CONTENT_GAPS ? ' (--allow-content-gaps)' : ''}`);
+console.log(`mode: ${manifest.draft ? 'draft' : 'production'}${ALLOW_CONTENT_GAPS ? ' (allow-content-gaps)' : ''}`);
 console.log(`pages total: ${pages.size}`);
+console.log(`redirect-stub: ${stubs.size}`);
 console.log('page types:');
 for (const [k, v] of Object.entries(typeCounts)) console.log(`  ${k}: ${v}`);
 console.log(`template pages (pair): ${templateCount}`);
@@ -359,6 +433,8 @@ console.log(`template:narrative ratio: ${ratio} : 1`);
 console.log(`click depth distribution (indexable): 0=${depthDist[0]} 1=${depthDist[1]} 2=${depthDist[2]} 3=${depthDist[3]} >3=${depthDist.over3} unreachable=${depthDist.unreachable}`);
 console.log(`internal references checked: anchors=${internalRefCount.anchors} assets=${internalRefCount.assets}`);
 console.log(`broken internal links: ${broken.length}`);
+const publishedLegacy = legacyPairs.filter((p) => pages.has(p.path)).length;
+console.log(`legacy pair coverage: ${legacyPairs.length} URLs (${publishedLegacy} published, ${stubs.size} redirect-stub)`);
 
 if (contentGaps.length > 0) {
   console.log(`CONTENT GAPS (${ALLOW_CONTENT_GAPS ? 'reported, allowed' : 'FAILING'}): ${contentGaps.length}`);
@@ -368,6 +444,7 @@ if (failures.length > 0) {
   console.log(`FAILURES: ${failures.length}`);
   for (const f of failures) console.log(`  FAIL: ${f}`);
 }
-const exitFail = failures.length > 0 || (!ALLOW_CONTENT_GAPS && contentGaps.length > 0);
+// When ALLOW_CONTENT_GAPS=1 content issues are routed to contentGaps (not failures).
+const exitFail = failures.length > 0;
 console.log(exitFail ? 'RESULT: FAIL' : 'RESULT: PASS');
 process.exit(exitFail ? 1 : 0);

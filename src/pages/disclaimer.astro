@@ -1,19 +1,9 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import { breadcrumbSchema, type BreadcrumbItem } from '@/lib/schema';
-
-const breadcrumbs: BreadcrumbItem[] = [
-  { name: 'Home', url: '/' },
-  { name: 'Disclaimer', url: '/disclaimer/' },
-];
+import StaticPage from '@/components/StaticPage.astro';
 ---
-<BaseLayout
-  title="Disclaimer — QConvert"
-  description="Disclaimer for QConvert."
-  breadcrumbs={breadcrumbs}
-  schemas={[breadcrumbSchema(breadcrumbs)]}
->
-  <article class="container-page py-10">
-    <h1 class="text-2xl font-bold text-slate-900">Disclaimer</h1>
-  </article>
-</BaseLayout>
+<StaticPage
+  slug="disclaimer"
+  fallbackTitle="Disclaimer"
+  fallbackDescription="Disclaimer for QConvert."
+  breadcrumbName="Disclaimer"
+/>
