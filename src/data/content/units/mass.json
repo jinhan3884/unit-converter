@@ -1,0 +1,74 @@
+{
+  "kg": {
+    "definition": "The kilogram (kg) is the SI base unit of mass. It is defined by fixing the Planck constant at exactly 6.626 070 15 × 10⁻³⁴ J·s.",
+    "history": "The kilogram was first defined in the 1790s as the mass of one liter of water. From 1889 to 2019 it was defined by the International Prototype of the Kilogram, a platinum-iridium cylinder kept near Paris. The 2019 redefinition tied it to the Planck constant.",
+    "usage": "The kilogram is used for body mass, food, freight, and materials worldwide, and as the base for mass-related engineering quantities such as density (kg/m³).",
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      }
+    ],
+    "reviewed": true
+  },
+  "g": {
+    "definition": "The gram (g) is a unit of mass equal to one thousandth of a kilogram: 1 g = 0.001 kg. It is the unit to which SI prefixes are attached for mass (milligram, microgram).",
+    "history": "In the original metric system the gram was the base unit, defined as the mass of one cubic centimeter of water at the melting point of ice. Because it was too small for a practical standard, the kilogram became the base unit.",
+    "usage": "Grams are used for food portions and nutrition labels, postage, jewelry, laboratory samples, and soil sample masses in geotechnical testing.",
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      }
+    ],
+    "reviewed": true
+  },
+  "t": {
+    "definition": "The tonne (t), also called the metric ton, is a unit of mass equal to 1 000 kg. It is accepted for use with the SI.",
+    "history": "The tonne was introduced with the metric system as the mass of one cubic meter of water. The spelling tonne distinguishes it from the British long ton and the US short ton.",
+    "usage": "Tonnes are used for cargo, vessel displacement, crane capacity, materials such as steel and aggregate, and greenhouse gas emissions.",
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      },
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      }
+    ],
+    "reviewed": true
+  },
+  "lb": {
+    "definition": "The pound (lb), or avoirdupois pound, is a unit of mass defined as exactly 0.453 592 37 kg. One pound is 16 ounces.",
+    "history": "The pound descends from the Roman libra, which is why its symbol is lb. Several different pounds were used in England; the avoirdupois pound became the common one for trade. Its exact metric value was agreed in 1959.",
+    "usage": "Pounds are used in the United States for body weight, groceries, and shipping, and in the United Kingdom alongside kilograms. In engineering, pounds of mass must be distinguished from pound-force (lbf).",
+    "sources": [
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      },
+      {
+        "title": "NIST Handbook 44, Appendix C — General Tables of Units of Measurement",
+        "url": "https://www.nist.gov/pml/owm/publications/nist-handbooks/handbook-44"
+      }
+    ],
+    "reviewed": true
+  },
+  "oz": {
+    "definition": "The ounce (oz), or avoirdupois ounce, is a unit of mass equal to 1/16 pound, exactly 28.349 523 125 g.",
+    "history": "The avoirdupois ounce comes from the same medieval trade system as the avoirdupois pound. It is different from the troy ounce (about 31.103 g) still used for precious metals.",
+    "usage": "Ounces are used in the United States for food packaging, postage, and portion sizes. The ounce of mass should not be confused with the US fluid ounce, a unit of volume.",
+    "sources": [
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      },
+      {
+        "title": "NIST Handbook 44, Appendix C — General Tables of Units of Measurement",
+        "url": "https://www.nist.gov/pml/owm/publications/nist-handbooks/handbook-44"
+      }
+    ],
+    "reviewed": true
+  }
+}

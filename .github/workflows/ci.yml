@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Strict build
+        env:
+          QCONVERT_ALLOW_GAPS: ""
+          QCONVERT_DRAFT: ""
+        run: npm run build
+
+      - name: Reject draft build artifacts
+        run: |
+          if [ -e dist/DRAFT_BUILD ]; then
+            echo "::error::dist/DRAFT_BUILD detected — failing CI."
+            exit 1
+          fi
+
+      - name: Validate _redirects
+        run: |
+          if [ ! -f dist/_redirects ]; then
+            echo "::error::dist/_redirects is missing."
+            exit 1
+          fi
+          count=$(awk 'NF && $1 !~ /^#/' dist/_redirects | wc -l)
+          echo "_redirects rows: $count"
+          if [ "$count" -gt 2000 ]; then
+            echo "::error::dist/_redirects has $count rows (limit 2000)."
+            exit 1
+          fi

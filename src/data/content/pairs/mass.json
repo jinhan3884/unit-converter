@@ -1,0 +1,315 @@
+{
+  "kg__lb": {
+    "context": "Kilograms to pounds is used for body weight, luggage allowances, gym equipment, and shipping, especially when dealing with US or UK customers and websites.",
+    "example": {
+      "scenario": "A checked bag weighs 23 kg, a common airline limit; express the weight in pounds.",
+      "value": 23
+    },
+    "shortcut": "Double it and add 10%: 23 × 2 = 46, plus 4.6 ≈ 50.6 lb. The exact factor is 2.204 62.",
+    "tableValues": [
+      1,
+      2,
+      5,
+      10,
+      20,
+      23,
+      50,
+      70,
+      100,
+      1000
+    ],
+    "faq": [
+      {
+        "q": "How many pounds is 1 kg?",
+        "a": "1 kg = 2.20462 lb."
+      },
+      {
+        "q": "Is kg weight or mass?",
+        "a": "Strictly mass. In everyday use, kilograms and pounds are both used as weight, and the conversion between them is the same either way."
+      }
+    ],
+    "reviewed": true
+  },
+  "lb__kg": {
+    "context": "Pounds to kilograms is needed for US recipes and products, body weight from American sources, freight quotes, and equipment weights on imported machinery.",
+    "example": {
+      "scenario": "A dumbbell is marked 45 lb; find its mass in kilograms.",
+      "value": 45
+    },
+    "shortcut": "Halve it and subtract 10%: 45 / 2 = 22.5, minus 2.25 ≈ 20.3 kg. The exact factor is 0.453 592 37.",
+    "tableValues": [
+      1,
+      2,
+      5,
+      10,
+      25,
+      45,
+      100,
+      150,
+      200,
+      1000
+    ],
+    "faq": [
+      {
+        "q": "How many kg is 1 lb?",
+        "a": "Exactly 0.453 592 37 kg."
+      },
+      {
+        "q": "How many kg is 150 lb?",
+        "a": "68.04 kg."
+      }
+    ],
+    "reviewed": true
+  },
+  "g__oz": {
+    "context": "Grams to ounces is used in cooking, coffee and tea portions, postage, and when reading metric food packaging in the United States.",
+    "example": {
+      "scenario": "A recipe calls for 250 g of flour; convert it to ounces for a US kitchen scale.",
+      "value": 250
+    },
+    "shortcut": "Divide by 28 for a quick estimate, or multiply by 0.035.",
+    "tableValues": [
+      1,
+      5,
+      10,
+      25,
+      50,
+      100,
+      250,
+      500,
+      750,
+      1000
+    ],
+    "faq": [
+      {
+        "q": "How many ounces is 100 g?",
+        "a": "3.527 oz (avoirdupois)."
+      },
+      {
+        "q": "Does this apply to gold?",
+        "a": "No. Precious metals use the troy ounce, about 31.103 g, not the avoirdupois ounce of 28.35 g used here."
+      }
+    ],
+    "reviewed": true,
+    "pitfall": "Troy ounces (precious metals) and fluid ounces (volume) are different units."
+  },
+  "oz__g": {
+    "context": "Ounces to grams is needed for US recipes, portion sizes, and package weights when working with metric kitchen scales or nutrition data.",
+    "example": {
+      "scenario": "A steak is sold as 8 oz; find its mass in grams.",
+      "value": 8
+    },
+    "shortcut": "Multiply by 28 for a quick estimate, or by 30 for a rough one. The exact factor is 28.349 523 125.",
+    "tableValues": [
+      0.5,
+      1,
+      2,
+      4,
+      6,
+      8,
+      12,
+      16,
+      24,
+      32
+    ],
+    "faq": [
+      {
+        "q": "How many grams are in 1 ounce?",
+        "a": "Exactly 28.349 523 125 g (avoirdupois ounce)."
+      },
+      {
+        "q": "Is 1 fl oz equal to 1 oz?",
+        "a": "Only approximately, and only for water. A fluid ounce is a volume (29.57 mL); an ounce is a mass (28.35 g)."
+      }
+    ],
+    "reviewed": true,
+    "pitfall": "A US fluid ounce measures volume, not mass."
+  },
+  "lb__oz": {
+    "context": "Pounds to ounces is used to split pound weights into ounces for recipes, baby weights, postage, and portioning in the US system.",
+    "example": {
+      "scenario": "A newborn weighs 7.5 lb; express the weight in ounces.",
+      "value": 7.5
+    },
+    "shortcut": "Multiply by 16. For decimals: 0.25 lb = 4 oz, 0.5 lb = 8 oz, 0.75 lb = 12 oz.",
+    "tableValues": [
+      0.25,
+      0.5,
+      1,
+      1.5,
+      2,
+      3,
+      5,
+      7.5,
+      10,
+      20
+    ],
+    "faq": [
+      {
+        "q": "How do I write 7.5 lb in pounds and ounces?",
+        "a": "7.5 lb = 7 lb 8 oz, because 0.5 lb is 8 oz."
+      },
+      {
+        "q": "How many ounces are in a pound?",
+        "a": "Exactly 16 avoirdupois ounces."
+      }
+    ],
+    "reviewed": true
+  },
+  "oz__lb": {
+    "context": "Ounces to pounds is used to total up items weighed in ounces, such as ingredients, parcels, or products, into pounds for shipping or bulk purchasing.",
+    "example": {
+      "scenario": "Twelve packages weighing 14 oz each total 168 oz; express the total in pounds.",
+      "value": 168
+    },
+    "shortcut": "Divide by 16. The remainder is leftover ounces: 168 oz = 10 lb 8 oz.",
+    "tableValues": [
+      1,
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      48,
+      64,
+      100
+    ],
+    "faq": [
+      {
+        "q": "How many pounds is 40 oz?",
+        "a": "40 / 16 = 2.5 lb, or 2 lb 8 oz."
+      },
+      {
+        "q": "Is 1.5 lb equal to 1 lb 5 oz?",
+        "a": "No. 1.5 lb is 1 lb 8 oz."
+      }
+    ],
+    "reviewed": true
+  },
+  "kg__g": {
+    "context": "Kilograms to grams is used in cooking, laboratory work, and portioning, and when scaling recipes or material quantities between bulk and portion sizes.",
+    "example": {
+      "scenario": "A bag holds 2.5 kg of rice; find the mass in grams to divide it into 200 g portions.",
+      "value": 2.5
+    },
+    "shortcut": "Multiply by 1 000: move the decimal point three places to the right.",
+    "tableValues": [
+      0.001,
+      0.01,
+      0.1,
+      0.25,
+      0.5,
+      1,
+      1.5,
+      2.5,
+      5,
+      10
+    ],
+    "faq": [
+      {
+        "q": "How many grams are in 0.75 kg?",
+        "a": "750 g."
+      },
+      {
+        "q": "Why is the kilogram the base unit, not the gram?",
+        "a": "Historically the gram was too small for a practical physical standard, so the kilogram prototype became the reference."
+      }
+    ],
+    "reviewed": true
+  },
+  "g__kg": {
+    "context": "Grams to kilograms is used to total small masses: ingredients, soil samples in a laboratory, parts in a shipment, or daily portions over a month.",
+    "example": {
+      "scenario": "A soil sample weighs 1 850 g wet; express the mass in kilograms for a test sheet.",
+      "value": 1850
+    },
+    "shortcut": "Divide by 1 000: move the decimal point three places to the left.",
+    "tableValues": [
+      1,
+      10,
+      50,
+      100,
+      250,
+      500,
+      750,
+      1000,
+      2500,
+      10000
+    ],
+    "faq": [
+      {
+        "q": "How many kg is 500 g?",
+        "a": "0.5 kg."
+      },
+      {
+        "q": "How many grams make one kilogram?",
+        "a": "Exactly 1 000 g."
+      }
+    ],
+    "reviewed": true
+  },
+  "t__lb": {
+    "context": "Tonnes to pounds is used in shipping, construction, and engineering when metric tonnage must be reported to US clients, or compared with equipment ratings in pounds.",
+    "example": {
+      "scenario": "A crane lift weighs 12 t (tonnes); express the load in pounds for a US rigging chart.",
+      "value": 12
+    },
+    "shortcut": "Multiply by 2 205 for a quick estimate (precise factor 2 204.62).",
+    "tableValues": [
+      0.5,
+      1,
+      2,
+      5,
+      10,
+      12,
+      20,
+      50,
+      100,
+      1000
+    ],
+    "faq": [
+      {
+        "q": "How many pounds is a metric ton?",
+        "a": "1 t = 2 204.62 lb."
+      },
+      {
+        "q": "Is a metric ton the same as a US ton?",
+        "a": "No. A US short ton is 2 000 lb, about 9% lighter than a tonne (2 204.62 lb)."
+      }
+    ],
+    "reviewed": true,
+    "pitfall": "Check whether 'ton' in a US document means a short ton (2 000 lb), not a tonne."
+  },
+  "lb__t": {
+    "context": "Pounds to tonnes is used to turn US equipment weights, cargo manifests, and material quantities into metric tonnes.",
+    "example": {
+      "scenario": "An excavator has an operating weight of 48 000 lb; express it in tonnes.",
+      "value": 48000
+    },
+    "shortcut": "Divide by 2 205 for a quick estimate.",
+    "tableValues": [
+      100,
+      500,
+      1000,
+      2000,
+      2204.62,
+      5000,
+      10000,
+      20000,
+      48000,
+      100000
+    ],
+    "faq": [
+      {
+        "q": "How many tonnes is 2 000 lb?",
+        "a": "0.9072 t, which is one US short ton."
+      },
+      {
+        "q": "How many pounds make one tonne?",
+        "a": "2 204.622 6 lb."
+      }
+    ],
+    "reviewed": true
+  }
+}

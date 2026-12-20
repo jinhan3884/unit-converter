@@ -1,0 +1,501 @@
+{
+  "kpa__psi": {
+    "context": "kPa to psi is used to compare tire pressures, hydraulic and pneumatic ratings, and test pressures between metric documents and US equipment.",
+    "example": {
+      "scenario": "A tire placard specifies 240 kPa; find the pressure in psi for a US gauge.",
+      "value": 240
+    },
+    "shortcut": "Divide by 7, or multiply by 0.145.",
+    "tableValues": [
+      1,
+      10,
+      50,
+      100,
+      200,
+      240,
+      300,
+      500,
+      1000,
+      10000
+    ],
+    "faq": [
+      {
+        "q": "How many psi is 100 kPa?",
+        "a": "14.504 psi."
+      },
+      {
+        "q": "Is the tire pressure gauge or absolute?",
+        "a": "Gauge. Tire pressures are always above atmospheric, and the conversion keeps them as gauge values."
+      }
+    ],
+    "reviewed": true,
+    "pitfall": "Gauge stays gauge: the conversion does not add atmospheric pressure."
+  },
+  "psi__kpa": {
+    "context": "psi to kPa is used to read US tire, hydraulic, and pressure-vessel ratings in SI units, and to convert pressures in US geotechnical and pipeline reports.",
+    "example": {
+      "scenario": "A hydraulic jack is rated at 10 000 psi; express the pressure in kPa.",
+      "value": 10000
+    },
+    "shortcut": "Multiply by 7 for a quick estimate (precise factor 6.895).",
+    "tableValues": [
+      1,
+      5,
+      10,
+      14.7,
+      30,
+      50,
+      100,
+      500,
+      1000,
+      10000
+    ],
+    "faq": [
+      {
+        "q": "What is 32 psi in kPa?",
+        "a": "220.6 kPa."
+      },
+      {
+        "q": "What is psig vs psia?",
+        "a": "psig is gauge pressure; psia is absolute. psia ≈ psig + 14.7 at sea level."
+      }
+    ],
+    "reviewed": true
+  },
+  "bar__psi": {
+    "context": "bar to psi is used for compressors, diving cylinders, hydraulic systems, and pressure washers whose ratings are given in bar but compared with US equipment.",
+    "example": {
+      "scenario": "A scuba cylinder is filled to 200 bar; express the pressure in psi.",
+      "value": 200
+    },
+    "shortcut": "Multiply by 14.5.",
+    "tableValues": [
+      0.5,
+      1,
+      2,
+      5,
+      10,
+      50,
+      100,
+      200,
+      300,
+      700
+    ],
+    "faq": [
+      {
+        "q": "How many psi is 1 bar?",
+        "a": "14.5038 psi."
+      },
+      {
+        "q": "Is 1 bar equal to 1 atm?",
+        "a": "No, but close: 1 atm = 1.013 25 bar."
+      }
+    ],
+    "reviewed": true
+  },
+  "psi__bar": {
+    "context": "psi to bar is used to read US compressor, tire, and hydraulic ratings in bar, the common unit in Europe and Asia.",
+    "example": {
+      "scenario": "A US air compressor shuts off at 125 psi; express the pressure in bar.",
+      "value": 125
+    },
+    "shortcut": "Divide by 14.5, or multiply by 0.069.",
+    "tableValues": [
+      1,
+      10,
+      14.5,
+      30,
+      50,
+      100,
+      125,
+      500,
+      1000,
+      3000
+    ],
+    "faq": [
+      {
+        "q": "How many bar is 100 psi?",
+        "a": "6.8948 bar."
+      },
+      {
+        "q": "Is barg the same as psig?",
+        "a": "No. Both are gauge pressures measured relative to the atmosphere, but in different units: 1 barg = 14.503 8 psig."
+      }
+    ],
+    "reviewed": true
+  },
+  "mpa__psi": {
+    "context": "MPa to psi is used to express material strengths and high pressures in US units, for example concrete strength or hydraulic system ratings.",
+    "example": {
+      "scenario": "Concrete is specified with a compressive strength of 30 MPa; express it in psi for a US specification.",
+      "value": 30
+    },
+    "shortcut": "Multiply by 145.",
+    "tableValues": [
+      0.1,
+      1,
+      5,
+      10,
+      20,
+      25,
+      30,
+      40,
+      50,
+      100
+    ],
+    "faq": [
+      {
+        "q": "How many psi is 1 MPa?",
+        "a": "145.04 psi."
+      },
+      {
+        "q": "Is 4 000 psi concrete about 28 MPa?",
+        "a": "Yes: 4 000 psi = 27.58 MPa."
+      }
+    ],
+    "reviewed": true
+  },
+  "psi__mpa": {
+    "context": "psi to MPa is used to convert US concrete, grout, and rock strengths and high pressures into SI units for design calculations.",
+    "example": {
+      "scenario": "A US specification calls for 5 000 psi concrete; express the strength in MPa.",
+      "value": 5000
+    },
+    "shortcut": "Divide by 145, or multiply by 0.0069.",
+    "tableValues": [
+      100,
+      500,
+      1000,
+      2500,
+      3000,
+      4000,
+      5000,
+      6000,
+      10000,
+      20000
+    ],
+    "faq": [
+      {
+        "q": "How many MPa is 3 000 psi?",
+        "a": "20.68 MPa."
+      },
+      {
+        "q": "Is MPa the same as N/mm²?",
+        "a": "Yes, exactly."
+      }
+    ],
+    "reviewed": true
+  },
+  "atm__kpa": {
+    "context": "atm to kPa is used to convert reference pressures in chemistry and gas data, and to express pressures given in atmospheres in SI units.",
+    "example": {
+      "scenario": "A pressure vessel test lists 3 atm absolute; express it in kPa.",
+      "value": 3
+    },
+    "shortcut": "Multiply by 101.325 (or roughly 100).",
+    "tableValues": [
+      0.5,
+      1,
+      2,
+      3,
+      5,
+      10,
+      20,
+      50,
+      100,
+      200
+    ],
+    "faq": [
+      {
+        "q": "What is 1 atm in kPa?",
+        "a": "Exactly 101.325 kPa."
+      },
+      {
+        "q": "Is atmospheric pressure always 1 atm?",
+        "a": "No. Actual air pressure changes with weather and altitude; 1 atm is a defined reference."
+      }
+    ],
+    "reviewed": true
+  },
+  "kpa__atm": {
+    "context": "kPa to atm is used to express SI pressures as multiples of standard atmospheric pressure in gas calculations and diving or chamber work.",
+    "example": {
+      "scenario": "A chamber is pressurized to 250 kPa absolute; express it in atmospheres.",
+      "value": 250
+    },
+    "shortcut": "Divide by 101.3 (or roughly 100).",
+    "tableValues": [
+      10,
+      50,
+      100,
+      101.325,
+      200,
+      250,
+      500,
+      1000,
+      5000,
+      10000
+    ],
+    "faq": [
+      {
+        "q": "How many atm is 100 kPa?",
+        "a": "0.98692 atm."
+      },
+      {
+        "q": "What is the difference between atm and bar?",
+        "a": "1 atm = 101.325 kPa; 1 bar = 100 kPa exactly."
+      }
+    ],
+    "reviewed": true
+  },
+  "mmhg__kpa": {
+    "context": "mmHg to kPa is used to convert blood pressure readings and vacuum levels into SI units, as many medical and scientific journals require.",
+    "example": {
+      "scenario": "A blood pressure reading is 120 mmHg systolic; express it in kPa.",
+      "value": 120
+    },
+    "shortcut": "Multiply by 0.133, or divide by 7.5.",
+    "tableValues": [
+      1,
+      10,
+      50,
+      80,
+      100,
+      120,
+      140,
+      200,
+      500,
+      760
+    ],
+    "faq": [
+      {
+        "q": "What is 760 mmHg in kPa?",
+        "a": "101.325 kPa, essentially one standard atmosphere."
+      },
+      {
+        "q": "Is mmHg the same as torr?",
+        "a": "Almost: they differ by less than one part in six million."
+      }
+    ],
+    "reviewed": true
+  },
+  "kpa__mmhg": {
+    "context": "kPa to mmHg is used to express SI pressure values in the traditional units of medicine and vacuum technology.",
+    "example": {
+      "scenario": "A vacuum pump reaches 10 kPa absolute; express the pressure in mmHg.",
+      "value": 10
+    },
+    "shortcut": "Multiply by 7.5.",
+    "tableValues": [
+      0.1,
+      1,
+      5,
+      10,
+      13.3,
+      16,
+      20,
+      50,
+      100,
+      101.325
+    ],
+    "faq": [
+      {
+        "q": "How many mmHg is 1 kPa?",
+        "a": "7.5006 mmHg."
+      },
+      {
+        "q": "Why is mmHg still used?",
+        "a": "Mercury manometers were the standard for blood pressure for over a century, and the unit stayed in clinical practice."
+      }
+    ],
+    "reviewed": true
+  },
+  "kgfcm2__mpa": {
+    "context": "kgf/cm² to MPa is used to update older Korean and Japanese drawings, reports, and gauges to SI units, especially concrete strengths and hydraulic pressures.",
+    "example": {
+      "scenario": "An older Korean drawing specifies concrete with fck = 240 kgf/cm²; express it in MPa.",
+      "value": 240
+    },
+    "shortcut": "Divide by 10 for a quick estimate (2% high). Exact: × 0.098 066 5.",
+    "tableValues": [
+      1,
+      10,
+      50,
+      100,
+      180,
+      210,
+      240,
+      270,
+      300,
+      1000
+    ],
+    "faq": [
+      {
+        "q": "Is 240 kgf/cm² the same as 24 MPa?",
+        "a": "Not quite: 240 kgf/cm² = 23.54 MPa. Design standards often round to 24 MPa, but the exact value is 2% lower."
+      },
+      {
+        "q": "What is a technical atmosphere (at)?",
+        "a": "Another name for 1 kgf/cm² (98.0665 kPa)."
+      }
+    ],
+    "reviewed": true,
+    "pitfall": "Dividing by 10 overstates the value by about 2%."
+  },
+  "mpa__kgfcm2": {
+    "context": "MPa to kgf/cm² is used to compare modern SI design values with older specifications, gauge scales, and test reports in metric technical units.",
+    "example": {
+      "scenario": "A concrete mix is designed for 27 MPa; express it in kgf/cm² to compare with older records.",
+      "value": 27
+    },
+    "shortcut": "Multiply by 10 for a quick estimate (2% low). Precise: × 10.197.",
+    "tableValues": [
+      0.1,
+      1,
+      5,
+      10,
+      21,
+      24,
+      27,
+      30,
+      40,
+      100
+    ],
+    "faq": [
+      {
+        "q": "How many kgf/cm² is 1 MPa?",
+        "a": "10.1972 kgf/cm²."
+      },
+      {
+        "q": "Why do some gauges still read kgf/cm²?",
+        "a": "Many older gauges and Asian equipment use metric technical units; they read almost the same as bar (1 kgf/cm² = 0.981 bar)."
+      }
+    ],
+    "reviewed": true
+  },
+  "ksi__mpa": {
+    "context": "ksi to MPa is used to convert US steel and material strengths, such as yield and tensile strength, to SI units for design.",
+    "example": {
+      "scenario": "ASTM A572 Grade 50 steel has a minimum yield strength of 50 ksi; express it in MPa.",
+      "value": 50
+    },
+    "shortcut": "Multiply by 7 for a quick estimate (precise factor 6.895).",
+    "tableValues": [
+      1,
+      10,
+      20,
+      30,
+      36,
+      50,
+      60,
+      65,
+      100,
+      150
+    ],
+    "faq": [
+      {
+        "q": "What is 36 ksi in MPa?",
+        "a": "248.2 MPa, the minimum yield strength of ASTM A36 steel."
+      },
+      {
+        "q": "What does ksi stand for?",
+        "a": "Kilopound-force per square inch: 1 000 psi."
+      }
+    ],
+    "reviewed": true
+  },
+  "mpa__ksi": {
+    "context": "MPa to ksi is used to express SI material strengths in US units for American codes, mill certificates, and specifications.",
+    "example": {
+      "scenario": "A steel grade has a yield strength of 355 MPa; express it in ksi.",
+      "value": 355
+    },
+    "shortcut": "Divide by 7 for a quick estimate (precise factor 6.895).",
+    "tableValues": [
+      100,
+      200,
+      235,
+      250,
+      275,
+      355,
+      420,
+      460,
+      500,
+      690
+    ],
+    "faq": [
+      {
+        "q": "How many ksi is 355 MPa?",
+        "a": "51.49 ksi."
+      },
+      {
+        "q": "Is ksi used for concrete?",
+        "a": "Sometimes, for example 4 ksi concrete, but psi is more common for concrete."
+      }
+    ],
+    "reviewed": true
+  },
+  "tfm2__kpa": {
+    "context": "tf/m² to kPa is used to convert bearing capacities, earth pressures, and overburden stresses in older Korean and Japanese geotechnical reports into SI units.",
+    "example": {
+      "scenario": "An older report gives an allowable bearing capacity of 30 tf/m²; express it in kPa.",
+      "value": 30
+    },
+    "shortcut": "Multiply by 10 for a quick estimate (2% high). Exact: × 9.806 65.",
+    "tableValues": [
+      1,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50,
+      100
+    ],
+    "faq": [
+      {
+        "q": "Is 1 tf/m² equal to 10 kPa?",
+        "a": "Approximately. 1 tf/m² = 9.806 65 kPa exactly, so ×10 overstates by about 2%."
+      },
+      {
+        "q": "Are t/m² and tf/m² the same?",
+        "a": "In practice they are used as the same stress, assuming standard gravity: both equal 9.806 65 kPa."
+      }
+    ],
+    "reviewed": true,
+    "pitfall": "Multiplying by 10 overstates stresses by 2%, which matters in bearing-capacity checks."
+  },
+  "kpa__tfm2": {
+    "context": "kPa to tf/m² is used to compare SI geotechnical results with older Korean and Japanese records and design charts in metric technical units.",
+    "example": {
+      "scenario": "A plate load test gives an ultimate bearing pressure of 600 kPa; express it in tf/m².",
+      "value": 600
+    },
+    "shortcut": "Divide by 10 for a quick estimate (2% low). Exact: ÷ 9.806 65.",
+    "tableValues": [
+      10,
+      50,
+      100,
+      150,
+      200,
+      300,
+      400,
+      500,
+      600,
+      1000
+    ],
+    "faq": [
+      {
+        "q": "How many tf/m² is 100 kPa?",
+        "a": "10.197 tf/m²."
+      },
+      {
+        "q": "Why are old geotechnical reports in tf/m²?",
+        "a": "Before Korean and Japanese codes changed to SI, soil stresses were routinely expressed in metric technical units."
+      }
+    ],
+    "reviewed": true
+  }
+}

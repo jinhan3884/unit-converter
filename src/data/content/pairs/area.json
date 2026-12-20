@@ -1,0 +1,251 @@
+{
+  "m2__ft2": {
+    "context": "Square meters to square feet is used for floor area in real estate listings, office space, and construction quantities shared with US clients.",
+    "example": {
+      "scenario": "An apartment has 85 m² of floor area; express it in square feet.",
+      "value": 85
+    },
+    "shortcut": "Multiply by 10.76, or by 10 and add 7.6%.",
+    "tableValues": [
+      1,
+      5,
+      10,
+      20,
+      50,
+      85,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "faq": [
+      {
+        "q": "How many sq ft is 1 m²?",
+        "a": "10.7639 ft²."
+      },
+      {
+        "q": "Why not multiply by 3.28?",
+        "a": "Area has two dimensions, so the length factor is squared: 3.2808² ≈ 10.764."
+      }
+    ],
+    "reviewed": true,
+    "pitfall": "Use the squared factor (10.764), not the length factor (3.28)."
+  },
+  "ft2__m2": {
+    "context": "Square feet to square meters is used to read US floor plans, property listings, and building code areas in metric terms.",
+    "example": {
+      "scenario": "A US house is listed at 2 000 sq ft; express its area in square meters.",
+      "value": 2000
+    },
+    "shortcut": "Divide by 10.76, or multiply by 0.093.",
+    "tableValues": [
+      1,
+      10,
+      50,
+      100,
+      500,
+      1000,
+      2000,
+      2500,
+      5000,
+      10000
+    ],
+    "faq": [
+      {
+        "q": "How many m² is 1 sq ft?",
+        "a": "Exactly 0.092 903 04 m²."
+      },
+      {
+        "q": "How many m² is 1 000 sq ft?",
+        "a": "92.90 m²."
+      }
+    ],
+    "reviewed": true
+  },
+  "ac__ha": {
+    "context": "Acres to hectares is used for farmland, forestry, and land development when US or UK land areas must be reported in metric units.",
+    "example": {
+      "scenario": "A farm is 160 acres (a quarter section); express the area in hectares.",
+      "value": 160
+    },
+    "shortcut": "Multiply by 0.4 for a quick estimate (precise factor 0.404 69).",
+    "tableValues": [
+      0.25,
+      0.5,
+      1,
+      5,
+      10,
+      40,
+      100,
+      160,
+      640,
+      1000
+    ],
+    "faq": [
+      {
+        "q": "How many hectares is 1 acre?",
+        "a": "0.40469 ha."
+      },
+      {
+        "q": "Is the US survey acre different?",
+        "a": "Slightly: about 4 ppm larger. It matters only for precise land records."
+      }
+    ],
+    "reviewed": true
+  },
+  "ha__ac": {
+    "context": "Hectares to acres is used to describe metric land areas to US or UK audiences: farms, parks, development sites, and wind farm leases.",
+    "example": {
+      "scenario": "A development site covers 12 ha; express it in acres.",
+      "value": 12
+    },
+    "shortcut": "Multiply by 2.5 for a quick estimate (precise factor 2.471).",
+    "tableValues": [
+      0.1,
+      0.5,
+      1,
+      2,
+      5,
+      10,
+      12,
+      50,
+      100,
+      1000
+    ],
+    "faq": [
+      {
+        "q": "How many acres is 1 hectare?",
+        "a": "2.4711 ac."
+      },
+      {
+        "q": "How big is a hectare?",
+        "a": "A square 100 m × 100 m, about the size of a large city block or 1.4 soccer pitches."
+      }
+    ],
+    "reviewed": true
+  },
+  "ac__m2": {
+    "context": "Acres to square meters is used when land parcels described in acres must be entered into metric site plans or GIS.",
+    "example": {
+      "scenario": "A parcel is 2.5 acres; find its area in square meters.",
+      "value": 2.5
+    },
+    "shortcut": "Multiply by 4 000 for a quick estimate (precise factor 4 046.86).",
+    "tableValues": [
+      0.1,
+      0.25,
+      0.5,
+      1,
+      2,
+      2.5,
+      5,
+      10,
+      20,
+      100
+    ],
+    "faq": [
+      {
+        "q": "How many m² is an acre?",
+        "a": "Exactly 4 046.856 422 4 m² (international acre)."
+      },
+      {
+        "q": "How many sq ft is an acre?",
+        "a": "43 560 ft²."
+      }
+    ],
+    "reviewed": true
+  },
+  "m2__ac": {
+    "context": "Square meters to acres is used to express metric plot sizes in acres for US or UK buyers and documents.",
+    "example": {
+      "scenario": "A plot measures 10 000 m²; express it in acres.",
+      "value": 10000
+    },
+    "shortcut": "Divide by 4 000 for a quick estimate.",
+    "tableValues": [
+      100,
+      500,
+      1000,
+      2000,
+      4046.86,
+      5000,
+      10000,
+      20000,
+      50000,
+      100000
+    ],
+    "faq": [
+      {
+        "q": "How many acres is 1 000 m²?",
+        "a": "0.2471 ac."
+      },
+      {
+        "q": "Is 10 000 m² one hectare?",
+        "a": "Yes, exactly, which is about 2.47 acres."
+      }
+    ],
+    "reviewed": true
+  },
+  "km2__mi2": {
+    "context": "Square kilometers to square miles is used to compare the area of cities, countries, lakes, and catchments between metric and US or UK sources.",
+    "example": {
+      "scenario": "A city covers 605 km²; express its area in square miles.",
+      "value": 605
+    },
+    "shortcut": "Multiply by 0.39 (or divide by 2.59).",
+    "tableValues": [
+      1,
+      10,
+      50,
+      100,
+      250,
+      605,
+      1000,
+      5000,
+      10000,
+      100000
+    ],
+    "faq": [
+      {
+        "q": "How many sq mi is 1 km²?",
+        "a": "0.38610 mi²."
+      },
+      {
+        "q": "Why is the factor not 0.62?",
+        "a": "0.62 is the length factor (km to mi). Area uses its square: 0.6214² ≈ 0.386."
+      }
+    ],
+    "reviewed": true
+  },
+  "mi2__km2": {
+    "context": "Square miles to square kilometers is used to read US or UK area figures for states, counties, and parks in metric terms.",
+    "example": {
+      "scenario": "A national park covers 3 472 mi²; express it in square kilometers.",
+      "value": 3472
+    },
+    "shortcut": "Multiply by 2.6 for a quick estimate (precise factor 2.59).",
+    "tableValues": [
+      1,
+      5,
+      10,
+      50,
+      100,
+      640,
+      1000,
+      3472,
+      10000,
+      100000
+    ],
+    "faq": [
+      {
+        "q": "How many km² is 1 sq mi?",
+        "a": "Exactly 2.589 988 110 336 km²."
+      },
+      {
+        "q": "How many acres are in a square mile?",
+        "a": "640 acres."
+      }
+    ],
+    "reviewed": true
+  }
+}

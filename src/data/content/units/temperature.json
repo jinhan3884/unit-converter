@@ -1,0 +1,38 @@
+{
+  "celsius": {
+    "definition": "The degree Celsius (°C) is the unit of Celsius temperature. A temperature in degrees Celsius equals the thermodynamic temperature in kelvins minus exactly 273.15, and one degree Celsius has the same size as one kelvin.",
+    "history": "Anders Celsius proposed a hundred-degree scale between the freezing and boiling points of water in 1742; his original scale was inverted, with 0 for boiling. The scale was called centigrade until the 9th CGPM renamed it degree Celsius in 1948.",
+    "usage": "Celsius is used for weather, cooking, medicine, and almost all scientific and engineering work outside the United States, including concrete curing and ground temperature measurements.",
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      }
+    ],
+    "reviewed": true
+  },
+  "fahrenheit": {
+    "definition": "The degree Fahrenheit (°F) is a temperature unit in which water freezes at 32 °F and boils at 212 °F at standard atmospheric pressure. One Fahrenheit degree is 5/9 of a kelvin, and t(°F) = t(°C) × 9/5 + 32.",
+    "history": "Daniel Gabriel Fahrenheit, a German-Dutch instrument maker, proposed the scale in 1724. It was widely used in English-speaking countries until most of them changed to Celsius in the second half of the 20th century.",
+    "usage": "Fahrenheit is used in the United States for weather, ovens, body temperature, and HVAC, and in a few other countries and territories.",
+    "sources": [
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      }
+    ],
+    "reviewed": true
+  },
+  "kelvin": {
+    "definition": "The kelvin (K) is the SI base unit of thermodynamic temperature. It is defined by fixing the Boltzmann constant at exactly 1.380 649 × 10⁻²³ J/K. Zero kelvin is absolute zero.",
+    "history": "William Thomson, later Lord Kelvin, proposed an absolute temperature scale in 1848. The unit was called degree Kelvin until 1967, when it became simply the kelvin. It was redefined in terms of the Boltzmann constant in 2019.",
+    "usage": "Kelvin is used in physics, chemistry, thermodynamics, cryogenics, and astronomy, and for the color temperature of light sources.",
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      }
+    ],
+    "reviewed": true
+  }
+}

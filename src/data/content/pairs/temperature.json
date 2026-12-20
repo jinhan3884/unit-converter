@@ -1,0 +1,128 @@
+{
+  "celsius__fahrenheit": {
+    "context": "Celsius to Fahrenheit is used for weather, oven settings, and body temperature when communicating with people in the United States, and for reading equipment specifications written in °F.",
+    "example": {
+      "scenario": "An oven recipe says 180 °C; find the setting on a Fahrenheit oven.",
+      "value": 180
+    },
+    "shortcut": "Double it and add 30 for a quick estimate (good near room temperature). Exact: ×1.8 + 32.",
+    "tableValues": [
+      -40,
+      -20,
+      0,
+      10,
+      20,
+      25,
+      37,
+      100,
+      180,
+      200
+    ],
+    "faq": [
+      {
+        "q": "What is 37 °C in Fahrenheit?",
+        "a": "98.6 °F, the traditional normal body temperature."
+      },
+      {
+        "q": "How do I convert a change in temperature?",
+        "a": "Multiply by 1.8 only; do not add 32. A rise of 10 °C is a rise of 18 °F."
+      }
+    ],
+    "reviewed": true,
+    "pitfall": "Temperature differences convert without the +32 offset."
+  },
+  "fahrenheit__celsius": {
+    "context": "Fahrenheit to Celsius is needed to read US weather forecasts, recipes, and HVAC or equipment specifications in metric terms.",
+    "example": {
+      "scenario": "A US weather forecast predicts 95 °F; find the temperature in Celsius.",
+      "value": 95
+    },
+    "shortcut": "Subtract 30 and halve it for a quick estimate. Exact: (°F − 32) × 5/9.",
+    "tableValues": [
+      -40,
+      0,
+      32,
+      50,
+      68,
+      72,
+      98.6,
+      212,
+      350,
+      450
+    ],
+    "faq": [
+      {
+        "q": "What is 350 °F in Celsius?",
+        "a": "176.7 °C, a common baking temperature."
+      },
+      {
+        "q": "At what temperature are °F and °C equal?",
+        "a": "At −40."
+      }
+    ],
+    "reviewed": true,
+    "pitfall": "Do not subtract 32 when converting a temperature difference."
+  },
+  "celsius__kelvin": {
+    "context": "Celsius to kelvin is used in physics, chemistry, thermodynamics, and gas law calculations, which require absolute temperature.",
+    "example": {
+      "scenario": "A gas sample is at 25 °C; find its absolute temperature for the ideal gas law.",
+      "value": 25
+    },
+    "shortcut": "Add 273.15 (or 273 for rough work).",
+    "tableValues": [
+      -273.15,
+      -196,
+      -40,
+      0,
+      20,
+      25,
+      37,
+      100,
+      500,
+      1000
+    ],
+    "faq": [
+      {
+        "q": "What is 0 °C in kelvin?",
+        "a": "273.15 K."
+      },
+      {
+        "q": "Is a change of 1 °C the same as 1 K?",
+        "a": "Yes. The two scales have the same degree size, so temperature differences are identical."
+      }
+    ],
+    "reviewed": true
+  },
+  "kelvin__celsius": {
+    "context": "Kelvin to Celsius is used to read scientific data, cryogenic temperatures, and color temperatures in everyday terms.",
+    "example": {
+      "scenario": "Liquid nitrogen boils at about 77 K; express this in Celsius.",
+      "value": 77
+    },
+    "shortcut": "Subtract 273.15.",
+    "tableValues": [
+      0,
+      4,
+      77,
+      200,
+      273.15,
+      293.15,
+      300,
+      373.15,
+      500,
+      1000
+    ],
+    "faq": [
+      {
+        "q": "What is room temperature in kelvin?",
+        "a": "About 293 to 298 K (20 to 25 °C)."
+      },
+      {
+        "q": "Can kelvin be negative?",
+        "a": "No. 0 K is absolute zero, the lowest possible temperature."
+      }
+    ],
+    "reviewed": true
+  }
+}

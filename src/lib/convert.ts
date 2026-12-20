@@ -1,5 +1,4 @@
 import type { CategoryId, Unit } from '@/types/units';
-import { getUnit } from '@/data';
 
 export interface ConversionResult {
   value: number;
@@ -33,17 +32,6 @@ export function convert(value: number, from: Unit, to: Unit): number {
     throw new Error(`Inverse factor of zero for unit ${to.id}`);
   }
   return (value * fromBase) / toBase;
-}
-
-export function convertByIds(
-  value: number,
-  category: CategoryId,
-  fromId: string,
-  toId: string,
-): number {
-  const from = getUnit(category, fromId);
-  const to = getUnit(category, toId);
-  return convert(value, from, to);
 }
 
 /** Factor multiplier between two linear units (used to build answer sentences). */

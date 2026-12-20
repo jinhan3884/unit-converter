@@ -1,6 +1,14 @@
 ---
 import { categories, getUnits, unitIdToSlug } from '@/data';
+import { getPublishedFeaturedPairs, isUnitPublished } from '@/lib/publish';
+import { getPublishedGuides, guidesForCategory } from '@/lib/guides';
+import { isDraftBuild } from '@/lib/buildMode';
+import { formatFactor } from '@/lib/format';
+import { breadcrumbSchema, faqPage, unitUrl, type BreadcrumbItem } from '@/lib/schema';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Converter from '@/components/Converter';
+import FAQ from '@/components/FAQ.astro';
+import GuideLinks from '@/components/GuideLinks.astro';
 
 export function getStaticPaths() {
   return categories.map((c) => ({ params: { category: c.slug }, props: { cat: c } }));
@@ -12,9 +20,28 @@ interface Props {
 const { cat } = Astro.props as Props;
 
 const units = getUnits(cat.id);
-const isHigh = cat.depth === 'high' || cat.depth === 'medium';
-const firstUnit = units[0];
-const popularPairs = units.filter((u) => u.id !== firstUnit.id).slice(0, 6);
+const unitMap = Object.fromEntries(units.map((u) => [u.id, u]));
+const baseUnit = units.find((u) => u.id === cat.baseUnitId) ?? units[0];
+const content = cat.content;
+const showContent = content != null && (content.reviewed === true || isDraftBuild);
+
+const toList = (value?: string[] | string): string[] => {
+  if (!value) return [];
+  return Array.isArray(value) ? value.filter((x) => x.length > 0) : [value];
+};
+
+const publishedPairs = getPublishedFeaturedPairs(cat.id).filter((p) => unitMap[p.from] && unitMap[p.to]);
+const initialPair = publishedPairs[0];
+const initialFrom = initialPair ? initialPair.from : units[0].id;
+const initialTo = initialPair ? initialPair.to : units[1].id;
+
+const commonConversionItems = publishedPairs.map((p) => ({
+  label: `${unitMap[p.from].name} to ${unitMap[p.to].name}`,
+  href: `/${cat.slug}/${unitIdToSlug(cat.id, p.from)}-to-${unitIdToSlug(cat.id, p.to)}/`,
+}));
+
+const publishedGuides = await getPublishedGuides();
+const categoryGuides = guidesForCategory(publishedGuides, cat.slug);
 
 const title = `${cat.name} Converter | Convert ${cat.shortName} Units`;
 const description = cat.description;
@@ -22,46 +49,136 @@ const description = cat.description;
 const adjacent = categories
   .filter((c) => c.id !== cat.id)
   .slice(0, 6);
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { name: 'Home', url: '/' },
+  { name: cat.name, url: `/${cat.slug}/` },
+];
+const schemas: unknown[] = [breadcrumbSchema(breadcrumbs)];
+if (content?.reviewed === true && content.faq && content.faq.length > 0) {
+  schemas.push(faqPage(content.faq));
+}
 ---
-<BaseLayout title={title} description={description} canonical={`https://qconvert.app/${cat.slug}/`}>
+<BaseLayout title={title} description={description} breadcrumbs={breadcrumbs} schemas={schemas}>
   <section class="container-page py-8">
-    <h1 class="text-2xl font-bold text-slate-900 sm:text-3xl">{cat.name} Converter</h1>
+    <h1 id="converter" class="text-2xl font-bold text-slate-900 sm:text-3xl">{cat.name} Converter</h1>
     <p class="mt-2 max-w-2xl text-slate-600">{cat.intro}</p>
 
-    <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {popularPairs.map((u) => (
-        <a
-          href={`/${cat.slug}/${unitIdToSlug(cat.id, firstUnit.id)}-to-${unitIdToSlug(cat.id, u.id)}/`}
-          class="rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-brand-700 shadow-sm hover:bg-slate-50"
-        >
-          {firstUnit.name} to {u.name}
-        </a>
-      ))}
+    <div class="mt-6">
+      <Converter
+        client:load
+        category={cat.id}
+        units={units}
+        initialFrom={initialFrom}
+        initialTo={initialTo}
+        initialValue={1}
+      />
     </div>
 
-    <h2 class="mt-10 text-lg font-semibold text-slate-900">All {cat.shortName} Units</h2>
-    <ul class="mt-3 flex flex-wrap gap-2">
-      {units.map((u) => (
-        <li class="inline-flex items-center rounded-full border border-slate-200 bg-white px-3 py-1 text-sm text-slate-700">
-          <span class="font-medium">{u.name}</span>
-          <span class="ml-1 text-slate-400">{u.symbol}</span>
-        </li>
-      ))}
-    </ul>
+    {showContent && content?.whatIs && (
+      <section class="mt-10">
+        <h2 class="text-lg font-semibold text-slate-900">What is {cat.name}?</h2>
+        <p class="mt-2 max-w-3xl text-sm text-slate-700">{content.whatIs}</p>
+      </section>
+    )}
 
-    {isHigh && (
-      <div class="mt-10">
-        <h2 class="text-lg font-semibold text-slate-900">Popular Conversions</h2>
-        <div class="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-          {units.flatMap((f) => units
-            .filter((t) => t.id !== f.id)
-            .slice(0, 1)
-            .map((t) => (
-              <a href={`/${cat.slug}/${unitIdToSlug(cat.id, f.id)}-to-${unitIdToSlug(cat.id, t.id)}/`} class="text-sm text-brand-700 hover:underline">{f.name} to {t.name}</a>
-            )))}
+    {showContent && content?.siBase && (
+      <section class="mt-8">
+        <h2 class="text-lg font-semibold text-slate-900">SI unit</h2>
+        <p class="mt-2 max-w-3xl text-sm text-slate-700">{content.siBase}</p>
+      </section>
+    )}
+
+    {showContent && content?.systems && (
+      <section class="mt-8">
+        <h2 class="text-lg font-semibold text-slate-900">Unit systems</h2>
+        <p class="mt-2 max-w-3xl text-sm text-slate-700">{content.systems}</p>
+      </section>
+    )}
+
+    <section class="mt-10">
+      <h2 class="text-lg font-semibold text-slate-900">All {cat.shortName} Units</h2>
+      <div class="mt-3 overflow-x-auto rounded-xl border border-slate-200 bg-white">
+        <table class="w-full border-collapse text-sm">
+          <thead>
+            <tr class="bg-slate-50 text-left">
+              <th scope="col" class="px-3 py-2 font-semibold text-slate-700">Unit</th>
+              <th scope="col" class="px-3 py-2 font-semibold text-slate-700">Symbol</th>
+              <th scope="col" class="px-3 py-2 font-semibold text-slate-700">Value in {baseUnit.symbol}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {units.map((u) => (
+              <tr class="border-t border-slate-100">
+                <td class="px-3 py-2">
+                  {isUnitPublished(u) ? (
+                    <a href={unitUrl(cat.id, u.id)} class="font-medium text-brand-700 hover:underline">{u.name}</a>
+                  ) : (
+                    <span class="font-medium text-slate-800">{u.name}</span>
+                  )}
+                </td>
+                <td class="px-3 py-2 text-slate-600">{u.symbol}</td>
+                <td class="px-3 py-2 tabular-nums text-slate-700">
+                  {cat.id === 'temperature' || u.toBase === undefined
+                    ? '—'
+                    : formatFactor(u.toBase)}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    {commonConversionItems.length > 0 && (
+      <section class="mt-10">
+        <h2 class="text-lg font-semibold text-slate-900">Common Conversions</h2>
+        <div class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {commonConversionItems.map((item) => (
+            <a href={item.href} class="text-sm text-brand-700 hover:underline">{item.label}</a>
+          ))}
         </div>
+      </section>
+    )}
+
+    {showContent && toList(content?.whereUsed).length > 0 && (
+      <section class="mt-10">
+        <h2 class="text-lg font-semibold text-slate-900">Where these units are used</h2>
+        <ul class="mt-2 list-disc space-y-1 pl-6 text-sm text-slate-700">
+          {toList(content?.whereUsed).map((item) => <li>{item}</li>)}
+        </ul>
+      </section>
+    )}
+
+    {showContent && toList(content?.mistakes).length > 0 && (
+      <section class="mt-10">
+        <h2 class="text-lg font-semibold text-slate-900">Common mistakes</h2>
+        <ul class="mt-2 list-disc space-y-1 pl-6 text-sm text-slate-700">
+          {toList(content?.mistakes).map((item) => <li>{item}</li>)}
+        </ul>
+      </section>
+    )}
+
+    {showContent && content?.faq && content.faq.length > 0 && (
+      <div class="mt-10">
+        <FAQ items={content.faq} />
       </div>
     )}
+
+    {showContent && content?.sources && content.sources.length > 0 && (
+      <section class="mt-10">
+        <h2 class="text-lg font-semibold text-slate-900">Sources</h2>
+        <ul class="mt-2 list-disc space-y-1 pl-6 text-sm text-slate-700">
+          {content.sources.map((s) => (
+            <li>
+              {s.url ? <a href={s.url} class="text-brand-700 hover:underline">{s.title}</a> : s.title}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <GuideLinks heading="Guides" guides={categoryGuides} />
 
     <div class="mt-10">
       <h2 class="text-lg font-semibold text-slate-900">Related Categories</h2>

@@ -1,5 +1,5 @@
 import { createSignal, createMemo, For, Show, type JSX } from 'solid-js';
-import type { CategoryId, Unit } from '@/types/units';
+import type { CategoryId } from '@/types/units';
 
 export interface SearchablePair {
   category: CategoryId;

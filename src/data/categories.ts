@@ -1,4 +1,5 @@
 import type { Category, CategoryId } from '@/types/units';
+import { applyCategoryContent } from './contentLoader';
 
 export const categories: Category[] = [
   {
@@ -170,6 +171,8 @@ export const categories: Category[] = [
     order: 14,
   },
 ];
+
+applyCategoryContent(categories);
 
 export const categoryMap: Record<CategoryId, Category> = Object.fromEntries(
   categories.map((c) => [c.id, c]),

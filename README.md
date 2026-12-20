@@ -1,5 +1,12 @@
 # Unit Converter — Handoff Package for Opencode
 
+## Deploy (local direct upload)
+
+1. First time only: `npx wrangler login`
+2. Dry-run gate: `npm run deploy:check`
+3. Deploy to production: `npm run deploy`
+
+
 This folder contains everything needed to hand the project to an AI coding agent (Opencode, etc.).
 
 ## Files

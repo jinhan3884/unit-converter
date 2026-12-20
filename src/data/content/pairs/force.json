@@ -1,0 +1,189 @@
+{
+  "n__lbf": {
+    "context": "Newtons to pound-force is used to express SI forces in US units for equipment ratings, thrust, spring rates, and test reports.",
+    "example": {
+      "scenario": "A tensile test records a failure load of 5 000 N; express it in pound-force.",
+      "value": 5000
+    },
+    "shortcut": "Divide by 4.45, or multiply by 0.225.",
+    "tableValues": [
+      1,
+      10,
+      50,
+      100,
+      500,
+      1000,
+      5000,
+      10000,
+      50000,
+      100000
+    ],
+    "faq": [
+      {
+        "q": "How many lbf is 1 N?",
+        "a": "0.22481 lbf."
+      },
+      {
+        "q": "Is lbf the same as lb?",
+        "a": "No. lbf is force; lb is mass. 1 lbf is the weight of 1 lb under standard gravity."
+      }
+    ],
+    "reviewed": true
+  },
+  "lbf__n": {
+    "context": "Pound-force to newtons is used to convert US loads, thrusts, and capacities into SI units for design and analysis.",
+    "example": {
+      "scenario": "A winch is rated at 12 000 lbf; express the pull in newtons.",
+      "value": 12000
+    },
+    "shortcut": "Multiply by 4.45.",
+    "tableValues": [
+      1,
+      10,
+      50,
+      100,
+      500,
+      1000,
+      2000,
+      5000,
+      12000,
+      50000
+    ],
+    "faq": [
+      {
+        "q": "How many N is 1 lbf?",
+        "a": "Exactly 4.448 221 615 260 5 N."
+      },
+      {
+        "q": "How many kN is 1 kip?",
+        "a": "1 kip = 1 000 lbf = 4.4482 kN."
+      }
+    ],
+    "reviewed": true
+  },
+  "kgf__n": {
+    "context": "kgf to newtons is used to convert forces on older drawings, scales, test machines, and equipment labels into SI units.",
+    "example": {
+      "scenario": "A torque arm is loaded with 50 kgf; express the force in newtons.",
+      "value": 50
+    },
+    "shortcut": "Multiply by 9.81, or by 10 for a rough estimate (2% high).",
+    "tableValues": [
+      1,
+      5,
+      10,
+      20,
+      50,
+      100,
+      500,
+      1000,
+      5000,
+      10000
+    ],
+    "faq": [
+      {
+        "q": "How many N is 1 kgf?",
+        "a": "Exactly 9.806 65 N."
+      },
+      {
+        "q": "Is 1 kgf the weight of 1 kg?",
+        "a": "Yes, under standard gravity. Local gravity varies by about ±0.3% over the Earth's surface."
+      }
+    ],
+    "reviewed": true
+  },
+  "n__kgf": {
+    "context": "Newtons to kgf is used to relate SI forces to an intuitive weight scale, and to compare with older specifications and equipment in kilogram-force.",
+    "example": {
+      "scenario": "An anchor is designed for 2 000 N; express the capacity in kgf.",
+      "value": 2000
+    },
+    "shortcut": "Divide by 9.81, or by 10 for a rough estimate (2% low).",
+    "tableValues": [
+      1,
+      10,
+      50,
+      100,
+      500,
+      1000,
+      2000,
+      5000,
+      10000,
+      50000
+    ],
+    "faq": [
+      {
+        "q": "How many kgf is 100 N?",
+        "a": "10.1972 kgf."
+      },
+      {
+        "q": "Why not divide by 10?",
+        "a": "Using 10 instead of 9.806 65 introduces a 2% error."
+      }
+    ],
+    "reviewed": true
+  },
+  "kn__tf": {
+    "context": "kN to tf is used to compare SI loads with older Korean and Japanese calculations, pile test reports, and crane and jack ratings in metric ton-force.",
+    "example": {
+      "scenario": "A pile has a design compressive capacity of 3 000 kN; express it in metric ton-force.",
+      "value": 3000
+    },
+    "shortcut": "Divide by 10 for a quick estimate (2% low). Exact: ÷ 9.806 65.",
+    "tableValues": [
+      1,
+      10,
+      50,
+      100,
+      500,
+      1000,
+      2000,
+      3000,
+      5000,
+      10000
+    ],
+    "faq": [
+      {
+        "q": "How many tf is 1 000 kN?",
+        "a": "101.97 tf."
+      },
+      {
+        "q": "Is a metric ton-force the same as a US ton-force?",
+        "a": "No. 1 tf (metric) = 9.807 kN; a US short ton-force (2 000 lbf) = 8.896 kN."
+      }
+    ],
+    "reviewed": true,
+    "pitfall": "Dividing by 10 understates the load in tf by 2%."
+  },
+  "tf__kn": {
+    "context": "tf to kN is used to convert loads from older Korean and Japanese drawings, load tests, and lifting equipment into SI units.",
+    "example": {
+      "scenario": "A jacking system is rated at 500 tf; express the capacity in kN.",
+      "value": 500
+    },
+    "shortcut": "Multiply by 10 for a quick estimate (2% high). Exact: × 9.806 65.",
+    "tableValues": [
+      1,
+      5,
+      10,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000,
+      5000
+    ],
+    "faq": [
+      {
+        "q": "How many kN is 1 tf?",
+        "a": "Exactly 9.806 65 kN."
+      },
+      {
+        "q": "Is tf the same as t?",
+        "a": "tf is a force; t (tonne) is a mass. A 1 t mass weighs 1 tf under standard gravity."
+      }
+    ],
+    "reviewed": true
+  }
+}

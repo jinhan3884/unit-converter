@@ -1,0 +1,190 @@
+{
+  "nm__lbfft": {
+    "context": "N·m to lbf·ft is used to read metric torque specifications on US torque wrenches and to compare engine torque figures.",
+    "example": {
+      "scenario": "A wheel nut is specified at 120 N·m; set a US torque wrench in lbf·ft.",
+      "value": 120
+    },
+    "shortcut": "Multiply by 0.74 (or divide by 1.36).",
+    "tableValues": [
+      1,
+      10,
+      20,
+      50,
+      100,
+      120,
+      200,
+      300,
+      500,
+      1000
+    ],
+    "faq": [
+      {
+        "q": "How many lb-ft is 100 N·m?",
+        "a": "73.76 lbf·ft."
+      },
+      {
+        "q": "Is ft-lb the same as lb-ft?",
+        "a": "Same size. lb-ft (lbf·ft) is usual for torque, ft-lb for work and energy."
+      }
+    ],
+    "reviewed": true
+  },
+  "lbfft__nm": {
+    "context": "lbf·ft to N·m is used to convert US torque specifications, engine torque, and wrench settings into SI units.",
+    "example": {
+      "scenario": "A US manual specifies 80 lbf·ft for a cylinder head bolt; express it in N·m.",
+      "value": 80
+    },
+    "shortcut": "Multiply by 1.36.",
+    "tableValues": [
+      1,
+      5,
+      10,
+      25,
+      50,
+      80,
+      100,
+      150,
+      250,
+      500
+    ],
+    "faq": [
+      {
+        "q": "How many N·m is 1 lbf·ft?",
+        "a": "1.355818 N·m."
+      },
+      {
+        "q": "Why not use joules?",
+        "a": "The SI reserves the joule for energy; torque is written in N·m."
+      }
+    ],
+    "reviewed": true
+  },
+  "nm__lbfin": {
+    "context": "N·m to lbf·in is used for small fasteners, electrical terminals, and instruments whose US specifications are given in inch-pounds.",
+    "example": {
+      "scenario": "A terminal screw is specified at 2.5 N·m; set an inch-pound screwdriver.",
+      "value": 2.5
+    },
+    "shortcut": "Multiply by 8.85.",
+    "tableValues": [
+      0.1,
+      0.5,
+      1,
+      2,
+      2.5,
+      5,
+      10,
+      20,
+      50,
+      100
+    ],
+    "faq": [
+      {
+        "q": "How many lbf·in is 1 N·m?",
+        "a": "8.8507 lbf·in."
+      },
+      {
+        "q": "Why use inch-pounds?",
+        "a": "For small torques, inch-pounds give convenient whole numbers."
+      }
+    ],
+    "reviewed": true,
+    "pitfall": "Do not mix lbf·in and lbf·ft: they differ by a factor of 12."
+  },
+  "lbfin__nm": {
+    "context": "lbf·in to N·m is used to convert inch-pound specifications for small fasteners, sensors, and valves into SI units.",
+    "example": {
+      "scenario": "A breaker terminal is rated at 35 lbf·in; express it in N·m.",
+      "value": 35
+    },
+    "shortcut": "Divide by 8.85, or multiply by 0.113.",
+    "tableValues": [
+      1,
+      5,
+      10,
+      20,
+      35,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "faq": [
+      {
+        "q": "How many N·m is 100 lbf·in?",
+        "a": "11.298 N·m."
+      },
+      {
+        "q": "How many lbf·in in 1 lbf·ft?",
+        "a": "Exactly 12."
+      }
+    ],
+    "reviewed": true,
+    "pitfall": "An inch-pound value used as foot-pounds overtightens by 12 times."
+  },
+  "nm__kgfm": {
+    "context": "N·m to kgf·m is used to compare SI torque values with older Asian vehicle manuals, wrench scales, and specifications in kilogram-force meters.",
+    "example": {
+      "scenario": "An engine produces 400 N·m; express the torque in kgf·m.",
+      "value": 400
+    },
+    "shortcut": "Divide by 10 for a quick estimate (2% low). Exact: ÷ 9.806 65.",
+    "tableValues": [
+      1,
+      10,
+      50,
+      100,
+      200,
+      300,
+      400,
+      500,
+      1000,
+      5000
+    ],
+    "faq": [
+      {
+        "q": "How many kgf·m is 100 N·m?",
+        "a": "10.197 kgf·m."
+      },
+      {
+        "q": "Is kgf·m still used?",
+        "a": "Mostly in older manuals and some Asian vehicle specifications."
+      }
+    ],
+    "reviewed": true
+  },
+  "kgfm__nm": {
+    "context": "kgf·m to N·m is used to convert bolt torques and engine torque from older manuals, wrench scales, and equipment into SI units.",
+    "example": {
+      "scenario": "An older manual lists a bolt torque of 6 kgf·m; express it in N·m.",
+      "value": 6
+    },
+    "shortcut": "Multiply by 9.81, or by 10 for a rough estimate (2% high). For bolt torques, use the exact factor 9.806 65.",
+    "tableValues": [
+      0.5,
+      1,
+      2,
+      5,
+      6,
+      10,
+      20,
+      30,
+      50,
+      100
+    ],
+    "faq": [
+      {
+        "q": "How many N·m is 1 kgf·m?",
+        "a": "Exactly 9.806 65 N·m."
+      },
+      {
+        "q": "How many kgf·cm in 1 kgf·m?",
+        "a": "100."
+      }
+    ],
+    "reviewed": true
+  }
+}

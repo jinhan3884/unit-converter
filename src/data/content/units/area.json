@@ -1,0 +1,86 @@
+{
+  "m2": {
+    "definition": "The square meter (m²) is the SI unit of area: the area of a square with sides of one meter.",
+    "history": "The square meter follows directly from the meter. The original metric system also named the are (100 m²) for land, from which the hectare is derived.",
+    "usage": "Square meters are used for floor area, building footprints, land parcels in many countries, and surface quantities such as formwork, paint, and geotextiles.",
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      }
+    ],
+    "reviewed": true
+  },
+  "ft2": {
+    "definition": "The square foot (ft²) is the area of a square with sides of one foot, exactly 0.092 903 04 m².",
+    "history": "The square foot follows from the foot. Its exact metric value dates from the 1959 international yard and pound agreement.",
+    "usage": "Square feet are used in the United States and in some other markets for floor area in real estate, construction estimates, and building codes.",
+    "sources": [
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      },
+      {
+        "title": "NIST Handbook 44, Appendix C — General Tables of Units of Measurement",
+        "url": "https://www.nist.gov/pml/owm/publications/nist-handbooks/handbook-44"
+      }
+    ],
+    "reviewed": true
+  },
+  "ac": {
+    "definition": "The acre (ac) is a unit of land area equal to 43 560 square feet. The international acre is exactly 4 046.856 422 4 m², about 0.404 69 ha.",
+    "history": "The acre originated in medieval England as the area a team of oxen could plow in one day, standardized as a strip one furlong (660 ft) long and one chain (66 ft) wide. A slightly different US survey acre was used in US land records.",
+    "usage": "Acres are used for farmland, parks, and real estate in the United States, the United Kingdom, and several other countries.",
+    "sources": [
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      },
+      {
+        "title": "NIST Handbook 44, Appendix C — General Tables of Units of Measurement",
+        "url": "https://www.nist.gov/pml/owm/publications/nist-handbooks/handbook-44"
+      }
+    ],
+    "reviewed": true
+  },
+  "ha": {
+    "definition": "The hectare (ha) is a unit of area equal to 10 000 m², the area of a square 100 m on each side. It is accepted for use with the SI.",
+    "history": "The hectare is a hundred ares; the are (100 m²) was the original land unit of the 1790s metric system. The hectare outlived the are and is now the standard unit for land in most countries.",
+    "usage": "Hectares are used for farmland, forests, protected areas, development sites, and wind farm lease areas.",
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      }
+    ],
+    "reviewed": true
+  },
+  "km2": {
+    "definition": "The square kilometer (km²) is the area of a square with sides of one kilometer: 1 km² = 1 000 000 m² = 100 ha.",
+    "history": "The square kilometer follows from the kilometer and came into general use as countries adopted the metric system.",
+    "usage": "Square kilometers are used for the area of cities, countries, lakes, catchments, and offshore development zones.",
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      }
+    ],
+    "reviewed": true
+  },
+  "mi2": {
+    "definition": "The square mile (mi²) is the area of a square with sides of one mile, equal to 640 acres or exactly 2.589 988 110 336 km².",
+    "history": "The square mile follows from the statute mile. In the US Public Land Survey System, one square mile of land is called a section.",
+    "usage": "Square miles are used for the area of cities, counties, states, and countries in the United States and the United Kingdom.",
+    "sources": [
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      },
+      {
+        "title": "NIST Handbook 44, Appendix C — General Tables of Units of Measurement",
+        "url": "https://www.nist.gov/pml/owm/publications/nist-handbooks/handbook-44"
+      }
+    ],
+    "reviewed": true
+  }
+}

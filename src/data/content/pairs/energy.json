@@ -1,0 +1,250 @@
+{
+  "kwh__btu": {
+    "context": "kWh to BTU is used to compare electric and gas heating, express electricity in US heating terms, and read HVAC energy data.",
+    "example": {
+      "scenario": "A heat pump consumes 3 kWh of electricity; express the energy in BTU.",
+      "value": 3
+    },
+    "shortcut": "Multiply by 3 412.",
+    "tableValues": [
+      0.1,
+      0.5,
+      1,
+      2,
+      3,
+      5,
+      10,
+      50,
+      100,
+      1000
+    ],
+    "faq": [
+      {
+        "q": "How many BTU is 1 kWh?",
+        "a": "3 412.14 BTU (International Table)."
+      },
+      {
+        "q": "Is kWh energy or power?",
+        "a": "Energy. kW is power; kWh is power multiplied by time."
+      }
+    ],
+    "reviewed": true
+  },
+  "btu__kwh": {
+    "context": "BTU to kWh is used to convert heating loads, fuel energy, and gas use from US units into electricity-equivalent kilowatt-hours.",
+    "example": {
+      "scenario": "A furnace burned 60 000 BTU of gas in an hour; express the energy in kWh.",
+      "value": 60000
+    },
+    "shortcut": "Divide by 3 412, or multiply by 0.000 293.",
+    "tableValues": [
+      1000,
+      3412,
+      5000,
+      10000,
+      20000,
+      50000,
+      60000,
+      100000,
+      1000000,
+      10000000
+    ],
+    "faq": [
+      {
+        "q": "How many kWh is 100 000 BTU?",
+        "a": "29.31 kWh."
+      },
+      {
+        "q": "Which BTU does QConvert use?",
+        "a": "The International Table BTU, exactly 1 055.055 852 62 J."
+      }
+    ],
+    "reviewed": true
+  },
+  "kcal__kj": {
+    "context": "kcal to kJ is used to read food labels and diet information in SI units, and to convert older heat data.",
+    "example": {
+      "scenario": "A snack bar contains 250 kcal; express the energy in kJ.",
+      "value": 250
+    },
+    "shortcut": "Multiply by 4.2 for a quick estimate (exact 4.184).",
+    "tableValues": [
+      1,
+      10,
+      50,
+      100,
+      200,
+      250,
+      500,
+      1000,
+      2000,
+      2500
+    ],
+    "faq": [
+      {
+        "q": "Is a food Calorie a kcal?",
+        "a": "Yes. A food Calorie (capital C) is one kilocalorie."
+      },
+      {
+        "q": "How many kJ is 2 000 kcal?",
+        "a": "8 368 kJ."
+      }
+    ],
+    "reviewed": true
+  },
+  "kj__kcal": {
+    "context": "kJ to kcal is used to read metric food labels and nutrition data in the more familiar kilocalorie unit.",
+    "example": {
+      "scenario": "A food label lists 1 500 kJ per serving; express it in kcal.",
+      "value": 1500
+    },
+    "shortcut": "Divide by 4.2 (exact 4.184).",
+    "tableValues": [
+      1,
+      10,
+      50,
+      100,
+      500,
+      1000,
+      1500,
+      2000,
+      5000,
+      8400
+    ],
+    "faq": [
+      {
+        "q": "How many kcal is 1 000 kJ?",
+        "a": "239.0 kcal."
+      },
+      {
+        "q": "Why do some countries use kJ on labels?",
+        "a": "kJ is the SI unit; Australia, New Zealand, and the EU show it on labels, often alongside kcal."
+      }
+    ],
+    "reviewed": true
+  },
+  "kwh__mj": {
+    "context": "kWh to MJ is used to compare electricity with fuel energy content, which is usually given in megajoules.",
+    "example": {
+      "scenario": "A battery stores 60 kWh; express the energy in megajoules.",
+      "value": 60
+    },
+    "shortcut": "Multiply by 3.6 (exact).",
+    "tableValues": [
+      0.1,
+      0.5,
+      1,
+      2,
+      5,
+      10,
+      60,
+      100,
+      1000,
+      10000
+    ],
+    "faq": [
+      {
+        "q": "How many MJ is 1 kWh?",
+        "a": "Exactly 3.6 MJ."
+      },
+      {
+        "q": "Why are fuels given in MJ?",
+        "a": "Fuel energy content is usually stated per kilogram or per liter in MJ, for example about 36 MJ/L for diesel."
+      }
+    ],
+    "reviewed": true
+  },
+  "mj__kwh": {
+    "context": "MJ to kWh is used to express fuel energy, heating energy, and process energy as electricity-equivalent kilowatt-hours.",
+    "example": {
+      "scenario": "A natural gas meter records 1 000 MJ; express the energy in kWh.",
+      "value": 1000
+    },
+    "shortcut": "Divide by 3.6 (exact).",
+    "tableValues": [
+      1,
+      3.6,
+      10,
+      36,
+      100,
+      500,
+      1000,
+      3600,
+      10000,
+      100000
+    ],
+    "faq": [
+      {
+        "q": "How many kWh is 100 MJ?",
+        "a": "27.778 kWh."
+      },
+      {
+        "q": "Is the factor exact?",
+        "a": "Yes. 1 kWh = 3.6 MJ exactly."
+      }
+    ],
+    "reviewed": true
+  },
+  "therm__kwh": {
+    "context": "therm to kWh is used to compare US natural gas bills with electricity prices and with European gas bills in kWh.",
+    "example": {
+      "scenario": "A monthly US gas bill shows 45 therms; express the energy in kWh.",
+      "value": 45
+    },
+    "shortcut": "Multiply by 29.3.",
+    "tableValues": [
+      1,
+      5,
+      10,
+      20,
+      45,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "faq": [
+      {
+        "q": "How many kWh is 1 therm?",
+        "a": "29.300 kWh."
+      },
+      {
+        "q": "Is a therm exactly 100 000 BTU?",
+        "a": "Nearly. The US therm is 105 480 400 J, slightly less than 100 000 International Table BTU."
+      }
+    ],
+    "reviewed": true
+  },
+  "kwh__therm": {
+    "context": "kWh to therm is used to express electricity or European gas use in the therm units of US gas billing.",
+    "example": {
+      "scenario": "A heat pump used 1 200 kWh in a month; express the energy in therms to compare with gas heating.",
+      "value": 1200
+    },
+    "shortcut": "Divide by 29.3, or multiply by 0.034.",
+    "tableValues": [
+      1,
+      10,
+      29.3,
+      100,
+      500,
+      1000,
+      1200,
+      2000,
+      5000,
+      10000
+    ],
+    "faq": [
+      {
+        "q": "How many therms is 1 000 kWh?",
+        "a": "34.13 therms."
+      },
+      {
+        "q": "Does this compare heating cost directly?",
+        "a": "No. Also account for heater efficiency: heat pumps deliver more heat than the electricity they use."
+      }
+    ],
+    "reviewed": true
+  }
+}

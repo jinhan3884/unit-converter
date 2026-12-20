@@ -1,0 +1,130 @@
+{
+  "l": {
+    "definition": "The liter (L or l) is a unit of volume equal to one cubic decimeter: 1 L = 0.001 m³ = 1 000 mL. It is accepted for use with the SI.",
+    "history": "From 1901 to 1964 the liter was defined as the volume of one kilogram of water, which made it about 28 parts per million larger than a cubic decimeter. In 1964 it was redefined as exactly one cubic decimeter. The capital symbol L was approved in 1979 to avoid confusion with the digit 1.",
+    "usage": "Liters are used for drinks, fuel, engine displacement, tank and container capacity, and water consumption in most countries.",
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      }
+    ],
+    "reviewed": true
+  },
+  "ml": {
+    "definition": "The milliliter (mL) is one thousandth of a liter, exactly one cubic centimeter: 1 mL = 1 cm³ = 10⁻⁶ m³.",
+    "history": "The milliliter became exactly equal to the cubic centimeter in 1964, when the liter was redefined as one cubic decimeter. Before that the two differed by about 28 parts per million.",
+    "usage": "Milliliters are used for medicine doses, beverages, cosmetics, laboratory work, and recipes in metric countries.",
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      }
+    ],
+    "reviewed": true
+  },
+  "m3": {
+    "definition": "The cubic meter (m³) is the SI unit of volume: the volume of a cube with sides of one meter. 1 m³ = 1 000 L.",
+    "history": "The cubic meter follows directly from the meter. In the 1790s metric system the same volume was called the stère and was used for firewood.",
+    "usage": "Cubic meters are used for water and gas metering, concrete and earthworks quantities, dredging and fill volumes, ship tank capacity, and air flow (m³/h).",
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      }
+    ],
+    "reviewed": true
+  },
+  "gal-us": {
+    "definition": "The US gallon (gal) is a unit of volume defined as 231 cubic inches, exactly 3.785 411 784 L. One US gallon is 4 quarts, 8 pints, or 128 US fluid ounces.",
+    "history": "The US gallon comes from the English wine gallon of 231 cubic inches, standardized in 1707. The United States kept it after the United Kingdom replaced its gallons with the larger imperial gallon in 1824.",
+    "usage": "US gallons are used for fuel, milk, paint, and water in the United States, and for flow rates such as gallons per minute (gpm).",
+    "sources": [
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      },
+      {
+        "title": "NIST Handbook 44, Appendix C — General Tables of Units of Measurement",
+        "url": "https://www.nist.gov/pml/owm/publications/nist-handbooks/handbook-44"
+      }
+    ],
+    "reviewed": true
+  },
+  "gal-uk": {
+    "definition": "The imperial (UK) gallon is a unit of volume defined as exactly 4.546 09 L. One imperial gallon is 8 imperial pints or 160 imperial fluid ounces.",
+    "history": "The imperial gallon was introduced by the British Weights and Measures Act of 1824 as the volume of 10 pounds of water under stated conditions. It was redefined as exactly 4.546 09 L in 1985.",
+    "usage": "Imperial gallons survive in the United Kingdom for fuel economy (miles per gallon) and in some older pump and tank specifications in Commonwealth countries.",
+    "sources": [
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      }
+    ],
+    "reviewed": true
+  },
+  "floz-us": {
+    "definition": "The US fluid ounce (fl oz) is a unit of volume equal to 1/128 US gallon, exactly 29.573 529 562 5 mL.",
+    "history": "The US fluid ounce follows from the US gallon of 231 cubic inches. It is slightly larger than the imperial fluid ounce (about 28.41 mL), even though the imperial gallon is larger than the US gallon.",
+    "usage": "US fluid ounces are used for beverages, cosmetics, and liquid medicines in the United States. Nutrition labels round 1 fl oz to 30 mL.",
+    "sources": [
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      },
+      {
+        "title": "NIST Handbook 44, Appendix C — General Tables of Units of Measurement",
+        "url": "https://www.nist.gov/pml/owm/publications/nist-handbooks/handbook-44"
+      }
+    ],
+    "reviewed": true
+  },
+  "cup-us": {
+    "definition": "The US customary cup is a unit of volume equal to 8 US fluid ounces or half a US pint, exactly 236.588 236 5 mL.",
+    "history": "Cup measures became standard in American cooking in the late 19th century. Several cup sizes now coexist: the customary cup, the 240 mL cup used on US nutrition labels, and the 250 mL metric cup used in Australia, Canada, and elsewhere.",
+    "usage": "Cups are used in recipes and food packaging. QConvert's cup is the US customary cup; check the recipe's origin if precision matters.",
+    "sources": [
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      },
+      {
+        "title": "NIST Handbook 44, Appendix C — General Tables of Units of Measurement",
+        "url": "https://www.nist.gov/pml/owm/publications/nist-handbooks/handbook-44"
+      }
+    ],
+    "reviewed": true
+  },
+  "tbsp-us": {
+    "definition": "The US tablespoon (tbsp) is a unit of volume equal to 1/2 US fluid ounce or 3 US teaspoons, exactly 14.786 764 781 25 mL.",
+    "history": "Tablespoons began as ordinary serving spoons and were standardized as measuring units with the spread of printed recipes. Australia uses a 20 mL tablespoon, and many metric recipes use 15 mL.",
+    "usage": "Tablespoons are used in recipes. Household spoons vary in size, so they should not be used to measure medicine.",
+    "sources": [
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      },
+      {
+        "title": "NIST Handbook 44, Appendix C — General Tables of Units of Measurement",
+        "url": "https://www.nist.gov/pml/owm/publications/nist-handbooks/handbook-44"
+      }
+    ],
+    "reviewed": true
+  },
+  "tsp-us": {
+    "definition": "The US teaspoon (tsp) is a unit of volume equal to 1/3 US tablespoon or 1/6 US fluid ounce, exactly 4.928 921 593 75 mL.",
+    "history": "Like the tablespoon, the teaspoon became a standard measure with modern recipe books. The metric teaspoon of exactly 5 mL is used in many countries and on medicine dosing spoons.",
+    "usage": "Teaspoons are used in recipes for small amounts of ingredients. For medicines, use the dosing device supplied with the product.",
+    "sources": [
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      },
+      {
+        "title": "NIST Handbook 44, Appendix C — General Tables of Units of Measurement",
+        "url": "https://www.nist.gov/pml/owm/publications/nist-handbooks/handbook-44"
+      }
+    ],
+    "reviewed": true
+  }
+}

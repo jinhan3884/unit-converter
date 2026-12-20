@@ -1,0 +1,42 @@
+{
+  "m3h": {
+    "definition": "The cubic meter per hour (m³/h) is a unit of volumetric flow rate equal to exactly 1/3 600 m³/s, or 1/3.6 L/s.",
+    "history": "The cubic meter per hour follows from the cubic meter and the hour and is a common practical unit wherever flows are measured over hours of operation.",
+    "usage": "m³/h is used for pump capacity, water supply and wastewater flows, dewatering, and ventilation air flow.",
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      }
+    ],
+    "reviewed": true
+  },
+  "gpm": {
+    "definition": "The US gallon per minute (gpm) is a unit of volumetric flow rate equal to exactly 3.785 411 784 L/min, about 0.2271 m³/h.",
+    "history": "The gallon per minute follows from the US gallon and the minute. An imperial gallon per minute, based on the 4.546 L imperial gallon, also exists in older British practice.",
+    "usage": "gpm is used in the United States for pump capacity, fire protection, plumbing, irrigation, and well yields.",
+    "sources": [
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      },
+      {
+        "title": "NIST Handbook 44, Appendix C — General Tables of Units of Measurement",
+        "url": "https://www.nist.gov/pml/owm/publications/nist-handbooks/handbook-44"
+      }
+    ],
+    "reviewed": true
+  },
+  "cfm": {
+    "definition": "The cubic foot per minute (cfm) is a unit of volumetric flow rate equal to exactly 0.000 471 947 443 2 m³/s, about 1.699 m³/h.",
+    "history": "The cubic foot per minute follows from the cubic foot and the minute and became the standard airflow unit in American HVAC and compressed air practice.",
+    "usage": "cfm is used for fans, ventilation, HVAC ducts, vacuum cleaners, and air compressors.",
+    "sources": [
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      }
+    ],
+    "reviewed": true
+  }
+}

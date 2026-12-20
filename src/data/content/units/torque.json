@@ -1,0 +1,50 @@
+{
+  "nm": {
+    "definition": "The newton meter (N·m) is the SI unit of torque and moment: the torque produced by a force of one newton acting at a perpendicular distance of one meter from the axis.",
+    "history": "The newton meter follows from the newton and the meter. The SI keeps the newton meter for torque and reserves the joule, which has the same dimensions, for energy.",
+    "usage": "Newton meters are used for bolt tightening torque, engine and motor torque, and moments in mechanical design.",
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      }
+    ],
+    "reviewed": true
+  },
+  "lbfft": {
+    "definition": "The pound-force foot (lbf·ft) is a unit of torque equal to a force of one pound-force acting at one foot from the axis, about 1.355 818 N·m.",
+    "history": "The pound-force foot follows from the pound-force and the foot. In everyday use it is often written lb-ft or ft-lb.",
+    "usage": "lbf·ft is used in the United States for engine torque, wrench settings, and bolt tightening of larger fasteners.",
+    "sources": [
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      }
+    ],
+    "reviewed": true
+  },
+  "lbfin": {
+    "definition": "The pound-force inch (lbf·in) is a unit of torque equal to 1/12 pound-force foot, about 0.112 985 N·m.",
+    "history": "The pound-force inch follows from the pound-force and the inch. It is used where torques are too small for convenient values in lbf·ft.",
+    "usage": "lbf·in is used for small fasteners, electrical terminals, instruments, and valve actuators in US practice.",
+    "sources": [
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      }
+    ],
+    "reviewed": true
+  },
+  "kgfm": {
+    "definition": "The kilogram-force meter (kgf·m) is a unit of torque equal to a force of one kilogram-force acting at one meter from the axis, exactly 9.806 65 N·m.",
+    "history": "The kgf·m belongs to the metric technical system and was standard in Korean, Japanese, and European engineering before SI units were adopted.",
+    "usage": "kgf·m still appears in older vehicle specifications, torque wrench scales, and maintenance manuals, especially from Asian manufacturers.",
+    "sources": [
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      }
+    ],
+    "reviewed": true
+  }
+}

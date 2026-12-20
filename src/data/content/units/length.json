@@ -1,0 +1,126 @@
+{
+  "m": {
+    "definition": "The meter (m) is the SI base unit of length. It is defined by fixing the speed of light in vacuum at exactly 299 792 458 m/s, so one meter is the distance light travels in 1/299 792 458 of a second.",
+    "history": "The meter was introduced in France in the 1790s as one ten-millionth of the distance from the North Pole to the equator. It was later realized by a platinum-iridium prototype bar (1889), then by a wavelength of krypton-86 light (1960), and since 1983 by the speed of light.",
+    "usage": "The meter is the reference for every length in science, engineering, surveying, and trade. Building dimensions, borehole depths, water depths, and structural spans are usually given in meters.",
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      }
+    ],
+    "reviewed": true
+  },
+  "cm": {
+    "definition": "The centimeter (cm) is one hundredth of a meter: 1 cm = 0.01 m = 10 mm. It combines the SI prefix centi (10⁻²) with the meter.",
+    "history": "The centimeter was part of the original metric system of the 1790s and was the base unit of length in the CGS (centimeter–gram–second) system used in physics through the 19th and 20th centuries.",
+    "usage": "Centimeters are used for body height, clothing sizes, furniture, and everyday measurements in most countries. Engineering drawings usually prefer millimeters or meters instead.",
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      }
+    ],
+    "reviewed": true
+  },
+  "mm": {
+    "definition": "The millimeter (mm) is one thousandth of a meter: 1 mm = 0.001 m. It combines the SI prefix milli (10⁻³) with the meter.",
+    "history": "The millimeter has been part of the metric system since its creation. It became the standard unit on mechanical and construction drawings in metric countries during the 20th century.",
+    "usage": "Millimeters are the default unit on mechanical, structural, and architectural drawings in metric countries, and are used for rainfall, plate and pipe thickness, rebar diameters, and settlement measurements.",
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      }
+    ],
+    "reviewed": true
+  },
+  "km": {
+    "definition": "The kilometer (km) is one thousand meters: 1 km = 1 000 m. It combines the SI prefix kilo (10³) with the meter.",
+    "history": "The kilometer came with the metric system in the 1790s and gradually replaced national distance units such as leagues and versts as countries adopted metric measures in the 19th and 20th centuries.",
+    "usage": "Kilometers are used for road distances, speed limits (km/h), route lengths of railways and pipelines, cable routes for offshore wind farms, and geography in almost every country outside the United States and the United Kingdom.",
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      }
+    ],
+    "reviewed": true
+  },
+  "inches": {
+    "definition": "The inch (in) is a unit of length in the imperial and US customary systems, defined as exactly 25.4 mm. Twelve inches make one foot.",
+    "history": "The inch was historically defined in England as three barleycorns laid end to end. Different countries kept slightly different inches until the 1959 international yard and pound agreement fixed it at exactly 25.4 mm.",
+    "usage": "Inches are used in the United States for construction, manufacturing, and body height, and worldwide for pipe sizes, screen diagonals, wheel and tire sizes, and some hardware and fasteners.",
+    "sources": [
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      },
+      {
+        "title": "NIST Handbook 44, Appendix C — General Tables of Units of Measurement",
+        "url": "https://www.nist.gov/pml/owm/publications/nist-handbooks/handbook-44"
+      }
+    ],
+    "reviewed": true
+  },
+  "ft": {
+    "definition": "The foot (ft) is a unit of length equal to 12 inches, exactly 0.3048 m. Three feet make one yard.",
+    "history": "Feet based on the length of a human foot were used in many ancient cultures. The international foot of exactly 0.3048 m dates from the 1959 yard and pound agreement. The slightly longer US survey foot (1200/3937 m) was used for land surveying until NIST retired it at the end of 2022.",
+    "usage": "Feet are used in the United States for building dimensions, ceiling heights, and elevations, and internationally for aircraft altitude and, in some countries, for water depth on older charts.",
+    "sources": [
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      },
+      {
+        "title": "NIST Handbook 44, Appendix C — General Tables of Units of Measurement",
+        "url": "https://www.nist.gov/pml/owm/publications/nist-handbooks/handbook-44"
+      }
+    ],
+    "reviewed": true
+  },
+  "yd": {
+    "definition": "The yard (yd) is a unit of length equal to 3 feet or 36 inches, exactly 0.9144 m.",
+    "history": "The yard was a legal standard of length in England for centuries, kept as physical standard bars. Since the 1959 international yard and pound agreement it has been defined as exactly 0.9144 m, and the inch, foot, and mile are derived from it.",
+    "usage": "Yards are used in the United States and the United Kingdom for sports fields, fabric, and some construction quantities, such as cubic yards of concrete or soil.",
+    "sources": [
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      },
+      {
+        "title": "NIST Handbook 44, Appendix C — General Tables of Units of Measurement",
+        "url": "https://www.nist.gov/pml/owm/publications/nist-handbooks/handbook-44"
+      }
+    ],
+    "reviewed": true
+  },
+  "mi": {
+    "definition": "The mile (mi), also called the statute mile, is a unit of length equal to 5 280 feet or 1 760 yards, exactly 1 609.344 m.",
+    "history": "The mile comes from the Roman mille passus, a thousand double steps. An English statute of 1593 fixed the mile at 5 280 feet (8 furlongs), and the 1959 yard and pound agreement tied it exactly to the meter.",
+    "usage": "Miles are used for road distances and speed limits (mph) in the United States and the United Kingdom, and for distances in sports such as running.",
+    "sources": [
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      },
+      {
+        "title": "NIST Handbook 44, Appendix C — General Tables of Units of Measurement",
+        "url": "https://www.nist.gov/pml/owm/publications/nist-handbooks/handbook-44"
+      }
+    ],
+    "reviewed": true
+  },
+  "nmi": {
+    "definition": "The nautical mile (nmi) is a unit of length defined as exactly 1 852 m. It is not part of the imperial or US customary systems.",
+    "history": "The nautical mile was historically based on one minute of arc of latitude, which varies slightly with latitude. The International Hydrographic Conference adopted 1 852 m as the international nautical mile in 1929, and the United States and the United Kingdom adopted it in the 1950s and 1970s.",
+    "usage": "Nautical miles are used in marine and air navigation, for territorial waters and exclusive economic zones, and for distances to offshore installations. Speed at sea and in the air is given in knots, nautical miles per hour.",
+    "sources": [
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      }
+    ],
+    "reviewed": true
+  }
+}

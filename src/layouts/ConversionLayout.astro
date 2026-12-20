@@ -1,28 +1,18 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import type { BreadcrumbItem } from '@/lib/schema';
 
 interface Props {
   title: string;
   description: string;
-  canonical?: string;
-  breadCrumbs?: Array<{ name: string; url: string }>;
+  canonical?: string | null;
+  breadcrumbs?: BreadcrumbItem[];
+  schemas?: unknown[];
+  ogType?: 'website' | 'article';
 }
 
-const { title, description, canonical, breadCrumbs = [] } = Astro.props;
+const { title, description, canonical, breadcrumbs = [], schemas = [], ogType } = Astro.props;
 ---
-<BaseLayout title={title} description={description} canonical={canonical}>
-  <section class="container-page py-3">
-    <nav aria-label="Breadcrumb" class="text-xs text-slate-500">
-      <ol class="flex flex-wrap gap-1">
-        <li><a href="/" class="hover:text-brand-700">Home</a></li>
-        {breadCrumbs.map((c) => (
-          <li class="flex items-center gap-1">
-            <span class="text-slate-300">/</span>
-            <a href={c.url} class="hover:text-brand-700">{c.name}</a>
-          </li>
-        ))}
-      </ol>
-    </nav>
-  </section>
+<BaseLayout title={title} description={description} canonical={canonical} breadcrumbs={breadcrumbs} schemas={schemas} ogType={ogType}>
   <slot />
 </BaseLayout>

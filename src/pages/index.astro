@@ -2,43 +2,48 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SearchBox, { type SearchablePair } from '@/components/SearchBox';
 import { categories, getUnits, unitIdToSlug } from '@/data';
+import { getPublishedFeaturedPairs, isPairPublished } from '@/lib/publish';
+import { guideUpdatedDate, getPublishedGuides, pickFeaturedGuides } from '@/lib/guides';
+import { webSiteSchema } from '@/lib/schema';
 
 const title = 'QConvert — Free Unit Converter | Length, Weight, Temperature, Pressure & More';
 const description = 'Fast, free online unit converter. Convert length, mass, temperature, pressure, speed, volume, torque, force, energy, and more — engineering units included.';
 
-// Build a list of searchable pairs for client-side search.
+// Build a list of published featured pairs for client-side search.
 const pairs: SearchablePair[] = [];
 for (const cat of categories) {
   const units = getUnits(cat.id);
-  // Build both directions for the "popular" subset of each unit with the first 6 others
-  for (const f of units) {
-    const targets = units.filter((u) => u.id !== f.id).slice(0, 5);
-    for (const t of targets) {
-      pairs.push({
-        category: cat.id,
-        categoryName: cat.shortName,
-        fromName: f.name,
-        toName: t.name,
-        url: `/${cat.slug}/${unitIdToSlug(cat.id, f.id)}-to-${unitIdToSlug(cat.id, t.id)}/`,
-      });
-    }
+  const unitMap = Object.fromEntries(units.map((u) => [u.id, u]));
+  for (const p of getPublishedFeaturedPairs(cat.id)) {
+    const from = unitMap[p.from];
+    const to = unitMap[p.to];
+    if (!from || !to) continue;
+    pairs.push({
+      category: cat.id,
+      categoryName: cat.shortName,
+      fromName: from.name,
+      toName: to.name,
+      url: `/${cat.slug}/${unitIdToSlug(cat.id, p.from)}-to-${unitIdToSlug(cat.id, p.to)}/`,
+    });
   }
 }
 
-const popular: Array<{ label: string; url: string }> = [
-  { label: 'cm to inches', url: '/length/cm-to-inches/' },
-  { label: 'kg to lbs', url: '/mass/kg-to-lb/' },
-  { label: 'kPa to psi', url: '/pressure/kpa-to-psi/' },
-  { label: 'Celsius to Fahrenheit', url: '/temperature/celsius-to-fahrenheit/' },
-  { label: 'mi to km', url: '/length/mi-to-km/' },
-  { label: 'liters to gallons', url: '/volume/l-to-gal-us/' },
-  { label: 'N·m to lbf·ft', url: '/torque/nm-to-lb-ft/' },
-  { label: 'BTU to kWh', url: '/energy/btu-to-kwh/' },
+const popularDefs: Array<{ label: string; category: string; from: string; to: string; url: string }> = [
+  { label: 'cm to inches', category: 'length', from: 'cm', to: 'inches', url: '/length/cm-to-inches/' },
+  { label: 'kg to lbs', category: 'mass', from: 'kg', to: 'lb', url: '/mass/kg-to-lb/' },
+  { label: 'kPa to psi', category: 'pressure', from: 'kpa', to: 'psi', url: '/pressure/kpa-to-psi/' },
+  { label: 'Celsius to Fahrenheit', category: 'temperature', from: 'celsius', to: 'fahrenheit', url: '/temperature/celsius-to-fahrenheit/' },
+  { label: 'mi to km', category: 'length', from: 'mi', to: 'km', url: '/length/mi-to-km/' },
+  { label: 'liters to gallons', category: 'volume', from: 'l', to: 'gal-us', url: '/volume/l-to-gal-us/' },
+  { label: 'N·m to lbf·ft', category: 'torque', from: 'nm', to: 'lbfft', url: '/torque/nm-to-lb-ft/' },
+  { label: 'BTU to kWh', category: 'energy', from: 'btu', to: 'kwh', url: '/energy/btu-to-kwh/' },
 ];
+const popular = popularDefs.filter((p) => isPairPublished(p.category, p.from, p.to));
 
 const cards = [...categories].sort((a, b) => a.order - b.order);
+const featuredGuides = pickFeaturedGuides(await getPublishedGuides());
 ---
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} schemas={[webSiteSchema()]}>
   <section class="bg-gradient-to-b from-brand-50 to-white">
     <div class="container-page py-14 sm:py-20">
       <h1 class="text-center text-3xl font-extrabold text-slate-900 sm:text-5xl">QConvert</h1>
@@ -48,12 +53,14 @@ const cards = [...categories].sort((a, b) => a.order - b.order);
       <div class="mx-auto mt-8 max-w-2xl">
         <SearchBox client:load pairs={pairs} />
       </div>
-      <div class="mt-6 flex flex-wrap justify-center gap-2 text-sm">
-        <span class="text-slate-500">Popular:</span>
-        {popular.map((p) => (
-          <a href={p.url} class="rounded-full border border-slate-200 bg-white px-3 py-1 text-brand-700 hover:bg-slate-50">{p.label}</a>
-        ))}
-      </div>
+      {popular.length > 0 && (
+        <div class="mt-6 flex flex-wrap justify-center gap-2 text-sm">
+          <span class="text-slate-500">Popular:</span>
+          {popular.map((p) => (
+            <a href={p.url} class="rounded-full border border-slate-200 bg-white px-3 py-1 text-brand-700 hover:bg-slate-50">{p.label}</a>
+          ))}
+        </div>
+      )}
     </div>
   </section>
 
@@ -69,6 +76,30 @@ const cards = [...categories].sort((a, b) => a.order - b.order);
       ))}
     </div>
   </section>
+
+  {featuredGuides.length > 0 && (
+    <section class="container-page pb-16">
+      <h2 class="text-xl font-semibold text-slate-900">Featured guides</h2>
+      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {featuredGuides.map((guide) => {
+          const updated = guideUpdatedDate(guide);
+          return (
+            <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+              <h3 class="text-base font-semibold text-slate-900">
+                <a href={`/guides/${guide.id}/`} class="text-brand-700 hover:underline">{guide.data.title}</a>
+              </h3>
+              {guide.data.description && (
+                <p class="mt-2 text-sm text-slate-600">{guide.data.description}</p>
+              )}
+              <p class="mt-3 text-xs text-slate-500">
+                Updated <time datetime={updated.toISOString()}>{updated.toISOString().slice(0, 10)}</time>
+              </p>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  )}
 
   <section class="container-page pb-16">
     <div class="rounded-xl border border-slate-200 bg-white p-6 text-center">

@@ -14,6 +14,7 @@ import { flowUnits, flowSlugMap } from './units/flow';
 import { energyUnits, energySlugMap } from './units/energy';
 import { powerUnits, powerSlugMap } from './units/power';
 import { angleUnits, angleSlugMap } from './units/angle';
+import { applyUnitContent } from './contentLoader';
 
 export * from './categories';
 
@@ -38,6 +39,12 @@ const registry: Record<CategoryId, UnitRegistry> = {
   power: { units: powerUnits, slugMap: powerSlugMap },
   angle: { units: angleUnits, slugMap: angleSlugMap },
 };
+
+applyUnitContent(
+  Object.fromEntries(
+    (Object.keys(registry) as CategoryId[]).map((id) => [id, registry[id].units]),
+  ),
+);
 
 export function getUnits(category: CategoryId): Unit[] {
   return registry[category].units;

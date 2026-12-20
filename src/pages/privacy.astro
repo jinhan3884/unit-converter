@@ -1,17 +1,9 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
-const title = 'Privacy Policy — QConvert';
-const description = 'Privacy policy for QConvert. No accounts, no tracking cookies, no personal data stored.';
+import StaticPage from '@/components/StaticPage.astro';
 ---
-<BaseLayout title={title} description={description} canonical="https://qconvert.app/privacy">
-  <article class="container-page prose prose-slate max-w-none py-12">
-    <h1 class="text-2xl font-bold text-slate-900">Privacy Policy</h1>
-    <p class="mt-4">QConvert is a static website with no user accounts and no server-side data storage. We do not store personal data from your conversions.</p>
-    <h2 class="mt-8 text-lg font-semibold">Third-party advertising</h2>
-    <p class="mt-2">This site may display ads from a third-party network (e.g., Google AdSense). Ad partners may use cookies to serve relevant ads. You can manage personalized advertising via your browser settings or the ad partner's preferences page.</p>
-    <h2 class="mt-8 text-lg font-semibold">Analytics</h2>
-    <p class="mt-2">Aggregated, anonymous performance analytics may be collected (e.g., Core Web Vitals). No personally identifiable information is stored by this site.</p>
-    <h2 class="mt-8 text-lg font-semibold">Contact</h2>
-    <p class="mt-2">For privacy questions, open an issue on the project repository.</p>
-  </article>
-</BaseLayout>
+<StaticPage
+  slug="privacy"
+  fallbackTitle="Privacy Policy"
+  fallbackDescription="Privacy policy for QConvert. How conversion data, advertising cookies, and analytics are handled."
+  breadcrumbName="Privacy"
+/>

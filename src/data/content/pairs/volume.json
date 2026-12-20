@@ -1,0 +1,440 @@
+{
+  "l__gal-us": {
+    "context": "Liters to US gallons is used for fuel, water tanks, and liquid products when dealing with US specifications, and for comparing fuel prices per liter and per gallon.",
+    "example": {
+      "scenario": "A rainwater tank holds 1 000 L; express its capacity in US gallons.",
+      "value": 1000
+    },
+    "shortcut": "Divide by 3.8, or multiply by 0.26.",
+    "tableValues": [
+      1,
+      4,
+      5,
+      10,
+      20,
+      50,
+      100,
+      200,
+      1000,
+      10000
+    ],
+    "faq": [
+      {
+        "q": "How many US gallons is 1 liter?",
+        "a": "0.26417 US gal."
+      },
+      {
+        "q": "Is it the same for UK gallons?",
+        "a": "No. A UK gallon is 4.546 L, so 1 L = 0.22 UK gal."
+      }
+    ],
+    "reviewed": true,
+    "pitfall": "Check whether a source means US or UK (imperial) gallons."
+  },
+  "gal-us__l": {
+    "context": "US gallons to liters is used for fuel economy, tank and container capacities, paint, and pump specifications from US sources.",
+    "example": {
+      "scenario": "A car's fuel tank holds 15 US gallons; find its capacity in liters.",
+      "value": 15
+    },
+    "shortcut": "Multiply by 3.8 for a quick estimate (exact 3.785 411 784).",
+    "tableValues": [
+      1,
+      2,
+      5,
+      10,
+      15,
+      20,
+      50,
+      55,
+      100,
+      1000
+    ],
+    "faq": [
+      {
+        "q": "How many liters is a 55-gallon drum?",
+        "a": "208.2 L (US gallons)."
+      },
+      {
+        "q": "Is the factor exact?",
+        "a": "Yes. The US gallon is defined as 231 in³, exactly 3.785 411 784 L."
+      }
+    ],
+    "reviewed": true
+  },
+  "gal-us__gal-uk": {
+    "context": "US gallons to UK gallons is used to compare fuel economy, tank sizes, and pump ratings between American and British sources.",
+    "example": {
+      "scenario": "A US pump is rated at 100 US gallons per batch; express the volume in UK gallons.",
+      "value": 100
+    },
+    "shortcut": "Multiply by 0.83 (subtract about 17%).",
+    "tableValues": [
+      1,
+      2,
+      5,
+      10,
+      20,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "faq": [
+      {
+        "q": "Why is a UK gallon larger?",
+        "a": "The imperial gallon (4.546 L) was defined in 1824; the US kept the older 231 in³ wine gallon (3.785 L)."
+      },
+      {
+        "q": "How does this affect miles per gallon?",
+        "a": "An MPG figure in UK gallons is about 20% higher than the same car's MPG in US gallons."
+      }
+    ],
+    "reviewed": true
+  },
+  "gal-uk__gal-us": {
+    "context": "UK gallons to US gallons is used to read British fuel economy, older pump curves, and tank capacities in US terms.",
+    "example": {
+      "scenario": "A British home-brewing recipe calls for 2 UK gallons of water; convert the volume to US gallons.",
+      "value": 2
+    },
+    "shortcut": "Multiply by 1.2.",
+    "tableValues": [
+      1,
+      2,
+      5,
+      10,
+      20,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "faq": [
+      {
+        "q": "How many US gallons are in a UK gallon?",
+        "a": "1.20095 US gal."
+      },
+      {
+        "q": "Does Canada use UK gallons?",
+        "a": "Historically yes; Canada now uses liters, but older documents may use imperial gallons."
+      }
+    ],
+    "reviewed": true
+  },
+  "ml__floz-us": {
+    "context": "Milliliters to US fluid ounces is used for beverages, cosmetics, and travel liquid limits when labels and rules use different systems.",
+    "example": {
+      "scenario": "A water bottle holds 500 mL; express it in US fluid ounces.",
+      "value": 500
+    },
+    "shortcut": "Divide by 30 for a quick estimate (US nutrition labels use 30 mL per fl oz).",
+    "tableValues": [
+      1,
+      5,
+      15,
+      30,
+      50,
+      100,
+      250,
+      330,
+      500,
+      1000
+    ],
+    "faq": [
+      {
+        "q": "Is 100 mL the airport limit in fluid ounces?",
+        "a": "100 mL = 3.38 US fl oz; US rules publish it as 3.4 oz."
+      },
+      {
+        "q": "Is a UK fluid ounce the same?",
+        "a": "No. A UK fluid ounce is 28.41 mL, about 4% smaller than the US fluid ounce."
+      }
+    ],
+    "reviewed": true
+  },
+  "floz-us__ml": {
+    "context": "US fluid ounces to milliliters is used for drink sizes, liquid ingredients, and medicine or cosmetic packaging labeled in fluid ounces.",
+    "example": {
+      "scenario": "A can of soda holds 12 US fl oz; find the volume in milliliters.",
+      "value": 12
+    },
+    "shortcut": "Multiply by 30 for a quick estimate (precise factor 29.57).",
+    "tableValues": [
+      0.5,
+      1,
+      2,
+      4,
+      6,
+      8,
+      12,
+      16,
+      20,
+      32
+    ],
+    "faq": [
+      {
+        "q": "How many mL is 1 fl oz?",
+        "a": "Exactly 29.573 529 562 5 mL (US)."
+      },
+      {
+        "q": "Is a fluid ounce of water one ounce in weight?",
+        "a": "Close but not exact: 1 US fl oz of water weighs about 29.6 g, while 1 oz is 28.35 g."
+      }
+    ],
+    "reviewed": true
+  },
+  "cup-us__ml": {
+    "context": "US cups to milliliters is used to follow American recipes with metric measuring jugs, and to compare drink and serving sizes.",
+    "example": {
+      "scenario": "A recipe calls for 1.5 cups of milk; find the volume in milliliters.",
+      "value": 1.5
+    },
+    "shortcut": "Multiply by 240 for a quick estimate (precise factor 236.59 for the customary cup).",
+    "tableValues": [
+      0.25,
+      0.333,
+      0.5,
+      0.75,
+      1,
+      1.5,
+      2,
+      3,
+      4,
+      8
+    ],
+    "faq": [
+      {
+        "q": "How many mL is 1 cup?",
+        "a": "236.588 mL for the US customary cup; US nutrition labels use 240 mL; a metric cup is 250 mL."
+      },
+      {
+        "q": "Which cup should I use for an Australian recipe?",
+        "a": "A metric cup of 250 mL. QConvert's cup is the US customary cup."
+      }
+    ],
+    "reviewed": true,
+    "pitfall": "Recipe cups differ by country: 236.6 mL (US), 240 mL (US labels), 250 mL (metric)."
+  },
+  "ml__cup-us": {
+    "context": "Milliliters to US cups is used to express metric liquid quantities, such as carton and bottle sizes, in American recipe terms.",
+    "example": {
+      "scenario": "A carton holds 200 mL of cream; express it in US cups.",
+      "value": 200
+    },
+    "shortcut": "Divide by 240 for a quick estimate.",
+    "tableValues": [
+      50,
+      100,
+      125,
+      200,
+      250,
+      300,
+      500,
+      750,
+      1000,
+      2000
+    ],
+    "faq": [
+      {
+        "q": "How many cups is 1 liter?",
+        "a": "4.227 US customary cups."
+      },
+      {
+        "q": "How many cups is 250 mL?",
+        "a": "1.057 US customary cups, or exactly 1 metric cup."
+      }
+    ],
+    "reviewed": true
+  },
+  "tbsp-us__ml": {
+    "context": "US tablespoons to milliliters is used for liquid ingredients in American recipes when measuring with metric spoons or syringes.",
+    "example": {
+      "scenario": "A dressing recipe calls for 3 tablespoons of olive oil; find the volume in milliliters.",
+      "value": 3
+    },
+    "shortcut": "Multiply by 15 (precise factor 14.79).",
+    "tableValues": [
+      0.5,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      16
+    ],
+    "faq": [
+      {
+        "q": "How many mL is 1 tablespoon?",
+        "a": "14.787 mL (US). A metric tablespoon is 15 mL; an Australian tablespoon is 20 mL."
+      },
+      {
+        "q": "How many teaspoons in a tablespoon?",
+        "a": "Three."
+      }
+    ],
+    "reviewed": true,
+    "pitfall": "An Australian tablespoon is 20 mL, a third larger than the US tablespoon."
+  },
+  "ml__tbsp-us": {
+    "context": "Milliliters to US tablespoons is used to express small metric quantities of oils, sauces, and syrups in American recipe terms.",
+    "example": {
+      "scenario": "A sauce needs 45 mL of soy sauce; express it in US tablespoons.",
+      "value": 45
+    },
+    "shortcut": "Divide by 15.",
+    "tableValues": [
+      5,
+      10,
+      15,
+      20,
+      30,
+      45,
+      60,
+      100,
+      125,
+      250
+    ],
+    "faq": [
+      {
+        "q": "How many tablespoons is 100 mL?",
+        "a": "6.76 US tablespoons."
+      },
+      {
+        "q": "Is 15 mL exactly one tablespoon?",
+        "a": "Almost: 15 mL is 1.014 US tablespoons. 15 mL is exactly one metric tablespoon."
+      }
+    ],
+    "reviewed": true
+  },
+  "tsp-us__ml": {
+    "context": "US teaspoons to milliliters is used for small recipe quantities such as baking powder, salt, and extracts.",
+    "example": {
+      "scenario": "A recipe calls for 2 teaspoons of vanilla extract; find the volume in milliliters.",
+      "value": 2
+    },
+    "shortcut": "Multiply by 5 (precise factor 4.93).",
+    "tableValues": [
+      0.125,
+      0.25,
+      0.5,
+      1,
+      1.5,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "faq": [
+      {
+        "q": "How many mL in a teaspoon?",
+        "a": "4.929 mL (US). The metric teaspoon used for medicine is exactly 5 mL."
+      },
+      {
+        "q": "Can I use a kitchen spoon for medicine?",
+        "a": "No. Household spoons vary widely; use the dosing device that comes with the medicine."
+      }
+    ],
+    "reviewed": true,
+    "pitfall": "Never measure medicine with kitchen teaspoons."
+  },
+  "ml__tsp-us": {
+    "context": "Milliliters to US teaspoons is used to express small metric quantities of extracts, juices, and spices in American recipe terms.",
+    "example": {
+      "scenario": "A recipe lists 10 mL of lemon juice; express it in US teaspoons.",
+      "value": 10
+    },
+    "shortcut": "Divide by 5.",
+    "tableValues": [
+      1,
+      2.5,
+      5,
+      7.5,
+      10,
+      15,
+      20,
+      25,
+      50,
+      100
+    ],
+    "faq": [
+      {
+        "q": "How many teaspoons is 5 mL?",
+        "a": "1.014 US teaspoons, or exactly 1 metric teaspoon."
+      },
+      {
+        "q": "How many teaspoons are in a tablespoon?",
+        "a": "Three."
+      }
+    ],
+    "reviewed": true
+  },
+  "m3__l": {
+    "context": "Cubic meters to liters is used for tank capacities, water consumption, concrete admixture dosing, and dewatering volumes.",
+    "example": {
+      "scenario": "A water bill shows 18 m³ of monthly consumption; express it in liters.",
+      "value": 18
+    },
+    "shortcut": "Multiply by 1 000.",
+    "tableValues": [
+      0.001,
+      0.01,
+      0.1,
+      0.5,
+      1,
+      2,
+      5,
+      10,
+      18,
+      100
+    ],
+    "faq": [
+      {
+        "q": "How many liters is 1 m³?",
+        "a": "Exactly 1 000 L."
+      },
+      {
+        "q": "How heavy is 1 m³ of water?",
+        "a": "About 1 000 kg (1 tonne), depending slightly on temperature."
+      }
+    ],
+    "reviewed": true
+  },
+  "l__m3": {
+    "context": "Liters to cubic meters is used to total tank volumes, pumped water, or liquid deliveries into cubic meters for metering and billing.",
+    "example": {
+      "scenario": "A pump test discharged 7 500 L; express the volume in cubic meters.",
+      "value": 7500
+    },
+    "shortcut": "Divide by 1 000.",
+    "tableValues": [
+      1,
+      10,
+      100,
+      500,
+      1000,
+      2000,
+      5000,
+      7500,
+      10000,
+      100000
+    ],
+    "faq": [
+      {
+        "q": "How many m³ is 500 L?",
+        "a": "0.5 m³."
+      },
+      {
+        "q": "Is a liter exactly one cubic decimeter?",
+        "a": "Yes, since 1964."
+      }
+    ],
+    "reviewed": true
+  }
+}

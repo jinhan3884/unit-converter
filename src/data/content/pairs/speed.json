@@ -1,0 +1,188 @@
+{
+  "kmh__mph": {
+    "context": "km/h to mph is used to compare speed limits, car performance, and train speeds between metric countries and the US or UK.",
+    "example": {
+      "scenario": "A motorway speed limit is 120 km/h; express it in miles per hour.",
+      "value": 120
+    },
+    "shortcut": "Multiply by 0.6, or use 8 km/h ≈ 5 mph.",
+    "tableValues": [
+      10,
+      30,
+      50,
+      60,
+      80,
+      100,
+      120,
+      130,
+      200,
+      300
+    ],
+    "faq": [
+      {
+        "q": "What is 100 km/h in mph?",
+        "a": "62.14 mph."
+      },
+      {
+        "q": "Is km/h the same as kph?",
+        "a": "Yes. kph is an informal abbreviation; the correct symbol is km/h."
+      }
+    ],
+    "reviewed": true
+  },
+  "mph__kmh": {
+    "context": "mph to km/h is used to read US or UK speed limits, vehicle specifications, and wind speeds in metric terms.",
+    "example": {
+      "scenario": "A US highway speed limit is 65 mph; express it in kilometers per hour.",
+      "value": 65
+    },
+    "shortcut": "Multiply by 1.6 (exact 1.609 344).",
+    "tableValues": [
+      5,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      65,
+      70,
+      100
+    ],
+    "faq": [
+      {
+        "q": "What is 60 mph in km/h?",
+        "a": "96.56 km/h."
+      },
+      {
+        "q": "Is the factor exact?",
+        "a": "Yes. 1 mph = 1.609 344 km/h exactly."
+      }
+    ],
+    "reviewed": true
+  },
+  "kn__kmh": {
+    "context": "Knots to km/h is used to understand ship and aircraft speeds, marine wind forecasts, and current speeds in everyday metric terms.",
+    "example": {
+      "scenario": "A forecast for offshore work shows wind of 25 knots; express it in km/h.",
+      "value": 25
+    },
+    "shortcut": "Multiply by 1.85, or double it and subtract 7.5%.",
+    "tableValues": [
+      1,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50,
+      100
+    ],
+    "faq": [
+      {
+        "q": "How fast is 1 knot?",
+        "a": "Exactly 1.852 km/h."
+      },
+      {
+        "q": "What is 25 knots in m/s?",
+        "a": "12.86 m/s. Offshore operating limits are often written in m/s, so this conversion is common in marine work."
+      }
+    ],
+    "reviewed": true
+  },
+  "kmh__kn": {
+    "context": "km/h to knots is used when metric speeds must be used in marine or aviation contexts, such as vessel speeds and wind limits.",
+    "example": {
+      "scenario": "A crew transfer vessel is rated at 46 km/h; express its speed in knots.",
+      "value": 46
+    },
+    "shortcut": "Divide by 1.85, or multiply by 0.54.",
+    "tableValues": [
+      1,
+      5,
+      10,
+      20,
+      30,
+      46,
+      50,
+      100,
+      500,
+      900
+    ],
+    "faq": [
+      {
+        "q": "How many knots is 100 km/h?",
+        "a": "54.00 kn."
+      },
+      {
+        "q": "Why do ships use knots?",
+        "a": "A knot is one nautical mile per hour, which links speed directly to chart distances."
+      }
+    ],
+    "reviewed": true
+  },
+  "mps__kmh": {
+    "context": "m/s to km/h is used to make wind speeds, flow velocities, and physics results easier to picture as everyday speeds.",
+    "example": {
+      "scenario": "A wind turbine reaches rated power at a wind speed of about 12 m/s; express it in km/h.",
+      "value": 12
+    },
+    "shortcut": "Multiply by 3.6 (exact).",
+    "tableValues": [
+      1,
+      2,
+      5,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30,
+      100
+    ],
+    "faq": [
+      {
+        "q": "What is 10 m/s in km/h?",
+        "a": "36 km/h."
+      },
+      {
+        "q": "Is ×3.6 exact?",
+        "a": "Yes. 1 m/s = 3 600 m per hour = 3.6 km/h."
+      }
+    ],
+    "reviewed": true
+  },
+  "kmh__mps": {
+    "context": "km/h to m/s is used in engineering and physics calculations, which need SI units, starting from vehicle speeds or wind speeds given in km/h.",
+    "example": {
+      "scenario": "A car travels at 90 km/h; find its speed in m/s for a braking distance calculation.",
+      "value": 90
+    },
+    "shortcut": "Divide by 3.6 (exact).",
+    "tableValues": [
+      1,
+      10,
+      18,
+      36,
+      50,
+      72,
+      90,
+      100,
+      120,
+      300
+    ],
+    "faq": [
+      {
+        "q": "What is 100 km/h in m/s?",
+        "a": "27.7778 m/s."
+      },
+      {
+        "q": "Why divide by 3.6?",
+        "a": "1 km/h is 1 000 m per 3 600 s, which is 1/3.6 m/s."
+      }
+    ],
+    "reviewed": true
+  }
+}
