@@ -16,6 +16,22 @@ export type CategoryId =
 
 export type CategoryDepth = 'high' | 'medium' | 'low';
 
+export interface ContentSource {
+  title: string;
+  url?: string;
+}
+
+export interface CategoryContent {
+  whatIs?: string;
+  siBase?: string;
+  systems?: string;
+  whereUsed?: string[] | string;
+  mistakes?: string[] | string;
+  faq?: FAQItem[];
+  sources?: ContentSource[];
+  reviewed?: boolean;
+}
+
 export interface Category {
   id: CategoryId;
   name: string;
@@ -27,6 +43,20 @@ export interface Category {
   depth: CategoryDepth;
   /** Display order on homepage grid */
   order: number;
+  /** Editorial content slots (filled and reviewed by the operator) */
+  content?: CategoryContent;
+}
+
+export interface UnitContent {
+  /** Exact definition of the unit */
+  definition?: string;
+  /** History/origin, 2-4 sentences */
+  history?: string;
+  /** Typical usage */
+  usage?: string;
+  sources?: ContentSource[];
+  /** True only after operator review */
+  reviewed?: boolean;
 }
 
 export interface Unit {
@@ -41,6 +71,8 @@ export interface Unit {
   offset?: number;
   /** true when this category uses temperature-style logic */
   isTemperature?: boolean;
+  /** Editorial content slots (filled and reviewed by the operator) */
+  content?: UnitContent;
 }
 
 /** A precomputed from->to pair for page generation */

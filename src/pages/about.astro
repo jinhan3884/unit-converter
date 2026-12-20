@@ -1,10 +1,21 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { breadcrumbSchema, type BreadcrumbItem } from '@/lib/schema';
+
 const title = 'About — QConvert';
 const description = 'About QConvert — a fast, free, static unit conversion tool with exact SI conversion factors and engineering units.';
+const breadcrumbs: BreadcrumbItem[] = [
+  { name: 'Home', url: '/' },
+  { name: 'About', url: '/about/' },
+];
 ---
-<BaseLayout title={title} description={description} canonical="https://qconvert.app/about">
-  <article class="container-page prose prose-slate max-w-none py-12">
+<BaseLayout
+  title={title}
+  description={description}
+  breadcrumbs={breadcrumbs}
+  schemas={[breadcrumbSchema(breadcrumbs)]}
+>
+  <article class="container-page prose prose-slate max-w-none py-10">
     <h1 class="text-2xl font-bold text-slate-900">About QConvert</h1>
     <p class="mt-4">QConvert is a free, fast online tool for converting between metric, imperial, and engineering units. Built for accuracy and speed, every page uses internationally recognized conversion factors (SI / BIPM) and only a tiny converter widget loads on the client — everything else is static HTML.</p>
     <h2 class="mt-8 text-lg font-semibold">What we cover</h2>
@@ -14,6 +25,6 @@ const description = 'About QConvert — a fast, free, static unit conversion too
       <li>Exact factors; temperature uses proper offset formulas (Celsius ⇄ Fahrenheit, Kelvin, Rankine)</li>
     </ul>
     <h2 class="mt-8 text-lg font-semibold">Performance & privacy</h2>
-    <p class="mt-2">No accounts, no tracking cookies, no database. Pages render instantly and only the converter widget hydrates client-side.</p>
+    <p class="mt-2">No accounts, no database. Pages render instantly and only the converter widget hydrates client-side. See our <a href="/privacy/">Privacy Policy</a> for details about advertising, cookies, and analytics.</p>
   </article>
 </BaseLayout>

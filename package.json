@@ -4,7 +4,11 @@
   "version": "0.1.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build",
+    "build": "astro check && astro build && node scripts/verify-build.mjs --allow-content-gaps",
+    "build:strict": "astro check && astro build && node scripts/verify-build.mjs",
+    "build:draft": "astro check && node scripts/run-build.mjs --draft --allow-content-gaps",
+    "verify": "node scripts/verify-build.mjs",
+    "redirects": "node scripts/gen-redirects.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "typecheck": "astro check && tsc --noEmit"

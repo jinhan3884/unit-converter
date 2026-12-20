@@ -1,8 +1,12 @@
 ---
 import type { CategoryId } from '@/types/units';
-import { categories, getUnits, unitIdToSlug, getUnit } from '@/data';
+import { getUnits, unitIdToSlug } from '@/data';
+import { featuredPairs, getFeaturedPair } from '@/data/featuredPairs';
+import { getPublishedFeaturedPairs, isPairPublished } from '@/lib/publish';
+import { isDraftBuild } from '@/lib/buildMode';
 import { buildPageContext } from '@/lib/pages';
-import { breadcrumb, faqPage, webApplication, schemaToString } from '@/lib/schema';
+import { convert, convertTemperature, isTemperatureCategory } from '@/lib/convert';
+import { breadcrumbSchema, faqPage, pairUrl, webApplication, type BreadcrumbItem } from '@/lib/schema';
 import { formatNumber } from '@/lib/format';
 import ConversionLayout from '@/layouts/ConversionLayout.astro';
 import Converter from '@/components/Converter';
@@ -14,19 +18,14 @@ import RelatedConversions from '@/components/RelatedConversions.astro';
 import FAQ from '@/components/FAQ.astro';
 
 export function getStaticPaths() {
-  const paths: Array<{ params: { category: string; pair: string }; props: any }> = [];
-  for (const cat of categories) {
-    const units = getUnits(cat.id);
-    for (const f of units) {
-      for (const t of units) {
-        if (f.id === t.id) continue;
-        const pairSlug = `${unitIdToSlug(cat.id, f.id)}-to-${unitIdToSlug(cat.id, t.id)}`;
-        paths.push({
-          params: { category: cat.slug, pair: pairSlug },
-          props: { category: cat.id, fromId: f.id, toId: t.id },
-        });
-      }
-    }
+  const paths: Array<{ params: { category: string; pair: string }; props: { category: CategoryId; fromId: string; toId: string } }> = [];
+  for (const pair of featuredPairs) {
+    if (!isDraftBuild && pair.reviewed !== true) continue;
+    const pairSlug = `${unitIdToSlug(pair.category, pair.from)}-to-${unitIdToSlug(pair.category, pair.to)}`;
+    paths.push({
+      params: { category: pair.category, pair: pairSlug },
+      props: { category: pair.category, fromId: pair.from, toId: pair.to },
+    });
   }
   return paths;
 }
@@ -40,30 +39,68 @@ const { category, fromId, toId } = Astro.props as Props;
 
 const ctx = buildPageContext(category, fromId, toId);
 const units = getUnits(category);
+const unitMap = Object.fromEntries(units.map((u) => [u.id, u]));
+const featured = getFeaturedPair(category, fromId, toId);
 
 const fromName = ctx.from.name;
 const toName = ctx.to.name;
 
+const isTemp = isTemperatureCategory(category);
+const convertValue = (value: number): number =>
+  isTemp
+    ? convertTemperature(value, fromId, toId)
+    : convert(value, ctx.from, ctx.to);
+
+const tableInputs = featured?.tableValues && featured.tableValues.length > 0 ? featured.tableValues : null;
+const tableRows = tableInputs
+  ? tableInputs.map((input) => ({ input, output: convertValue(input) }))
+  : ctx.tableRows;
+
+const faqItems = featured?.faq && featured.faq.length > 0 ? featured.faq : ctx.faq.slice(0, 1);
+const hasAuthoredFaq = Boolean(featured?.faq && featured.faq.length > 0);
+
+const workedExample = featured?.example
+  ? {
+      scenario: featured.example.scenario,
+      value: featured.example.value,
+      result: convertValue(featured.example.value),
+    }
+  : null;
+
+const unitName = (id: string): string => unitMap[id]?.name ?? id;
+const relatedItems = getPublishedFeaturedPairs(category)
+  .filter((p) => !(p.from === fromId && p.to === toId))
+  .sort((a, b) => (a.from === fromId ? 0 : 1) - (b.from === fromId ? 0 : 1))
+  .slice(0, 8)
+  .map((p) => ({
+    label: `${unitName(p.from)} to ${unitName(p.to)}`,
+    href: pairUrl(category, p.from, p.to),
+  }));
+
+const reversePublished = isPairPublished(category, toId, fromId);
+
 const title = `${ctx.from.name} to ${ctx.to.name} | Convert ${ctx.from.name} to ${ctx.to.name}`;
 const description = `Free online ${ctx.from.name.toLowerCase()} to ${ctx.to.name.toLowerCase()} converter. ${ctx.answer}`;
 
-const breadcrumbs = [
+const breadcrumbs: BreadcrumbItem[] = [
+  { name: 'Home', url: '/' },
   { name: ctx.categoryName, url: `/${ctx.categorySlug}/` },
   { name: `${ctx.from.name} to ${ctx.to.name}`, url: ctx.pairPath },
 ];
 
-const breadcrumbSchema = breadcrumb(category, ctx.pairPath);
-const faqSchema = faqPage(ctx.faq);
+const breadcrumbLd = breadcrumbSchema(breadcrumbs);
 const webappSchema = webApplication(
   ctx.pairPath,
   `${ctx.from.name} to ${ctx.to.name} Converter`,
   description,
 );
+const schemas: unknown[] = [breadcrumbLd, webappSchema];
+if (hasAuthoredFaq) schemas.push(faqPage(faqItems));
 
 const hr1 = `${fromName} to ${toName} Converter`;
 ---
-<ConversionLayout title={title} description={description} canonical={ctx.canonical} breadCrumbs={breadcrumbs}>
-  <article class="container-page space-y-7 pb-16">
+<ConversionLayout title={title} description={description} canonical={ctx.canonical} breadcrumbs={breadcrumbs} schemas={schemas}>
+  <article class="container-page space-y-7 pb-16 pt-4">
     <header>
       <h1 id="converter" class="text-2xl font-bold text-slate-900 sm:text-3xl">{hr1}</h1>
       <p class="mt-2 text-slate-600">Convert {fromName} to {toName} instantly — live results with exact {category === 'temperature' ? 'temperature formulas' : 'conversion factors'}.</p>
@@ -80,19 +117,55 @@ const hr1 = `${fromName} to ${toName} Converter`;
 
     <AnswerBlock text={ctx.answer} />
 
+    {featured?.context && (
+      <section>
+        <h2 class="mb-2 text-lg font-semibold text-slate-900">When You Need This</h2>
+        <p class="text-sm text-slate-700">{featured.context}</p>
+      </section>
+    )}
+
+    {workedExample && (
+      <section>
+        <h2 class="mb-2 text-lg font-semibold text-slate-900">Worked Example</h2>
+        {workedExample.scenario && <p class="text-sm text-slate-700">{workedExample.scenario}</p>}
+        <p class="mt-2 text-sm font-medium text-slate-800">
+          {formatNumber(workedExample.value)} {ctx.from.symbol} = {formatNumber(workedExample.result)} {ctx.to.symbol}
+        </p>
+      </section>
+    )}
+
+    {featured?.shortcut && (
+      <section>
+        <h2 class="mb-2 text-lg font-semibold text-slate-900">Mental Math Shortcut</h2>
+        <p class="text-sm text-slate-700">{featured.shortcut}</p>
+      </section>
+    )}
+
+    {featured?.pitfall && (
+      <section>
+        <h2 class="mb-2 text-lg font-semibold text-slate-900">Watch Out</h2>
+        <p class="text-sm text-slate-700">{featured.pitfall}</p>
+      </section>
+    )}
+
     <section>
       <h2 class="mb-3 text-lg font-semibold text-slate-900">Quick Reference Table</h2>
-      <QuickTable from={ctx.from} to={ctx.to} rows={ctx.tableRows} />
+      <QuickTable from={ctx.from} to={ctx.to} rows={tableRows} />
     </section>
 
     <Formula formula={ctx.formula} from={`${ctx.from.name} (${ctx.from.symbol})`} to={`${ctx.to.name} (${ctx.to.symbol})`} />
 
-    <HowTo steps={ctx.steps} />
+    {!workedExample && <HowTo steps={ctx.steps} />}
 
     <section>
       <h2 class="mb-3 text-lg font-semibold text-slate-900">Reverse Conversion</h2>
       <p class="text-sm text-slate-700">
-        Need it the other direction? <a href={ctx.reversePath} class="text-brand-700 hover:underline">{ctx.to.name} to {ctx.from.name} conversion</a>.
+        Need it the other direction?{' '}
+        {reversePublished ? (
+          <a href={ctx.reversePath} class="text-brand-700 hover:underline">{ctx.to.name} to {ctx.from.name} conversion</a>
+        ) : (
+          <span>{ctx.to.name} to {ctx.from.name} conversion</span>
+        )}.
       </p>
     </section>
 
@@ -103,12 +176,8 @@ const hr1 = `${fromName} to ${toName} Converter`;
       </p>
     </section>
 
-    <RelatedConversions category={category} units={ctx.related.map((u) => u)} fromId={ctx.from.id} />
+    <RelatedConversions items={relatedItems} />
 
-    <FAQ items={ctx.faq} />
+    {faqItems.length > 0 && <FAQ items={faqItems} />}
   </article>
-
-  <script type="application/ld+json" set:html={schemaToString(breadcrumbSchema)} />
-  <script type="application/ld+json" set:html={schemaToString(faqSchema)} />
-  <script type="application/ld+json" set:html={schemaToString(webappSchema)} />
 </ConversionLayout>

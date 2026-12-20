@@ -12,7 +12,9 @@ export default defineConfig({
   integrations: [
     solid({ clientOnly: false }),
     tailwind({ applyBaseStyles: false }),
-    sitemap(),
+    sitemap({
+      filter: (page) => !page.includes('verify-manifest.json'),
+    }),
   ],
   build: {
     inlineStylesheets: 'auto',

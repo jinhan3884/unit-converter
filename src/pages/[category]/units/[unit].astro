@@ -1,0 +1,161 @@
+---
+import type { CategoryId } from '@/types/units';
+import { categories, getUnits, getUnit, unitIdToSlug } from '@/data';
+import { getPublishedFeaturedPairs, isUnitPublished } from '@/lib/publish';
+import { isDraftBuild } from '@/lib/buildMode';
+import { convert, convertTemperature, isTemperatureCategory } from '@/lib/convert';
+import { formatNumber } from '@/lib/format';
+import { breadcrumbSchema, pairUrl, unitUrl, type BreadcrumbItem } from '@/lib/schema';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Converter from '@/components/Converter';
+
+export function getStaticPaths() {
+  const paths: Array<{ params: { category: string; unit: string }; props: { category: CategoryId; unitId: string } }> = [];
+  for (const cat of categories) {
+    for (const unit of getUnits(cat.id)) {
+      if (!isDraftBuild && unit.content?.reviewed !== true) continue;
+      paths.push({
+        params: { category: cat.slug, unit: unitIdToSlug(cat.id, unit.id) },
+        props: { category: cat.id, unitId: unit.id },
+      });
+    }
+  }
+  return paths;
+}
+
+interface Props {
+  category: CategoryId;
+  unitId: string;
+}
+const { category, unitId } = Astro.props as Props;
+const unit = getUnit(category, unitId);
+const units = getUnits(category);
+const cat = categories.find((c) => c.id === category)!;
+const content = unit.content;
+
+const otherUnit = units.find((u) => u.id !== unit.id) ?? units[0];
+const isTemp = isTemperatureCategory(category);
+const toValue = (targetId: string): number =>
+  isTemp
+    ? convertTemperature(1, unit.id, targetId)
+    : convert(1, unit, units.find((u) => u.id === targetId)!);
+
+const equivalents = units
+  .filter((u) => u.id !== unit.id)
+  .map((u) => ({ unit: u, value: toValue(u.id), published: isUnitPublished(u) }));
+
+const unitMap = Object.fromEntries(units.map((u) => [u.id, u]));
+const relatedPairs = getPublishedFeaturedPairs(category)
+  .filter((p) => p.from === unit.id || p.to === unit.id)
+  .slice(0, 8)
+  .filter((p) => unitMap[p.from] && unitMap[p.to])
+  .map((p) => ({
+    label: `${unitMap[p.from].name} to ${unitMap[p.to].name}`,
+    href: pairUrl(category, p.from, p.to),
+  }));
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { name: 'Home', url: '/' },
+  { name: cat.name, url: `/${cat.slug}/` },
+  { name: `${unit.name} (${unit.symbol})`, url: unitUrl(category, unit.id) },
+];
+
+const title = `${unit.name} (${unit.symbol}) — ${cat.name} Unit | QConvert`;
+const description = `${unit.name} (${unit.symbol}) unit information, conversions, and ${cat.name.toLowerCase()} equivalents.`;
+---
+<BaseLayout
+  title={title}
+  description={description}
+  breadcrumbs={breadcrumbs}
+  schemas={[breadcrumbSchema(breadcrumbs)]}
+>
+  <article class="container-page space-y-7 pb-16 pt-4">
+    <header>
+      <h1 id="converter" class="text-2xl font-bold text-slate-900 sm:text-3xl">{unit.name} ({unit.symbol})</h1>
+    </header>
+
+    <Converter
+      client:load
+      category={category}
+      units={units}
+      initialFrom={unit.id}
+      initialTo={otherUnit.id}
+      initialValue={1}
+    />
+
+    {content?.definition && (
+      <section>
+        <h2 class="mb-2 text-lg font-semibold text-slate-900">Definition</h2>
+        <p class="text-sm text-slate-700">{content.definition}</p>
+      </section>
+    )}
+
+    {content?.history && (
+      <section>
+        <h2 class="mb-2 text-lg font-semibold text-slate-900">History and Origin</h2>
+        <p class="text-sm text-slate-700">{content.history}</p>
+      </section>
+    )}
+
+    {content?.usage && (
+      <section>
+        <h2 class="mb-2 text-lg font-semibold text-slate-900">Where It Is Used</h2>
+        <p class="text-sm text-slate-700">{content.usage}</p>
+      </section>
+    )}
+
+    <section>
+      <h2 class="mb-3 text-lg font-semibold text-slate-900">Equivalents</h2>
+      <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+        <table class="w-full border-collapse text-sm">
+          <thead>
+            <tr class="bg-slate-50 text-left">
+              <th scope="col" class="px-3 py-2 font-semibold text-slate-700">Unit</th>
+              <th scope="col" class="px-3 py-2 font-semibold text-slate-700">Symbol</th>
+              <th scope="col" class="px-3 py-2 font-semibold text-slate-700">1 {unit.symbol} equals</th>
+            </tr>
+          </thead>
+          <tbody>
+            {equivalents.map((row) => (
+              <tr class="border-t border-slate-100">
+                <td class="px-3 py-2">
+                  {row.published ? (
+                    <a href={unitUrl(category, row.unit.id)} class="font-medium text-brand-700 hover:underline">{row.unit.name}</a>
+                  ) : (
+                    <span class="font-medium text-slate-800">{row.unit.name}</span>
+                  )}
+                </td>
+                <td class="px-3 py-2 text-slate-600">{row.unit.symbol}</td>
+                <td class="px-3 py-2 tabular-nums text-slate-700">{formatNumber(row.value)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    {relatedPairs.length > 0 && (
+      <section>
+        <h2 class="mb-3 text-lg font-semibold text-slate-900">Related Conversions</h2>
+        <ul class="grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
+          {relatedPairs.map((item) => (
+            <li><a href={item.href} class="text-brand-700 hover:underline">{item.label}</a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {content?.sources && content.sources.length > 0 && (
+      <section>
+        <h2 class="mb-2 text-lg font-semibold text-slate-900">Sources</h2>
+        <ul class="mt-2 list-disc space-y-1 pl-6 text-sm text-slate-700">
+          {content.sources.map((s) => (
+            <li>
+              {s.url ? <a href={s.url} class="text-brand-700 hover:underline">{s.title}</a> : s.title}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </article>
+</BaseLayout>

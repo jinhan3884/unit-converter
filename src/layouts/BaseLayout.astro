@@ -1,14 +1,19 @@
 ---
 import '@/styles/global.css';
-import type { CategoryId } from '@/types/units';
 import { categories } from '@/data';
+import type { BreadcrumbItem } from '@/lib/schema';
+import { organizationSchema, schemaToString } from '@/lib/schema';
+import { SITE_URL } from '@/lib/buildMode';
 
 interface Props {
   title: string;
   description: string;
-  canonical?: string;
+  /** Pass null to omit canonical (used by 404). */
+  canonical?: string | null;
   ogType?: 'website' | 'article';
   noindex?: boolean;
+  breadcrumbs?: BreadcrumbItem[];
+  schemas?: unknown[];
 }
 
 const {
@@ -17,18 +22,15 @@ const {
   canonical,
   ogType = 'website',
   noindex = false,
+  breadcrumbs = [],
+  schemas = [],
 } = Astro.props;
 
-const SITE_URL = 'https://qconvert.app';
-const canonicalUrl = canonical ?? new URL(Astro.url.pathname, SITE_URL).href;
-
-const breadcrumbSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL + '/' },
-  ],
-};
+const pathname = Astro.url.pathname.endsWith('/')
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+const canonicalUrl =
+  canonical === null ? null : (canonical ?? new URL(pathname, SITE_URL).href);
 ---
 <!doctype html>
 <html lang="en">
@@ -37,16 +39,16 @@ const breadcrumbSchema = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalUrl} />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
     {noindex && <meta name="robots" content="noindex,nofollow" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-	<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2916217736294852" crossorigin="anonymous"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2916217736294852" crossorigin="anonymous"></script>
     <meta name="google-site-verification" content="mhZ8WZHRKFLUn9d1pCVpvkEbdTdcwNKaW-g4SwuQFys" />
     <!-- Open Graph -->
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalUrl} />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:site_name" content="QConvert" />
     <meta name="twitter:card" content="summary" />
 
@@ -57,17 +59,20 @@ const breadcrumbSchema = {
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
     />
 
-    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+    <script type="application/ld+json" set:html={schemaToString(organizationSchema())} />
+    {schemas.map((schema) => (
+      <script type="application/ld+json" set:html={schemaToString(schema)} />
+    ))}
   </head>
   <body class="flex min-h-screen flex-col">
-    <a href="#converter" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-brand-700 focus:shadow">Skip to converter</a>
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-brand-700 focus:shadow">Skip to content</a>
     <header class="border-b border-slate-200 bg-white">
-      <div class="container-page flex h-14 items-center justify-between">
+      <div class="container-page relative flex h-14 items-center justify-between">
         <a href="/" class="flex items-center gap-2 text-base font-semibold text-brand-700">
           <img src="/favicon.svg" alt="" width="22" height="22" />
           QConvert
         </a>
-        <nav class="hidden items-center gap-1 text-sm text-slate-600 sm:flex">
+        <nav aria-label="Primary" class="hidden items-center gap-1 text-sm text-slate-600 sm:flex">
           <a href="/" class="rounded px-2 py-1 hover:bg-slate-100">Home</a>
           <div class="relative group">
             <button class="rounded px-2 py-1 hover:bg-slate-100" type="button">Categories ▾</button>
@@ -77,12 +82,46 @@ const breadcrumbSchema = {
               ))}
             </div>
           </div>
+          <a href="/guides/" class="rounded px-2 py-1 hover:bg-slate-100">Guides</a>
           <a href="/about/" class="rounded px-2 py-1 hover:bg-slate-100">About</a>
         </nav>
+        <details class="relative sm:hidden">
+          <summary class="flex cursor-pointer list-none items-center gap-1 rounded border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700" aria-label="Open menu">
+            <span aria-hidden="true">☰</span>
+            <span>Menu</span>
+          </summary>
+          <nav aria-label="Mobile" class="absolute right-0 top-full z-50 mt-2 w-64 max-h-[75vh] overflow-y-auto rounded-lg border border-slate-200 bg-white p-2 text-sm text-slate-700 shadow-lg">
+            <a href="/" class="block rounded px-3 py-2 hover:bg-slate-100">Home</a>
+            <a href="/guides/" class="block rounded px-3 py-2 hover:bg-slate-100">Guides</a>
+            <a href="/about/" class="block rounded px-3 py-2 hover:bg-slate-100">About</a>
+            <p class="mt-2 px-3 pt-2 text-xs font-semibold uppercase tracking-wide text-slate-400">Categories</p>
+            {categories.map((c) => (
+              <a href={`/${c.slug}/`} class="block rounded px-3 py-1.5 hover:bg-slate-100">{c.name}</a>
+            ))}
+          </nav>
+        </details>
       </div>
     </header>
 
-    <main class="flex-1">
+    {breadcrumbs.length > 0 && (
+      <nav aria-label="Breadcrumb" class="container-page pt-3 text-xs text-slate-500">
+        <ol class="flex flex-wrap gap-1">
+          <li><a href="/" class="hover:text-brand-700">Home</a></li>
+          {breadcrumbs.map((c, i) => (
+            <li class="flex items-center gap-1">
+              <span class="text-slate-300">/</span>
+              {i === breadcrumbs.length - 1 ? (
+                <span aria-current="page" class="text-slate-600">{c.name}</span>
+              ) : (
+                <a href={c.url} class="hover:text-brand-700">{c.name}</a>
+              )}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )}
+
+    <main id="main-content" class="flex-1">
       <slot />
     </main>
 
@@ -104,9 +143,12 @@ const breadcrumbSchema = {
           <div>
             <p class="font-semibold text-slate-800">Site</p>
             <ul class="mt-2 space-y-1">
-              <li><a href="/" class="hover:text-brand-700">Home</a></li>
               <li><a href="/about/" class="hover:text-brand-700">About</a></li>
+              <li><a href="/contact/" class="hover:text-brand-700">Contact</a></li>
               <li><a href="/privacy/" class="hover:text-brand-700">Privacy</a></li>
+              <li><a href="/terms/" class="hover:text-brand-700">Terms</a></li>
+              <li><a href="/disclaimer/" class="hover:text-brand-700">Disclaimer</a></li>
+              <li><a href="/sources/" class="hover:text-brand-700">Sources</a></li>
             </ul>
           </div>
         </div>

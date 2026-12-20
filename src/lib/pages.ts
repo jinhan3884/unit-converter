@@ -144,7 +144,7 @@ export function buildPageContext(
   };
 }
 
-function pickTableInputs(from: Unit): number[] {
+function pickTableInputs(_from: Unit): number[] {
   // Reasonable common reference values. We pick a spread.
   return [1, 2, 5, 10, 20, 50, 100, 250, 500, 1000];
 }
@@ -168,7 +168,6 @@ function buildAnswer(
   isTemp: boolean,
 ): string {
   const fromOneText = from.name.toLowerCase();
-  const fromPluralLower = from.plural.toLowerCase();
   const toPluralLower = to.plural.toLowerCase();
   const fromSym = from.symbol;
   const toSym = to.symbol;
@@ -236,7 +235,7 @@ function buildFaq(
   _category: CategoryId,
   from: Unit,
   to: Unit,
-  fromLabel: string,
+  _fromLabel: string,
   oneResult: number,
   factorStr: string,
   isTemp: boolean,
@@ -251,17 +250,6 @@ function buildFaq(
       : `1 ${from.name} equals ${one} ${to.plural.toLowerCase()}. Multiply by ${factorStr} to convert ${from.symbol} to ${to.symbol}.`,
   });
 
-  qa.push({
-    q: `What is the formula to convert ${from.name.toLowerCase()} to ${to.name.toLowerCase()}?`,
-    a: isTemp
-      ? `${from.name} to ${to.name} uses an offset-based temperature formula (see the Formula section). For example, Celsius to Fahrenheit is °F = °C × 9/5 + 32.`
-      : `Multiply the value in ${from.plural.toLowerCase()} by ${factorStr} to get ${to.plural.toLowerCase()}. Formula: ${to.symbol} = ${from.symbol} × ${factorStr}.`,
-  });
-
-  qa.push({
-    q: `How do I convert ${from.plural.toLowerCase()} to ${to.plural.toLowerCase()} easily?`,
-    a: `Enter your value in the converter at the top of this page — the ${to.plural.toLowerCase()} result updates live as you type. You can also multiply by ${isTemp ? 'the formula' : factorStr} directly.`,
-  });
-
+  // Template FAQ is capped at one item; authored FAQ pairs replace it entirely.
   return qa;
 }
