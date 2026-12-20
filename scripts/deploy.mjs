@@ -69,16 +69,18 @@ const distDir = path.join(root, 'dist');
 rmSync(distDir, { recursive: true, force: true });
 
 // 3. Strict build.
-const npmCmd = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+const isWindows = process.platform === 'win32';
 const buildEnv = { ...process.env };
 delete buildEnv.QCONVERT_DRAFT;
 delete buildEnv.QCONVERT_ALLOW_GAPS;
 console.log('deploy: running strict build (npm run build)...');
-const buildRes = spawnSync(npmCmd, ['run', 'build'], {
+const buildRes = spawnSync('npm', ['run', 'build'], {
   cwd: root,
   stdio: 'inherit',
   env: buildEnv,
+  shell: isWindows,
 });
+if (buildRes.error) console.error(buildRes.error);
 if (buildRes.status !== 0) {
   fail(`strict build failed (exit ${buildRes.status ?? 'unknown'})`);
 }
@@ -151,7 +153,6 @@ if (!yes) {
 }
 
 // 7. Upload with wrangler.
-const npxCmd = process.platform === 'win32' ? 'npx.cmd' : 'npx';
 const deployArgs = [
   'wrangler',
   'pages',
@@ -162,12 +163,14 @@ const deployArgs = [
   `--commit-hash=${commitHash}`,
   `--commit-message=${commitSubject}`,
 ];
-console.log(`deploy: ${npxCmd} ${deployArgs.join(' ')}`);
-const deployRes = spawnSync(npxCmd, deployArgs, {
+console.log(`deploy: npx ${deployArgs.join(' ')}`);
+const deployRes = spawnSync('npx', deployArgs, {
   cwd: root,
   stdio: 'inherit',
   env: buildEnv,
+  shell: isWindows,
 });
+if (deployRes.error) console.error(deployRes.error);
 if (deployRes.status !== 0) {
   fail(`wrangler pages deploy failed (exit ${deployRes.status ?? 'unknown'})`);
 }
