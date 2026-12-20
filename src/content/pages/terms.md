@@ -5,7 +5,7 @@ updated: 2026-12-20
 reviewed: true
 ---
 
-_Effective date: [[운영자 기입: 시행일, 예: January 1, 2027]]_
+_Effective date: December 20, 2026_
 
 These Terms of Use ("Terms") apply to your use of the website at qconvert.app ("QConvert", "the site", "we", "us"). By using the site, you agree to these Terms. If you do not agree, please do not use the site.
 

@@ -1,0 +1,466 @@
+{
+  "length": {
+    "whatIs": "Length is the distance between two points. It is one of the seven base quantities of the SI, and many other quantities are built from it: area is length squared, volume is length cubed, and speed is length divided by time.",
+    "siBase": "The SI unit of length is the meter (m). Since 1983 the meter has been defined through the speed of light: it is the distance light travels in a vacuum in 1/299 792 458 of a second. Every other length unit on this site is defined as an exact multiple of the meter.",
+    "systems": "Two systems dominate everyday use. The metric system builds every unit from the meter with decimal prefixes (millimeter, centimeter, kilometer). The imperial and US customary systems use the inch, foot, yard, and mile; since the 1959 international yard and pound agreement these are tied exactly to the meter: 1 yard = 0.9144 m, so 1 foot = 0.3048 m and 1 inch = 25.4 mm. The nautical mile (exactly 1 852 m) is a separate unit used at sea and in the air, originally based on one minute of arc of latitude.",
+    "whereUsed": "Metric lengths are used for almost all science, engineering, and trade worldwide. Inches and feet remain standard in the United States for construction, manufacturing drawings, and body height, and appear worldwide in pipe sizes, screen diagonals, and tire sizes. Miles are used on roads in the United States and the United Kingdom. Nautical miles are used in navigation and aviation. The mil (one thousandth of an inch) is used for coating thickness, sheet and film gauge, and wire.",
+    "mistakes": "Confusing a mil (0.0254 mm) with a millimeter: a 10 mil plastic film is 0.254 mm thick, not 10 mm. Confusing nautical miles with statute miles: one nautical mile is about 1.15 statute miles. Mixing the international foot with the US survey foot in older US land surveys and maps: the survey foot (1200/3937 m) differs by about 2 parts per million, which adds up over long distances. NIST retired the survey foot for new work at the end of 2022.",
+    "faq": [
+      {
+        "q": "Why is an inch exactly 2.54 centimeters?",
+        "a": "Because the 1959 international yard and pound agreement defined the yard as exactly 0.9144 meters. An inch is 1/36 of a yard, which makes it exactly 25.4 millimeters."
+      },
+      {
+        "q": "How many feet are in a meter?",
+        "a": "One meter is about 3.280 84 feet. The exact relationship runs the other way: 1 foot = 0.3048 meters, so 1 meter = 1/0.3048 feet."
+      },
+      {
+        "q": "What is a mil or a thou?",
+        "a": "A mil (also called a thou) is one thousandth of an inch, exactly 0.0254 millimeters. It is not a millimeter, although the names sound similar."
+      }
+    ],
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      },
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      },
+      {
+        "title": "NIST Handbook 44, Appendix C — General Tables of Units of Measurement",
+        "url": "https://www.nist.gov/pml/owm/publications/nist-handbooks/handbook-44"
+      }
+    ],
+    "reviewed": false
+  },
+  "mass": {
+    "whatIs": "Mass is the amount of matter in an object and a measure of its resistance to acceleration. Unlike weight, mass does not change with location: a 1 kg object has the same mass on the Moon as on Earth, although it weighs less there.",
+    "siBase": "The SI unit of mass is the kilogram (kg). Since 2019 the kilogram has been defined by fixing the numerical value of the Planck constant, replacing the platinum-iridium cylinder that served as the international prototype from 1889. The kilogram is the only SI base unit whose name includes a prefix.",
+    "systems": "The metric system uses the gram, kilogram, and tonne (1 000 kg). The avoirdupois system used in the United States and the United Kingdom is based on the pound, defined since 1959 as exactly 0.453 592 37 kg; one pound is 16 ounces, and one stone is 14 pounds. There are two non-metric tons: the US short ton (2 000 lb, 907.184 74 kg) and the UK long ton (2 240 lb, 1 016.046 908 8 kg). The metric carat (exactly 200 mg) is used for gemstones.",
+    "whereUsed": "Grams and kilograms are used for food, medicine, shipping, and trade almost everywhere. Pounds and ounces are used for body weight, groceries, and postage in the United States, and stones are still common for body weight in the United Kingdom and Ireland. Tonnes, short tons, and long tons describe cargo, vessel capacity, materials, and emissions. Micrograms and milligrams are used for nutrients and laboratory work.",
+    "mistakes": "Treating ton and tonne as the same: a short ton is about 9% less than a tonne, a long ton about 1.6% more. Confusing the avoirdupois ounce (28.35 g) with the troy ounce (31.10 g) used for precious metals. Confusing ounces of mass with US fluid ounces of volume: they only match approximately, and only for water. Reading kilogram-force (kgf), a unit of force, as kilograms of mass on older engineering documents.",
+    "faq": [
+      {
+        "q": "How many pounds are in a kilogram?",
+        "a": "One kilogram is about 2.204 62 pounds. The exact definition is 1 lb = 0.453 592 37 kg."
+      },
+      {
+        "q": "What is the difference between a ton and a tonne?",
+        "a": "A tonne (metric ton) is exactly 1 000 kg. A US short ton is 2 000 lb (907.18 kg) and a UK long ton is 2 240 lb (1 016.05 kg). Always check which one a document means."
+      },
+      {
+        "q": "Is a kilogram a unit of weight?",
+        "a": "Strictly, no. The kilogram measures mass. Weight is a force, measured in newtons; in everyday language a bathroom scale shows mass in kilograms because it assumes standard gravity."
+      }
+    ],
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      },
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      },
+      {
+        "title": "NIST Handbook 44, Appendix C — General Tables of Units of Measurement",
+        "url": "https://www.nist.gov/pml/owm/publications/nist-handbooks/handbook-44"
+      }
+    ],
+    "reviewed": false
+  },
+  "temperature": {
+    "whatIs": "Temperature describes how hot or cold something is; physically, it reflects the average kinetic energy of the particles in a substance. Temperature scales differ in two ways: the size of one degree and the position of zero.",
+    "siBase": "The SI unit of thermodynamic temperature is the kelvin (K). Since 2019 the kelvin has been defined by fixing the numerical value of the Boltzmann constant. Zero kelvin is absolute zero. The degree Celsius has the same size as the kelvin, and t(°C) = T(K) − 273.15 exactly.",
+    "systems": "Four scales are common. Celsius places the freezing point of water near 0 °C and its boiling point near 100 °C at standard pressure. Fahrenheit, still standard in the United States, places them at 32 °F and 212 °F, so one Fahrenheit degree is 5/9 of a Celsius degree. Kelvin and Rankine are absolute scales that start at absolute zero; the Rankine scale uses Fahrenheit-sized degrees, so T(°R) = t(°F) + 459.67. Because two of the scales have offset zeros, temperature conversions use formulas, not a single multiplication factor.",
+    "whereUsed": "Celsius is used for weather, cooking, and medicine in most countries. Fahrenheit is used for weather, ovens, and body temperature in the United States. Kelvin is used in physics, chemistry, and lighting (color temperature). Rankine appears in older American thermodynamics and HVAC calculations that need an absolute scale in Fahrenheit-sized degrees.",
+    "mistakes": "Converting a temperature difference as if it were a temperature: a rise of 10 °C is a rise of 18 °F, not 50 °F, because the +32 offset applies only to actual readings. Using Celsius or Fahrenheit in equations that require absolute temperature, such as the ideal gas law; those need kelvin or Rankine. Writing degrees kelvin: since 1967 the unit is simply kelvin, symbol K, without a degree sign.",
+    "faq": [
+      {
+        "q": "At what temperature are Celsius and Fahrenheit equal?",
+        "a": "At −40. Solving t × 9/5 + 32 = t gives t = −40, so −40 °C = −40 °F."
+      },
+      {
+        "q": "How do I convert a temperature change from Celsius to Fahrenheit?",
+        "a": "Multiply by 9/5 and do not add 32. A change of 10 °C equals a change of 18 °F. The same rule applies between kelvin and Rankine."
+      },
+      {
+        "q": "Why does kelvin have no degree symbol?",
+        "a": "The 13th General Conference on Weights and Measures (1967) renamed the unit from degree Kelvin to kelvin, because it is an absolute unit rather than a degree on an arbitrary scale."
+      }
+    ],
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      },
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      }
+    ],
+    "reviewed": false
+  },
+  "volume": {
+    "whatIs": "Volume is the amount of three-dimensional space a substance or object occupies. For liquids and gases it is also called capacity. Volume units come either from cubing a length unit (cubic meter, cubic foot) or from traditional measures of capacity (gallon, pint, cup).",
+    "siBase": "The SI unit of volume is the cubic meter (m³), a derived unit. The liter (L) is accepted for use with the SI and has been defined as exactly one cubic decimeter (0.001 m³) since 1964, so one milliliter equals one cubic centimeter.",
+    "systems": "US customary and UK imperial units share names but not sizes. The US gallon is defined as 231 cubic inches (exactly 3.785 411 784 L); one US gallon is 4 quarts, 8 pints, 16 cups, or 128 US fluid ounces, and one US tablespoon is half a fluid ounce. The UK imperial gallon is exactly 4.546 09 L, about 20% larger, and divides into 160 imperial fluid ounces, so the imperial fluid ounce (28.41 mL) is slightly smaller than the US one (29.57 mL) even though the gallon is larger.",
+    "whereUsed": "Liters and milliliters are used for drinks, fuel, and medicine in most countries. Cubic meters are used for water and gas metering, concrete, earthworks, and shipping. US gallons are used for fuel and milk in the United States; imperial gallons survive in the UK for fuel economy figures. Cups, tablespoons, and teaspoons are used in recipes. Cubic feet and cubic yards are used in US construction, landscaping, and appliance capacity.",
+    "mistakes": "Mixing US and imperial gallons: 1 imperial gallon is about 1.200 95 US gallons, which matters for fuel economy and tank capacities. Assuming a cup is a fixed size: the US customary cup is 236.6 mL, US nutrition labels use a 240 mL cup, and the metric cup used in Australia and elsewhere is 250 mL. Using kitchen spoons for medicine: a household spoon is not a calibrated teaspoon.",
+    "faq": [
+      {
+        "q": "How many liters are in a US gallon?",
+        "a": "Exactly 3.785 411 784 liters, because the US gallon is defined as 231 cubic inches and the inch is exactly 2.54 cm."
+      },
+      {
+        "q": "Why is a UK gallon bigger than a US gallon?",
+        "a": "They come from different historical definitions. The US gallon derives from the old English wine gallon of 231 cubic inches; the imperial gallon, adopted in 1824, was based on the volume of 10 pounds of water and is now defined as exactly 4.546 09 L."
+      },
+      {
+        "q": "How many milliliters are in a cup?",
+        "a": "A US customary cup is about 236.6 mL. US nutrition labeling uses 240 mL, and a metric cup is 250 mL. QConvert's cup is the US customary cup."
+      }
+    ],
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      },
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      },
+      {
+        "title": "NIST Handbook 44, Appendix C — General Tables of Units of Measurement",
+        "url": "https://www.nist.gov/pml/owm/publications/nist-handbooks/handbook-44"
+      }
+    ],
+    "reviewed": false
+  },
+  "area": {
+    "whatIs": "Area is the size of a two-dimensional surface. It is a derived quantity: the product of two lengths. Area units are therefore squares of length units, plus a few named land units such as the hectare and the acre.",
+    "siBase": "The SI unit of area is the square meter (m²). The hectare (ha), equal to 10 000 m² (a square 100 m on each side), is accepted for use with the SI and is the standard unit for land in most countries.",
+    "systems": "Metric area units step by factors of 100, not 10: 1 m² = 10 000 cm², because each side is 100 cm. US customary area units are squares of the inch, foot, yard, and mile. The acre is 43 560 square feet, exactly 4 046.856 422 4 m² for the international acre, and one square mile is 640 acres. Some countries also use traditional land units, such as the Korean pyeong (about 3.3 m²), which are defined by national practice.",
+    "whereUsed": "Square meters and square feet describe floor area in real estate and construction. Hectares and acres describe farmland, forests, and land parcels. Square kilometers and square miles describe cities, countries, and catchment areas. Square millimeters and square inches are used for cross-sections of steel, cables, and pipes.",
+    "mistakes": "Using the length factor instead of its square: 1 m is 3.28 ft, but 1 m² is 10.76 ft². Confusing hectares and acres: 1 ha is about 2.47 acres. Mixing gross and net floor area, or ignoring local legal definitions of land units, which can differ slightly from the international definitions used here.",
+    "faq": [
+      {
+        "q": "How many square feet are in a square meter?",
+        "a": "About 10.763 910 4. Because 1 ft = 0.3048 m exactly, 1 ft² = 0.092 903 04 m² exactly, and 1 m² = 1/0.092 903 04 ft²."
+      },
+      {
+        "q": "How many acres are in a hectare?",
+        "a": "One hectare is about 2.471 05 acres, and one acre is about 0.404 69 hectares."
+      },
+      {
+        "q": "Why can't I just multiply by the length conversion factor?",
+        "a": "Area has two length dimensions, so the factor must be squared. Converting meters to feet multiplies by about 3.28; converting square meters to square feet multiplies by about 3.28², or 10.76."
+      }
+    ],
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      },
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      },
+      {
+        "title": "NIST Handbook 44, Appendix C — General Tables of Units of Measurement",
+        "url": "https://www.nist.gov/pml/owm/publications/nist-handbooks/handbook-44"
+      }
+    ],
+    "reviewed": false
+  },
+  "speed": {
+    "whatIs": "Speed is the distance traveled per unit of time. Velocity is speed with a direction. Every speed unit is a length unit divided by a time unit, so speed conversions combine a length conversion with a time conversion.",
+    "siBase": "The SI unit of speed is the meter per second (m/s), a derived unit. One kilometer per hour is exactly 1/3.6 m/s, so dividing a value in km/h by 3.6 gives m/s.",
+    "systems": "Road speeds use kilometers per hour in most countries and miles per hour in the United States and the United Kingdom; 1 mph is exactly 0.447 04 m/s, or 1.609 344 km/h. The knot, one nautical mile per hour, is exactly 1.852 km/h and is the standard unit at sea and in aviation. Feet per second is used in US engineering for velocities of water and air.",
+    "whereUsed": "Kilometers per hour and miles per hour are used for vehicle speeds and speed limits. Knots are used for ship and aircraft speeds and for wind in aviation and marine forecasts. Meters per second is used in science and engineering for wind speed, flow velocity in pipes and channels, and wave and current speeds, and in weather reports in many countries.",
+    "mistakes": "Multiplying by 3.6 when you should divide: 20 m/s is 72 km/h, not 5.6 km/h. Treating knots as miles per hour: 1 knot is about 1.15 mph. Saying knots per hour, which is redundant because a knot already means nautical miles per hour.",
+    "faq": [
+      {
+        "q": "How do I convert km/h to m/s?",
+        "a": "Divide by 3.6. For example, 90 km/h ÷ 3.6 = 25 m/s. To go from m/s to km/h, multiply by 3.6."
+      },
+      {
+        "q": "How fast is one knot?",
+        "a": "Exactly 1.852 km/h, about 1.151 mph or 0.514 m/s, because a knot is one nautical mile (1 852 m) per hour."
+      },
+      {
+        "q": "Why do ships and aircraft use knots?",
+        "a": "A nautical mile corresponds to about one minute of arc of latitude, which makes distances on navigation charts easy to measure in knots and nautical miles."
+      }
+    ],
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      },
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      }
+    ],
+    "reviewed": false
+  },
+  "pressure": {
+    "whatIs": "Pressure is force distributed over an area. Stress, the internal force per unit area inside a solid, has the same dimension and the same units. That is why this category covers both tire pressures and the strength of concrete or steel.",
+    "siBase": "The SI unit of pressure and stress is the pascal (Pa), equal to one newton per square meter. One pascal is very small, so practice uses kilopascals (kPa) and megapascals (MPa). One megapascal equals one newton per square millimeter (N/mm²), the form often used for material strength.",
+    "systems": "Several unit families coexist. Metric units include Pa, kPa, MPa, the bar (exactly 100 kPa), and the millibar. US customary units are based on pound-force: psi (lbf/in²), psf (lbf/ft²), and ksi (1 000 psi). Metric technical units based on kilogram-force are still common in older Korean and Japanese documents and on gauges: 1 kgf/cm² = 98.0665 kPa and 1 tf/m² = 9.806 65 kPa. Historical units include the standard atmosphere (101 325 Pa), the millimeter of mercury, and the torr.",
+    "whereUsed": "kPa is standard in geotechnical engineering for soil stresses and bearing pressures, and for tire pressures in many countries. MPa and ksi describe concrete and steel strength. bar and psi are used for hydraulics, compressors, and diving. mmHg is used for blood pressure and vacuum. hPa is used for atmospheric pressure in weather. kgf/cm² and tf/m² appear in legacy geotechnical and structural reports, especially in Korea and Japan.",
+    "mistakes": "Mixing gauge and absolute pressure: a gauge reads pressure above atmospheric, so 30 psig is about 44.7 psia; QConvert does not add or remove atmospheric pressure. Treating 1 kgf/cm² as exactly 1 bar or 100 kPa: the error is about 2%. Confusing psi with psf (a factor of 144). Treating t/m² (mass per area) and tf/m² (force per area) as different stresses: in practice they are used interchangeably with standard gravity.",
+    "faq": [
+      {
+        "q": "Is 1 MPa equal to 1 N/mm²?",
+        "a": "Yes. 1 MPa = 1 000 000 N/m², and 1 m² = 1 000 000 mm², so 1 MPa = 1 N/mm² exactly."
+      },
+      {
+        "q": "How do I convert kgf/cm² to MPa?",
+        "a": "Multiply by 0.098 066 5. For example, 240 kgf/cm², a common concrete strength in older Korean drawings, is about 23.5 MPa."
+      },
+      {
+        "q": "What is the difference between psig and psia?",
+        "a": "psig is gauge pressure, measured relative to the surrounding atmosphere. psia is absolute pressure, measured relative to a vacuum. At sea level, psia ≈ psig + 14.7."
+      }
+    ],
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      },
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      }
+    ],
+    "reviewed": false
+  },
+  "force": {
+    "whatIs": "Force is an interaction that changes the motion of an object, or that deforms it. Newton's second law defines it as mass times acceleration. Weight is a force: the pull of gravity on a mass.",
+    "siBase": "The SI unit of force is the newton (N), equal to the force that accelerates one kilogram at one meter per second squared (1 N = 1 kg·m/s²). Structural and geotechnical engineering usually works in kilonewtons (kN) and meganewtons (MN).",
+    "systems": "Gravitational units define force as the weight of a unit mass under standard gravity, exactly 9.806 65 m/s². The kilogram-force (kgf) is 9.806 65 N, the metric ton-force (tf) is 9 806.65 N, and the pound-force (lbf) is 4.448 221 615 260 5 N. US engineering uses the kip, equal to 1 000 lbf. The dyne (10⁻⁵ N) belongs to the older CGS system and still appears in physics and surface tension data.",
+    "whereUsed": "Newtons and kilonewtons are used for loads, reactions, and capacities in structural and geotechnical design. Meganewtons describe large foundation loads and pile capacities. Kips are used in US structural engineering. Kilogram-force and ton-force appear on older drawings, lifting equipment, and test machines in Korea, Japan, and elsewhere. Pound-force is used for thrust, spring ratings, and tension in US documents.",
+    "mistakes": "Confusing kgf with kg: kgf is a force; a 1 kg mass weighs 1 kgf, or 9.81 N, only under standard gravity. Rounding standard gravity to 10 m/s²: this introduces a 2% error. Mixing the metric ton-force (9.81 kN) with the US short ton-force (2 000 lbf, about 8.90 kN). Writing lb when lbf is meant in force calculations.",
+    "faq": [
+      {
+        "q": "How do I convert kN to tf?",
+        "a": "Divide by 9.806 65. One kilonewton is about 0.102 tf, and one metric ton-force is 9.806 65 kN."
+      },
+      {
+        "q": "Is 1 kgf equal to 1 kg?",
+        "a": "No. A kilogram is a unit of mass and a kilogram-force is a unit of force. One kilogram of mass weighs one kilogram-force under standard gravity, which is 9.806 65 N."
+      },
+      {
+        "q": "What is a kip?",
+        "a": "A kip is 1 000 pound-force, about 4.448 kN. The name comes from kilo-pound. It is common in US structural engineering."
+      }
+    ],
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      },
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      }
+    ],
+    "reviewed": false
+  },
+  "torque": {
+    "whatIs": "Torque is the turning effect of a force about an axis: the force multiplied by its perpendicular distance from the axis. In structural engineering the same quantity is called a moment, for example a bending moment in a beam.",
+    "siBase": "The SI unit of torque is the newton meter (N·m). Although N·m has the same dimensions as the joule, the joule is reserved for energy and work; torque is always expressed in newton meters. Large structural moments are given in kilonewton meters (kN·m).",
+    "systems": "Each force system produces its own torque units. US customary practice uses pound-force foot (lbf·ft) and pound-force inch (lbf·in); 1 lbf·ft is exactly 12 lbf·in and about 1.356 N·m. Metric technical units based on kilogram-force include kgf·m (9.806 65 N·m), kgf·cm (0.098 066 5 N·m), and tf·m (9 806.65 N·m).",
+    "whereUsed": "N·m and lbf·ft are used for bolt tightening, engine output, and power tools. lbf·in and kgf·cm are used for small fasteners, servomotors, and valves. kN·m, MN·m, and tf·m describe bending moments and overturning moments in structural and foundation design, including offshore foundations where overturning moments govern.",
+    "mistakes": "Confusing lbf·in and lbf·ft: a factor of 12 error. Writing N/m instead of N·m: N/m is a stiffness or surface tension unit. Reading ft-lb, a common name for work and energy, and lb-ft, the usual name for torque, as different numbers: the size is the same, but the quantity meant should be checked.",
+    "faq": [
+      {
+        "q": "Why isn't torque measured in joules?",
+        "a": "Torque and energy share dimensions, but they are different quantities. To avoid confusion, the SI reserves the joule for energy and expresses torque in newton meters."
+      },
+      {
+        "q": "How do I convert lb-ft to N·m?",
+        "a": "Multiply by about 1.355 818. For example, 100 lbf·ft is about 135.6 N·m."
+      },
+      {
+        "q": "How do I convert kgf·cm to N·m?",
+        "a": "Multiply by 0.098 066 5. A servo rated at 20 kgf·cm delivers about 1.96 N·m."
+      }
+    ],
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      },
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      }
+    ],
+    "reviewed": false
+  },
+  "density": {
+    "whatIs": "Density is mass per unit volume. Unit weight, also called specific weight, is weight per unit volume: density multiplied by gravitational acceleration. Geotechnical and structural engineers mostly work with unit weight, while scientists and material suppliers mostly quote density.",
+    "siBase": "The SI unit of density is the kilogram per cubic meter (kg/m³). Unit weight is properly a force per volume and is expressed in newtons per cubic meter, usually kilonewtons per cubic meter (kN/m³). QConvert converts between the two using standard gravity, 9.806 65 m/s², so 1 kN/m³ corresponds to about 101.97 kg/m³.",
+    "systems": "Metric density units include kg/m³, g/cm³, and g/mL (both equal to 1 000 kg/m³) and t/m³. US practice uses pounds per cubic foot (lb/ft³, also written pcf) and pounds per cubic inch. The metric technical unit tf/m³ is a unit weight; under standard gravity it equals 1 t/m³ of density, which is why older Korean and Japanese reports often quote soil unit weights such as 1.8 tf/m³.",
+    "whereUsed": "kN/m³ is used in geotechnical design for soil and rock unit weights (typically about 16 to 22 kN/m³ for soils) and in structural design for self-weight (concrete about 24 to 25 kN/m³). pcf is used in US geotechnical and structural practice. kg/m³ and g/cm³ are used for material specifications, concrete mix design, and laboratory results.",
+    "mistakes": "Mixing density and unit weight: 1 800 kg/m³ is a density, 17.65 kN/m³ is the matching unit weight. Using 9.81 or 10 instead of 9.806 65 for gravity without stating it. Forgetting buoyancy below the water table: the effective (submerged) unit weight is the saturated unit weight minus the unit weight of water, about 9.81 kN/m³.",
+    "faq": [
+      {
+        "q": "How do I convert kN/m³ to pcf?",
+        "a": "Multiply by about 6.366. A soil unit weight of 18 kN/m³ is about 114.6 pcf."
+      },
+      {
+        "q": "What is the unit weight of water?",
+        "a": "About 9.81 kN/m³, or 62.4 lb/ft³, corresponding to a density of about 1 000 kg/m³. The exact value depends on temperature."
+      },
+      {
+        "q": "Are g/cm³ and g/mL the same?",
+        "a": "Yes. One milliliter is exactly one cubic centimeter, so 1 g/cm³ = 1 g/mL = 1 000 kg/m³."
+      }
+    ],
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      },
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      }
+    ],
+    "reviewed": false
+  },
+  "flow": {
+    "whatIs": "Volumetric flow rate is the volume of fluid that passes a point per unit of time. It describes how much water a pump delivers, how much air a fan moves, or how much discharge a river carries. Mass flow rate, in kilograms per second, is a different quantity.",
+    "siBase": "The SI unit of volumetric flow rate is the cubic meter per second (m³/s). Practice often uses liters per second, liters per minute, or cubic meters per hour; 1 m³/h equals 1/3.6 L/s.",
+    "systems": "Metric flow units combine m³ or L with seconds, minutes, or hours. US practice uses gallons per minute (gpm) and gallons per hour (gph) based on the US gallon, cubic feet per minute (cfm) for air, and cubic feet per second (cfs) for rivers and channels. One US gpm is exactly 3.785 411 784 L/min, and one cfm is about 1.699 m³/h.",
+    "whereUsed": "m³/h and L/s are used for pumps, water supply, wastewater, and dewatering. L/min is used for small pumps, hydraulics, and medical gases. gpm is used for pumps, fire protection, and plumbing in the United States. cfm and m³/h are used for ventilation and HVAC airflow. m³/s and ft³/s describe river discharge and spillway capacity.",
+    "mistakes": "Mixing per-minute and per-hour units: a factor of 60. Mixing US gpm with imperial gpm (based on the 4.546 L imperial gallon), which still appears in some British and Commonwealth pump data. Comparing gas flows without stating pressure and temperature: a cubic meter of gas at standard conditions is not the same amount as a cubic meter at operating conditions.",
+    "faq": [
+      {
+        "q": "How do I convert m³/h to L/s?",
+        "a": "Divide by 3.6. For example, 36 m³/h is 10 L/s."
+      },
+      {
+        "q": "How do I convert gpm to m³/h?",
+        "a": "Multiply by about 0.227 125. A 100 gpm pump delivers about 22.7 m³/h."
+      },
+      {
+        "q": "What does cfm mean?",
+        "a": "Cubic feet per minute, a common unit for airflow from fans, blowers, and compressors. One cfm is about 1.699 m³/h or 0.4719 L/s."
+      }
+    ],
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      },
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      }
+    ],
+    "reviewed": false
+  },
+  "energy": {
+    "whatIs": "Energy is the capacity to do work or to produce heat. Work, heat, and electrical energy are all forms of energy, so the same units apply whether you are reading an electricity bill, a food label, or a boiler specification.",
+    "siBase": "The SI unit of energy is the joule (J), equal to one newton meter of work or one watt sustained for one second. The kilowatt-hour, common on electricity bills, is exactly 3.6 megajoules.",
+    "systems": "Several traditional units remain in use. The calorie was originally the heat needed to warm one gram of water by one degree Celsius; QConvert uses the thermochemical calorie, exactly 4.184 J, and the food Calorie is a kilocalorie. The British thermal unit (BTU) used here is the International Table BTU, exactly 1 055.055 852 62 J. The US therm, about 100 000 BTU, is used for natural gas billing. The electronvolt (about 1.602 × 10⁻¹⁹ J) is used in atomic and particle physics.",
+    "whereUsed": "kWh and MWh are used for electricity consumption, solar and wind production, and battery capacity. kcal and kJ appear on food labels. BTU and therm are used for gas, heating, and cooling in the United States. MJ and GJ are used for fuel energy content and district heating. eV is used in physics and chemistry.",
+    "mistakes": "Confusing kW (power) with kWh (energy): a 2 kW heater running for 3 hours uses 6 kWh. Confusing the food Calorie with the calorie: one food Calorie is 1 000 calories. Confusing BTU with BTU per hour, which is a unit of power used for air conditioners. Assuming all calorie and BTU definitions are identical: several variants exist, differing by less than 0.1%.",
+    "faq": [
+      {
+        "q": "How many BTU are in a kilowatt-hour?",
+        "a": "About 3 412.14 BTU, using the International Table BTU."
+      },
+      {
+        "q": "How do I convert kcal to kJ?",
+        "a": "Multiply by 4.184. A food portion of 250 kcal is 1 046 kJ."
+      },
+      {
+        "q": "What is the difference between kW and kWh?",
+        "a": "A kilowatt measures power, the rate of energy use. A kilowatt-hour measures energy: one kilowatt sustained for one hour."
+      }
+    ],
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      },
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      }
+    ],
+    "reviewed": false
+  },
+  "power": {
+    "whatIs": "Power is the rate at which energy is transferred or work is done. A more powerful engine or motor does the same work in less time.",
+    "siBase": "The SI unit of power is the watt (W), equal to one joule per second. Electrical equipment and machines are rated in kilowatts (kW) and megawatts (MW); a modern offshore wind turbine is rated at around 10 to 15 MW.",
+    "systems": "Three horsepower units are in use. Mechanical horsepower (550 ft·lbf/s, about 745.70 W) is used for engines in the United States and the United Kingdom. Metric horsepower (75 kgf·m/s, exactly 735.498 75 W), also called PS, CV, or pk, appears in European and Asian vehicle specifications. Electric horsepower (exactly 746 W) is used for electric motors. BTU per hour is used for heating and air-conditioning capacity, and ft·lbf/s appears in US mechanics.",
+    "whereUsed": "kW and MW are used for motors, generators, power plants, and wind turbines. Horsepower is used for car, marine, and machinery engines. BTU/h is used for air conditioners, furnaces, and heat pumps; 12 000 BTU/h, about 3.52 kW, is one ton of refrigeration in US HVAC practice.",
+    "mistakes": "Mixing horsepower variants: mechanical and metric horsepower differ by about 1.4%. Confusing BTU/h (power) with BTU (energy). Confusing kW with kVA: kVA is apparent electrical power, and real power in kW is lower unless the power factor is 1.",
+    "faq": [
+      {
+        "q": "How do I convert kW to hp?",
+        "a": "Multiply by about 1.341 02 for mechanical horsepower. A 100 kW engine is about 134.1 hp, or about 136.0 metric horsepower (PS)."
+      },
+      {
+        "q": "What is the difference between hp and PS?",
+        "a": "hp usually means mechanical horsepower, about 745.70 W. PS is metric horsepower, exactly 735.498 75 W, so a value in PS is about 1.4% larger than the same power in hp."
+      },
+      {
+        "q": "How do I convert BTU/h to watts?",
+        "a": "Multiply by about 0.293 071. A 9 000 BTU/h air conditioner has a capacity of about 2.64 kW."
+      }
+    ],
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      },
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      }
+    ],
+    "reviewed": false
+  },
+  "angle": {
+    "whatIs": "A plane angle measures the amount of rotation between two lines that meet at a point. Angles are used everywhere from geometry and trigonometry to surveying, navigation, astronomy, and mechanical design.",
+    "siBase": "The SI unit of plane angle is the radian (rad), defined as the angle subtended at the center of a circle by an arc equal in length to the radius. A full turn is 2π radians. The degree (π/180 rad), arcminute, and arcsecond are accepted for use with the SI.",
+    "systems": "A full circle is 360 degrees, or 400 gon. One degree is 60 arcminutes, and one arcminute is 60 arcseconds. The gon, also called the grad or gradian, divides a right angle into 100 parts and is used in surveying in parts of Europe. Angles can be written as decimal degrees (30.5°) or as degrees, minutes, and seconds (30° 30′ 00″).",
+    "whereUsed": "Radians are used in mathematics, physics, and almost all programming libraries. Degrees are used in everyday life, construction, and geographic coordinates. Gon is used on surveying instruments in parts of Europe. Arcminutes and arcseconds are used in astronomy, geodesy, optics, and for the precision of surveying instruments.",
+    "mistakes": "Using a calculator or spreadsheet in the wrong angle mode: sin(30) in radian mode is not 0.5. Reading 30.5° as 30° 50′: 0.5° is 30 arcminutes. Treating slope percent as an angle: a 100% grade is 45°, not 90°.",
+    "faq": [
+      {
+        "q": "How do I convert degrees to radians?",
+        "a": "Multiply by π/180, about 0.017 453 3. For example, 90° = π/2 ≈ 1.570 8 rad."
+      },
+      {
+        "q": "Why do mathematicians use radians?",
+        "a": "With radians, the formulas of calculus and physics are simplest: for example, the arc length is radius × angle, and the derivative of sin x is cos x only when x is in radians."
+      },
+      {
+        "q": "What is a gon?",
+        "a": "A gon (grad) is 1/400 of a full turn, so a right angle is 100 gon. One gon is 0.9° or about 0.015 708 rad."
+      }
+    ],
+    "sources": [
+      {
+        "title": "BIPM — The International System of Units (SI Brochure), 9th edition",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
+      },
+      {
+        "title": "NIST Special Publication 811 — Guide for the Use of the International System of Units",
+        "url": "https://www.nist.gov/pml/special-publication-811"
+      }
+    ],
+    "reviewed": false
+  }
+}

@@ -1,6 +1,7 @@
 ---
 import { categories, getUnits, unitIdToSlug } from '@/data';
 import { getPublishedFeaturedPairs, isUnitPublished } from '@/lib/publish';
+import { isDraftBuild } from '@/lib/buildMode';
 import { formatFactor } from '@/lib/format';
 import { breadcrumbSchema, faqPage, unitUrl, type BreadcrumbItem } from '@/lib/schema';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -20,6 +21,7 @@ const units = getUnits(cat.id);
 const unitMap = Object.fromEntries(units.map((u) => [u.id, u]));
 const baseUnit = units.find((u) => u.id === cat.baseUnitId) ?? units[0];
 const content = cat.content;
+const showContent = content != null && (content.reviewed === true || isDraftBuild);
 
 const toList = (value?: string[] | string): string[] => {
   if (!value) return [];
@@ -48,7 +50,7 @@ const breadcrumbs: BreadcrumbItem[] = [
   { name: cat.name, url: `/${cat.slug}/` },
 ];
 const schemas: unknown[] = [breadcrumbSchema(breadcrumbs)];
-if (content?.faq && content.faq.length > 0) {
+if (content?.reviewed === true && content.faq && content.faq.length > 0) {
   schemas.push(faqPage(content.faq));
 }
 ---
@@ -68,21 +70,21 @@ if (content?.faq && content.faq.length > 0) {
       />
     </div>
 
-    {content?.whatIs && (
+    {showContent && content?.whatIs && (
       <section class="mt-10">
-        <h2 class="text-lg font-semibold text-slate-900">Overview</h2>
+        <h2 class="text-lg font-semibold text-slate-900">What is {cat.name}?</h2>
         <p class="mt-2 max-w-3xl text-sm text-slate-700">{content.whatIs}</p>
       </section>
     )}
 
-    {content?.siBase && (
+    {showContent && content?.siBase && (
       <section class="mt-8">
-        <h2 class="text-lg font-semibold text-slate-900">SI base unit</h2>
+        <h2 class="text-lg font-semibold text-slate-900">SI unit</h2>
         <p class="mt-2 max-w-3xl text-sm text-slate-700">{content.siBase}</p>
       </section>
     )}
 
-    {content?.systems && (
+    {showContent && content?.systems && (
       <section class="mt-8">
         <h2 class="text-lg font-semibold text-slate-900">Unit systems</h2>
         <p class="mt-2 max-w-3xl text-sm text-slate-700">{content.systems}</p>
@@ -134,31 +136,31 @@ if (content?.faq && content.faq.length > 0) {
       </section>
     )}
 
-    {toList(content?.whereUsed).length > 0 && (
+    {showContent && toList(content?.whereUsed).length > 0 && (
       <section class="mt-10">
-        <h2 class="text-lg font-semibold text-slate-900">Where You Will Use This</h2>
+        <h2 class="text-lg font-semibold text-slate-900">Where these units are used</h2>
         <ul class="mt-2 list-disc space-y-1 pl-6 text-sm text-slate-700">
           {toList(content?.whereUsed).map((item) => <li>{item}</li>)}
         </ul>
       </section>
     )}
 
-    {toList(content?.mistakes).length > 0 && (
+    {showContent && toList(content?.mistakes).length > 0 && (
       <section class="mt-10">
-        <h2 class="text-lg font-semibold text-slate-900">Common Mistakes</h2>
+        <h2 class="text-lg font-semibold text-slate-900">Common mistakes</h2>
         <ul class="mt-2 list-disc space-y-1 pl-6 text-sm text-slate-700">
           {toList(content?.mistakes).map((item) => <li>{item}</li>)}
         </ul>
       </section>
     )}
 
-    {content?.faq && content.faq.length > 0 && (
+    {showContent && content?.faq && content.faq.length > 0 && (
       <div class="mt-10">
         <FAQ items={content.faq} />
       </div>
     )}
 
-    {content?.sources && content.sources.length > 0 && (
+    {showContent && content?.sources && content.sources.length > 0 && (
       <section class="mt-10">
         <h2 class="text-lg font-semibold text-slate-900">Sources</h2>
         <ul class="mt-2 list-disc space-y-1 pl-6 text-sm text-slate-700">

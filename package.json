@@ -2,6 +2,9 @@
   "name": "unit-converter",
   "type": "module",
   "version": "0.1.0",
+  "engines": {
+    "node": ">=22.19.0"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && astro build",
@@ -24,6 +27,6 @@
     "zod": "4.4.3"
   },
   "devDependencies": {
-    "wrangler": "4.40.0"
+    "wrangler": "4.176.0"
   }
 }

@@ -9,7 +9,7 @@ reviewed: true
 
 The fastest way to reach QConvert is by email:
 
-**[[운영자 기입: jinhan3884@gmail.com]]**
+**[jinhan3884@gmail.com](mailto:jinhan3884@gmail.com)**
 
 We read every message. We aim to reply within a few business days (Korea Standard Time, UTC+9).
 

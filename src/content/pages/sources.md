@@ -35,6 +35,8 @@ These relationships are exact by definition. QConvert derives every other factor
 | pound-force (lbf) | 4.448 221 615 260 5 N | 1 lb × gₙ |
 | standard atmosphere (atm) | 101 325 Pa | 10th CGPM (1954) |
 | bar | 100 000 Pa | — |
+| pound-force per square inch (psi) | 6 894.757 293 168 361 Pa | 1 lbf / 1 in² |
+| pound-force per square foot (psf) | 47.880 258 980 335 84 Pa | 1 lbf / 1 ft² |
 | millimeter of mercury (mmHg) | 133.322 387 415 Pa | Conventional value, NIST SP 811 |
 | calorie (cal, thermochemical) | 4.184 J | — |
 | British thermal unit (BTU, International Table) | 1 055.055 852 62 J | — |
@@ -48,7 +50,8 @@ These relationships are exact by definition. QConvert derives every other factor
 ## How results are calculated and rounded
 
 - Every conversion goes through the SI base unit of its category: a value is multiplied into SI units, then divided into the target unit. Temperature scales, which have offsets, use their defining formulas instead.
-- Calculations use double-precision floating-point arithmetic (about 15–16 significant digits). Results are rounded for display, so the last digit shown may differ slightly from a hand calculation done with a rounded factor. [[확인: format.ts 표시 규칙 반영 — 유효숫자/소수자릿수/지수표기 조건]]
+- Calculations use double-precision floating-point arithmetic (about 15–16 significant digits). Results are rounded for display, so the last digit shown may differ slightly from a hand calculation done with a rounded factor.
+- Results are displayed with 8 to 10 significant digits depending on magnitude, with trailing zeros removed. Values smaller than 10⁻⁷ or at least 10¹⁵ are shown in scientific notation. Conversion factors are displayed with 10 significant digits.
 - Displayed precision does not tell you how precise your input was. See the [Disclaimer](/disclaimer/).
 
 ## Editorial process

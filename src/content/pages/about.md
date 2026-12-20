@@ -11,7 +11,7 @@ QConvert is a unit converter built by a practicing engineer for everyday and eng
 
 ## Who is behind it
 
-QConvert is written and maintained by [[운영자 기입: coding_is]], a vibe coder based in South Korea.
+QConvert is written and maintained by coding_is, a geotechnical engineer based in South Korea who works on offshore foundations, including suction bucket foundations for offshore wind, and on ground investigation and monitoring data. Converting between SI, metric-technical (kgf-based), and US customary units is a routine part of that work, especially when Korean, Japanese, European, and American documents are used on the same project.
 
 ## How we work
 
