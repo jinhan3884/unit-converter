@@ -2,7 +2,7 @@
 title: Privacy Policy
 description: Privacy policy for QConvert. How conversion data, advertising cookies, and analytics are handled.
 updated: 2026-12-20
-reviewed: false
+reviewed: true
 ---
 
 _Effective date: December 20, 2026_
