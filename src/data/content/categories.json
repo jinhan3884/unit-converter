@@ -33,7 +33,7 @@
         "url": "https://www.nist.gov/pml/owm/publications/nist-handbooks/handbook-44"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "mass": {
     "whatIs": "Mass is the amount of matter in an object and a measure of its resistance to acceleration. Unlike weight, mass does not change with location: a 1 kg object has the same mass on the Moon as on Earth, although it weighs less there.",
@@ -69,7 +69,7 @@
         "url": "https://www.nist.gov/pml/owm/publications/nist-handbooks/handbook-44"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "temperature": {
     "whatIs": "Temperature describes how hot or cold something is; physically, it reflects the average kinetic energy of the particles in a substance. Temperature scales differ in two ways: the size of one degree and the position of zero.",
@@ -101,7 +101,7 @@
         "url": "https://www.nist.gov/pml/special-publication-811"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "volume": {
     "whatIs": "Volume is the amount of three-dimensional space a substance or object occupies. For liquids and gases it is also called capacity. Volume units come either from cubing a length unit (cubic meter, cubic foot) or from traditional measures of capacity (gallon, pint, cup).",
@@ -137,7 +137,7 @@
         "url": "https://www.nist.gov/pml/owm/publications/nist-handbooks/handbook-44"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "area": {
     "whatIs": "Area is the size of a two-dimensional surface. It is a derived quantity: the product of two lengths. Area units are therefore squares of length units, plus a few named land units such as the hectare and the acre.",
@@ -173,7 +173,7 @@
         "url": "https://www.nist.gov/pml/owm/publications/nist-handbooks/handbook-44"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "speed": {
     "whatIs": "Speed is the distance traveled per unit of time. Velocity is speed with a direction. Every speed unit is a length unit divided by a time unit, so speed conversions combine a length conversion with a time conversion.",
@@ -205,7 +205,7 @@
         "url": "https://www.nist.gov/pml/special-publication-811"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "pressure": {
     "whatIs": "Pressure is force distributed over an area. Stress, the internal force per unit area inside a solid, has the same dimension and the same units. That is why this category covers both tire pressures and the strength of concrete or steel.",
@@ -237,7 +237,7 @@
         "url": "https://www.nist.gov/pml/special-publication-811"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "force": {
     "whatIs": "Force is an interaction that changes the motion of an object, or that deforms it. Newton's second law defines it as mass times acceleration. Weight is a force: the pull of gravity on a mass.",
@@ -269,7 +269,7 @@
         "url": "https://www.nist.gov/pml/special-publication-811"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "torque": {
     "whatIs": "Torque is the turning effect of a force about an axis: the force multiplied by its perpendicular distance from the axis. In structural engineering the same quantity is called a moment, for example a bending moment in a beam.",
@@ -301,7 +301,7 @@
         "url": "https://www.nist.gov/pml/special-publication-811"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "density": {
     "whatIs": "Density is mass per unit volume. Unit weight, also called specific weight, is weight per unit volume: density multiplied by gravitational acceleration. Geotechnical and structural engineers mostly work with unit weight, while scientists and material suppliers mostly quote density.",
@@ -333,7 +333,7 @@
         "url": "https://www.nist.gov/pml/special-publication-811"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "flow": {
     "whatIs": "Volumetric flow rate is the volume of fluid that passes a point per unit of time. It describes how much water a pump delivers, how much air a fan moves, or how much discharge a river carries. Mass flow rate, in kilograms per second, is a different quantity.",
@@ -365,7 +365,7 @@
         "url": "https://www.nist.gov/pml/special-publication-811"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "energy": {
     "whatIs": "Energy is the capacity to do work or to produce heat. Work, heat, and electrical energy are all forms of energy, so the same units apply whether you are reading an electricity bill, a food label, or a boiler specification.",
@@ -397,7 +397,7 @@
         "url": "https://www.nist.gov/pml/special-publication-811"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "power": {
     "whatIs": "Power is the rate at which energy is transferred or work is done. A more powerful engine or motor does the same work in less time.",
@@ -429,7 +429,7 @@
         "url": "https://www.nist.gov/pml/special-publication-811"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "angle": {
     "whatIs": "A plane angle measures the amount of rotation between two lines that meet at a point. Angles are used everywhere from geometry and trigonometry to surveying, navigation, astronomy, and mechanical design.",
@@ -461,6 +461,6 @@
         "url": "https://www.nist.gov/pml/special-publication-811"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   }
 }

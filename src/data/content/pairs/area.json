@@ -28,7 +28,7 @@
         "a": "Area has two dimensions, so the length factor is squared: 3.2808² ≈ 10.764."
       }
     ],
-    "reviewed": false,
+    "reviewed": true,
     "pitfall": "Use the squared factor (10.764), not the length factor (3.28)."
   },
   "ft2__m2": {
@@ -60,7 +60,7 @@
         "a": "92.90 m²."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "ac__ha": {
     "context": "Acres to hectares is used for farmland, forestry, and land development when US or UK land areas must be reported in metric units.",
@@ -91,7 +91,7 @@
         "a": "Slightly: about 4 ppm larger. It matters only for precise land records."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "ha__ac": {
     "context": "Hectares to acres is used to describe metric land areas to US or UK audiences: farms, parks, development sites, and wind farm leases.",
@@ -122,7 +122,7 @@
         "a": "A square 100 m × 100 m, about the size of a large city block or 1.4 soccer pitches."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "ac__m2": {
     "context": "Acres to square meters is used when land parcels described in acres must be entered into metric site plans or GIS.",
@@ -153,7 +153,7 @@
         "a": "43 560 ft²."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "m2__ac": {
     "context": "Square meters to acres is used to express metric plot sizes in acres for US or UK buyers and documents.",
@@ -184,7 +184,7 @@
         "a": "Yes, exactly, which is about 2.47 acres."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "km2__mi2": {
     "context": "Square kilometers to square miles is used to compare the area of cities, countries, lakes, and catchments between metric and US or UK sources.",
@@ -215,7 +215,7 @@
         "a": "0.62 is the length factor (km to mi). Area uses its square: 0.6214² ≈ 0.386."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "mi2__km2": {
     "context": "Square miles to square kilometers is used to read US or UK area figures for states, counties, and parks in metric terms.",
@@ -246,6 +246,6 @@
         "a": "640 acres."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   }
 }

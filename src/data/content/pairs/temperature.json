@@ -28,7 +28,7 @@
         "a": "Multiply by 1.8 only; do not add 32. A rise of 10 °C is a rise of 18 °F."
       }
     ],
-    "reviewed": false,
+    "reviewed": true,
     "pitfall": "Temperature differences convert without the +32 offset."
   },
   "fahrenheit__celsius": {
@@ -60,7 +60,7 @@
         "a": "At −40."
       }
     ],
-    "reviewed": false,
+    "reviewed": true,
     "pitfall": "Do not subtract 32 when converting a temperature difference."
   },
   "celsius__kelvin": {
@@ -92,7 +92,7 @@
         "a": "Yes. The two scales have the same degree size, so temperature differences are identical."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "kelvin__celsius": {
     "context": "Kelvin to Celsius is used to read scientific data, cryogenic temperatures, and color temperatures in everyday terms.",
@@ -123,6 +123,6 @@
         "a": "No. 0 K is absolute zero, the lowest possible temperature."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   }
 }

@@ -9,7 +9,7 @@
         "url": "https://www.bipm.org/en/publications/si-brochure"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "gpm": {
     "definition": "The US gallon per minute (gpm) is a unit of volumetric flow rate equal to exactly 3.785 411 784 L/min, about 0.2271 m³/h.",
@@ -25,7 +25,7 @@
         "url": "https://www.nist.gov/pml/owm/publications/nist-handbooks/handbook-44"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "cfm": {
     "definition": "The cubic foot per minute (cfm) is a unit of volumetric flow rate equal to exactly 0.000 471 947 443 2 m³/s, about 1.699 m³/h.",
@@ -37,6 +37,6 @@
         "url": "https://www.nist.gov/pml/special-publication-811"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   }
 }

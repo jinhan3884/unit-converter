@@ -28,7 +28,7 @@
         "a": "Gauge. Tire pressures are always above atmospheric, and the conversion keeps them as gauge values."
       }
     ],
-    "reviewed": false,
+    "reviewed": true,
     "pitfall": "Gauge stays gauge: the conversion does not add atmospheric pressure."
   },
   "psi__kpa": {
@@ -60,7 +60,7 @@
         "a": "psig is gauge pressure; psia is absolute. psia ≈ psig + 14.7 at sea level."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "bar__psi": {
     "context": "bar to psi is used for compressors, diving cylinders, hydraulic systems, and pressure washers whose ratings are given in bar but compared with US equipment.",
@@ -91,7 +91,7 @@
         "a": "No, but close: 1 atm = 1.013 25 bar."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "psi__bar": {
     "context": "psi to bar is used to read US compressor, tire, and hydraulic ratings in bar, the common unit in Europe and Asia.",
@@ -122,7 +122,7 @@
         "a": "Both are gauge pressures, measured relative to the atmosphere."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "mpa__psi": {
     "context": "MPa to psi is used to express material strengths and high pressures in US units, for example concrete strength or hydraulic system ratings.",
@@ -153,7 +153,7 @@
         "a": "Yes: 4 000 psi = 27.58 MPa."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "psi__mpa": {
     "context": "psi to MPa is used to convert US concrete, grout, and rock strengths and high pressures into SI units for design calculations.",
@@ -184,7 +184,7 @@
         "a": "Yes, exactly."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "atm__kpa": {
     "context": "atm to kPa is used to convert reference pressures in chemistry and gas data, and to express pressures given in atmospheres in SI units.",
@@ -215,7 +215,7 @@
         "a": "No. Actual air pressure changes with weather and altitude; 1 atm is a defined reference."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "kpa__atm": {
     "context": "kPa to atm is used to express SI pressures as multiples of standard atmospheric pressure in gas calculations and diving or chamber work.",
@@ -246,7 +246,7 @@
         "a": "1 atm = 101.325 kPa; 1 bar = 100 kPa exactly."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "mmhg__kpa": {
     "context": "mmHg to kPa is used to convert blood pressure readings and vacuum levels into SI units, as many medical and scientific journals require.",
@@ -277,7 +277,7 @@
         "a": "Almost: they differ by less than one part in six million."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "kpa__mmhg": {
     "context": "kPa to mmHg is used to express SI pressure values in the traditional units of medicine and vacuum technology.",
@@ -308,7 +308,7 @@
         "a": "Mercury manometers were the standard for blood pressure for over a century, and the unit stayed in clinical practice."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "kgfcm2__mpa": {
     "context": "kgf/cm² to MPa is used to update older Korean and Japanese drawings, reports, and gauges to SI units, especially concrete strengths and hydraulic pressures.",
@@ -339,7 +339,7 @@
         "a": "Another name for 1 kgf/cm² (98.0665 kPa)."
       }
     ],
-    "reviewed": false,
+    "reviewed": true,
     "pitfall": "Dividing by 10 overstates the value by about 2%."
   },
   "mpa__kgfcm2": {
@@ -371,7 +371,7 @@
         "a": "Many older gauges and Asian equipment use metric technical units; they read almost the same as bar (1 kgf/cm² = 0.981 bar)."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "ksi__mpa": {
     "context": "ksi to MPa is used to convert US steel and material strengths, such as yield and tensile strength, to SI units for design.",
@@ -402,7 +402,7 @@
         "a": "Kilopound-force per square inch: 1 000 psi."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "mpa__ksi": {
     "context": "MPa to ksi is used to express SI material strengths in US units for American codes, mill certificates, and specifications.",
@@ -433,7 +433,7 @@
         "a": "Sometimes, for example 4 ksi concrete, but psi is more common for concrete."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "tfm2__kpa": {
     "context": "tf/m² to kPa is used to convert bearing capacities, earth pressures, and overburden stresses in older Korean and Japanese geotechnical reports into SI units.",
@@ -464,7 +464,7 @@
         "a": "In practice they are used as the same stress, assuming standard gravity: both equal 9.806 65 kPa."
       }
     ],
-    "reviewed": false,
+    "reviewed": true,
     "pitfall": "Multiplying by 10 overstates stresses by 2%, which matters in bearing-capacity checks."
   },
   "kpa__tfm2": {
@@ -496,6 +496,6 @@
         "a": "Before Korean and Japanese codes changed to SI, soil stresses were routinely expressed in metric technical units."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   }
 }

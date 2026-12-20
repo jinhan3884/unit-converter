@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { categories, getUnits } from '@/data';
+import { isPairPublished, isUnitPublished } from '@/lib/publish';
 import { articleSchema, breadcrumbSchema, pairUrl, unitUrl, type BreadcrumbItem } from '@/lib/schema';
 
 export async function getStaticPaths() {
@@ -22,19 +23,26 @@ const categorySlugs = new Set<string>(categories.map((c) => c.slug));
 const unitLinks = data.relatedUnits.flatMap((value) => {
   if (value.startsWith('/')) return [{ href: value, label: value }];
   const [cat, unitId] = value.split(':');
-  if (cat && unitId && categorySlugs.has(cat) && getUnits(cat as never).some((u) => u.id === unitId)) {
-    return [{ href: unitUrl(cat as never, unitId), label: `${getUnits(cat as never).find((u) => u.id === unitId)!.name}` }];
+  if (cat && unitId && categorySlugs.has(cat)) {
+    const unit = getUnits(cat as never).find((u) => u.id === unitId);
+    if (unit && isUnitPublished(unit)) {
+      return [{ href: unitUrl(cat as never, unitId), label: unit.name }];
+    }
   }
   return [];
 });
 
 const pairLinks = data.relatedPairs.flatMap((value) => {
   if (value.startsWith('/')) return [{ href: value, label: value }];
-  const [cat, from, to] = value.split(':');
-  if (cat && from && to && categorySlugs.has(cat)) {
-    return [{ href: pairUrl(cat as never, from, to), label: `${from} to ${to}` }];
-  }
-  return [];
+  const [cat, pairKey] = value.split(':');
+  if (!cat || !pairKey || !categorySlugs.has(cat)) return [];
+  const [from, to] = pairKey.split('__');
+  if (!from || !to || !isPairPublished(cat, from, to)) return [];
+  const units = getUnits(cat as never);
+  const fromUnit = units.find((u) => u.id === from);
+  const toUnit = units.find((u) => u.id === to);
+  if (!fromUnit || !toUnit) return [];
+  return [{ href: pairUrl(cat as never, from, to), label: `${fromUnit.name} to ${toUnit.name}` }];
 });
 
 const breadcrumbs: BreadcrumbItem[] = [

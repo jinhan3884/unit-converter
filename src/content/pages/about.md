@@ -11,13 +11,13 @@ QConvert is a unit converter built by a practicing engineer for everyday and eng
 
 ## Who is behind it
 
-QConvert is written and maintained by coding_is, a geotechnical engineer based in South Korea who works on offshore foundations, including suction bucket foundations for offshore wind, and on ground investigation and monitoring data. Converting between SI, metric-technical (kgf-based), and US customary units is a routine part of that work, especially when Korean, Japanese, European, and American documents are used on the same project.
+QConvert is operated by **Coding-is**, a sole proprietorship based in South Korea. The site is maintained by its founder, a geotechnical engineer who works on offshore foundations, including suction bucket foundations for offshore wind, and on ground investigation and monitoring data. Converting between SI, metric-technical (kgf-based), and US customary units is a routine part of that work, especially when Korean, Japanese, European, and American documents are used on the same project.
 
 ## How we work
 
 - **Exact definitions first.** Every unit is defined by its exact relationship to the SI wherever an exact relationship exists (for example, 1 inch = 25.4 mm exactly, and 1 kgf = 9.806 65 N exactly). The definitions and their sources are listed on the [Sources & Methodology](/sources/) page.
 - **Written explanations, not just numbers.** Category, unit, and conversion pages explain what a unit is, where it is used, and which mistakes are common — for example, gauge vs. absolute pressure, US vs. UK gallons, or mass vs. force.
-- **Human review.** Explanatory text may be drafted with the help of AI tools. Every page is checked against the cited references and reviewed by the author before it is published.
+- **Automatically verified numbers.** Explanatory text is drafted with the help of AI tools. Every conversion factor comes from the exact definitions on the Sources page, and every worked example and stated conversion is recalculated from those definitions each time the site is built; the build fails if any value disagrees.
 - **Corrections.** If you find an error, please report it through the [Contact](/contact/) page. Confirmed corrections are applied promptly and recorded on the Sources page.
 
 ## What QConvert is not

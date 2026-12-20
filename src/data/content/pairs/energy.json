@@ -28,7 +28,7 @@
         "a": "Energy. kW is power; kWh is power multiplied by time."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "btu__kwh": {
     "context": "BTU to kWh is used to convert heating loads, fuel energy, and gas use from US units into electricity-equivalent kilowatt-hours.",
@@ -59,7 +59,7 @@
         "a": "The International Table BTU, exactly 1 055.055 852 62 J."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "kcal__kj": {
     "context": "kcal to kJ is used to read food labels and diet information in SI units, and to convert older heat data.",
@@ -90,7 +90,7 @@
         "a": "8,368 kJ."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "kj__kcal": {
     "context": "kJ to kcal is used to read metric food labels and nutrition data in the more familiar kilocalorie unit.",
@@ -121,7 +121,7 @@
         "a": "kJ is the SI unit; Australia, New Zealand, and the EU show it on labels, often alongside kcal."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "kwh__mj": {
     "context": "kWh to MJ is used to compare electricity with fuel energy content, which is usually given in megajoules.",
@@ -152,7 +152,7 @@
         "a": "Fuel energy content is usually stated per kilogram or per liter in MJ, for example about 36 MJ/L for diesel."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "mj__kwh": {
     "context": "MJ to kWh is used to express fuel energy, heating energy, and process energy as electricity-equivalent kilowatt-hours.",
@@ -183,7 +183,7 @@
         "a": "Yes. 1 kWh = 3.6 MJ exactly."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "therm__kwh": {
     "context": "therm to kWh is used to compare US natural gas bills with electricity prices and with European gas bills in kWh.",
@@ -214,7 +214,7 @@
         "a": "Nearly. The US therm is 105 480 400 J, slightly less than 100 000 International Table BTU."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "kwh__therm": {
     "context": "kWh to therm is used to express electricity or European gas use in the therm units of US gas billing.",
@@ -245,6 +245,6 @@
         "a": "No. Also account for heater efficiency: heat pumps deliver more heat than the electricity they use."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   }
 }

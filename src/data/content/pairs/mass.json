@@ -28,7 +28,7 @@
         "a": "Strictly mass. In everyday use, kilograms and pounds are both used as weight, and the conversion between them is the same either way."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "lb__kg": {
     "context": "Pounds to kilograms is needed for US recipes and products, body weight from American sources, freight quotes, and equipment weights on imported machinery.",
@@ -59,7 +59,7 @@
         "a": "68.04 kg."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "g__oz": {
     "context": "Grams to ounces is used in cooking, coffee and tea portions, postage, and when reading metric food packaging in the United States.",
@@ -90,7 +90,7 @@
         "a": "No. Precious metals use the troy ounce, about 31.103 g, not the avoirdupois ounce of 28.35 g used here."
       }
     ],
-    "reviewed": false,
+    "reviewed": true,
     "pitfall": "Troy ounces (precious metals) and fluid ounces (volume) are different units."
   },
   "oz__g": {
@@ -122,7 +122,7 @@
         "a": "Only approximately, and only for water. A fluid ounce is a volume (29.57 mL); an ounce is a mass (28.35 g)."
       }
     ],
-    "reviewed": false,
+    "reviewed": true,
     "pitfall": "A US fluid ounce measures volume, not mass."
   },
   "lb__oz": {
@@ -154,7 +154,7 @@
         "a": "Exactly 16 avoirdupois ounces."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "oz__lb": {
     "context": "Ounces to pounds is used to total up items weighed in ounces, such as ingredients, parcels, or products, into pounds for shipping or bulk purchasing.",
@@ -185,7 +185,7 @@
         "a": "No. 1.5 lb is 1 lb 8 oz."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "kg__g": {
     "context": "Kilograms to grams is used in cooking, laboratory work, and dosing, and when scaling recipes or material quantities between bulk and portion sizes.",
@@ -216,7 +216,7 @@
         "a": "Historically the gram was too small for a practical physical standard, so the kilogram prototype became the reference."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "g__kg": {
     "context": "Grams to kilograms is used to total small masses: ingredients, soil samples in a laboratory, parts in a shipment, or daily portions over a month.",
@@ -247,7 +247,7 @@
         "a": "Exactly 1 000 g."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "t__lb": {
     "context": "Tonnes to pounds is used in shipping, construction, and engineering when metric tonnage must be reported to US clients, or compared with equipment ratings in pounds.",
@@ -278,7 +278,7 @@
         "a": "No. A US short ton is 2 000 lb, about 9% lighter than a tonne (2 204.62 lb)."
       }
     ],
-    "reviewed": false,
+    "reviewed": true,
     "pitfall": "Check whether 'ton' in a US document means a short ton (2 000 lb), not a tonne."
   },
   "lb__t": {
@@ -310,6 +310,6 @@
         "a": "2,204.6226 lb."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   }
 }

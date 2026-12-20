@@ -9,7 +9,7 @@
         "url": "https://www.bipm.org/en/publications/si-brochure"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "lbft3": {
     "definition": "The pound per cubic foot (lb/ft³, also written pcf) is a unit of density, or of unit weight when pound-force is meant, equal to about 16.018 46 kg/m³.",
@@ -21,7 +21,7 @@
         "url": "https://www.nist.gov/pml/special-publication-811"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "knm3": {
     "definition": "The kilonewton per cubic meter (kN/m³) is a unit of unit weight (specific weight): the weight in kilonewtons of one cubic meter of material. Under standard gravity, 1 kN/m³ corresponds to a density of about 101.97 kg/m³.",
@@ -37,7 +37,7 @@
         "url": "https://www.nist.gov/pml/special-publication-811"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "tfm3": {
     "definition": "The ton-force per cubic meter (tf/m³) is a unit of unit weight equal to exactly 9.806 65 kN/m³. Under standard gravity it corresponds to a density of 1 t/m³ (1 000 kg/m³).",
@@ -49,6 +49,6 @@
         "url": "https://www.nist.gov/pml/special-publication-811"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   }
 }

@@ -9,7 +9,7 @@
         "url": "https://www.bipm.org/en/publications/si-brochure"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "g": {
     "definition": "The gram (g) is a unit of mass equal to one thousandth of a kilogram: 1 g = 0.001 kg. It is the unit to which SI prefixes are attached for mass (milligram, microgram).",
@@ -21,7 +21,7 @@
         "url": "https://www.bipm.org/en/publications/si-brochure"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "t": {
     "definition": "The tonne (t), also called the metric ton, is a unit of mass equal to 1 000 kg. It is accepted for use with the SI.",
@@ -37,7 +37,7 @@
         "url": "https://www.nist.gov/pml/special-publication-811"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "lb": {
     "definition": "The pound (lb), or avoirdupois pound, is a unit of mass defined as exactly 0.453 592 37 kg. One pound is 16 ounces.",
@@ -53,7 +53,7 @@
         "url": "https://www.nist.gov/pml/owm/publications/nist-handbooks/handbook-44"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "oz": {
     "definition": "The ounce (oz), or avoirdupois ounce, is a unit of mass equal to 1/16 pound, exactly 28.349 523 125 g.",
@@ -69,6 +69,6 @@
         "url": "https://www.nist.gov/pml/owm/publications/nist-handbooks/handbook-44"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   }
 }

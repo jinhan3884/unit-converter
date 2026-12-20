@@ -28,7 +28,7 @@
         "a": "No. PS (metric horsepower) is 735.5 W, about 1.4% less than mechanical horsepower."
       }
     ],
-    "reviewed": false,
+    "reviewed": true,
     "pitfall": "European and Asian car specs often use PS, which is not the same as hp."
   },
   "hp-mech__kw": {
@@ -60,7 +60,7 @@
         "a": "Electric horsepower, exactly 746 W, almost the same as mechanical horsepower."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "btuh__w": {
     "context": "BTU/h to watts is used to convert air conditioner, furnace, and heat pump capacities from US ratings into SI units.",
@@ -91,7 +91,7 @@
         "a": "No. BTU/h is power; BTU is energy."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "w__btuh": {
     "context": "Watts to BTU/h is used to express heating and cooling capacities or electrical heat output in US HVAC units.",
@@ -122,6 +122,6 @@
         "a": "Almost all electrical power used by equipment ends up as heat, which the cooling system must remove."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   }
 }

@@ -9,7 +9,7 @@
         "url": "https://www.bipm.org/en/publications/si-brochure"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "rad": {
     "definition": "The radian (rad) is the SI unit of plane angle: the angle subtended at the center of a circle by an arc equal in length to the radius. A full turn is 2π rad.",
@@ -21,6 +21,6 @@
         "url": "https://www.bipm.org/en/publications/si-brochure"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   }
 }

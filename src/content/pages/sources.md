@@ -56,7 +56,7 @@ These relationships are exact by definition. QConvert derives every other factor
 
 ## Editorial process
 
-Explanatory text on category, unit, conversion, and guide pages may be drafted with AI assistance. Before publication, each page is checked by the author against the references above, and numerical examples are recalculated. Each page shows the date of its last update.
+Explanatory text on category, unit, conversion, and guide pages is drafted with AI assistance and checked against the references above. Conversion results and reference tables are calculated by the site from the exact definitions listed on this page, and numerical statements in the text are recalculated automatically each time the site is built; a build with any mismatch is not published. Reader reports of errors are reviewed and corrected. Each page shows the date of its last update.
 
 ## Corrections log
 

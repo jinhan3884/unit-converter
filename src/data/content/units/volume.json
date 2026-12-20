@@ -9,7 +9,7 @@
         "url": "https://www.bipm.org/en/publications/si-brochure"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "ml": {
     "definition": "The milliliter (mL) is one thousandth of a liter, exactly one cubic centimeter: 1 mL = 1 cm³ = 10⁻⁶ m³.",
@@ -21,7 +21,7 @@
         "url": "https://www.bipm.org/en/publications/si-brochure"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "m3": {
     "definition": "The cubic meter (m³) is the SI unit of volume: the volume of a cube with sides of one meter. 1 m³ = 1 000 L.",
@@ -33,7 +33,7 @@
         "url": "https://www.bipm.org/en/publications/si-brochure"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "gal-us": {
     "definition": "The US gallon (gal) is a unit of volume defined as 231 cubic inches, exactly 3.785 411 784 L. One US gallon is 4 quarts, 8 pints, or 128 US fluid ounces.",
@@ -49,7 +49,7 @@
         "url": "https://www.nist.gov/pml/owm/publications/nist-handbooks/handbook-44"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "gal-uk": {
     "definition": "The imperial (UK) gallon is a unit of volume defined as exactly 4.546 09 L. One imperial gallon is 8 imperial pints or 160 imperial fluid ounces.",
@@ -61,7 +61,7 @@
         "url": "https://www.nist.gov/pml/special-publication-811"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "floz-us": {
     "definition": "The US fluid ounce (fl oz) is a unit of volume equal to 1/128 US gallon, exactly 29.573 529 562 5 mL.",
@@ -77,7 +77,7 @@
         "url": "https://www.nist.gov/pml/owm/publications/nist-handbooks/handbook-44"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "cup-us": {
     "definition": "The US customary cup is a unit of volume equal to 8 US fluid ounces or half a US pint, exactly 236.588 236 5 mL.",
@@ -93,7 +93,7 @@
         "url": "https://www.nist.gov/pml/owm/publications/nist-handbooks/handbook-44"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "tbsp-us": {
     "definition": "The US tablespoon (tbsp) is a unit of volume equal to 1/2 US fluid ounce or 3 US teaspoons, exactly 14.786 764 781 25 mL.",
@@ -109,7 +109,7 @@
         "url": "https://www.nist.gov/pml/owm/publications/nist-handbooks/handbook-44"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "tsp-us": {
     "definition": "The US teaspoon (tsp) is a unit of volume equal to 1/3 US tablespoon or 1/6 US fluid ounce, exactly 4.928 921 593 75 mL.",
@@ -125,6 +125,6 @@
         "url": "https://www.nist.gov/pml/owm/publications/nist-handbooks/handbook-44"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   }
 }

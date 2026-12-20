@@ -9,7 +9,7 @@
         "url": "https://www.bipm.org/en/publications/si-brochure"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "lbfft": {
     "definition": "The pound-force foot (lbf·ft) is a unit of torque equal to a force of one pound-force acting at one foot from the axis, about 1.355 818 N·m.",
@@ -21,7 +21,7 @@
         "url": "https://www.nist.gov/pml/special-publication-811"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "lbfin": {
     "definition": "The pound-force inch (lbf·in) is a unit of torque equal to 1/12 pound-force foot, about 0.112 985 N·m.",
@@ -33,7 +33,7 @@
         "url": "https://www.nist.gov/pml/special-publication-811"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "kgfm": {
     "definition": "The kilogram-force meter (kgf·m) is a unit of torque equal to a force of one kilogram-force acting at one meter from the axis, exactly 9.806 65 N·m.",
@@ -45,6 +45,6 @@
         "url": "https://www.nist.gov/pml/special-publication-811"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   }
 }

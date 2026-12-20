@@ -28,7 +28,7 @@
         "a": "In US geotechnical practice, pcf usually means unit weight (pound-force per cubic foot)."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "lbft3__knm3": {
     "context": "pcf to kN/m³ is used to convert US soil and material unit weights into SI units for design calculations.",
@@ -59,7 +59,7 @@
         "a": "About 62.4 pcf."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "kgm3__lbft3": {
     "context": "kg/m³ to lb/ft³ is used to convert material densities for US specifications, shipping calculations, and engineering data sheets.",
@@ -90,7 +90,7 @@
         "a": "About 490 lb/ft³ (7 850 kg/m³)."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "lbft3__kgm3": {
     "context": "lb/ft³ to kg/m³ is used to convert US material densities, aggregate and soil data, and supplier data sheets into SI units.",
@@ -121,7 +121,7 @@
         "a": "The conversion treats lb/ft³ as mass per volume, so the result is a density in kg/m³."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "knm3__tfm3": {
     "context": "kN/m³ to tf/m³ is used to compare SI unit weights with older Korean and Japanese geotechnical reports that give soil unit weights in tf/m³.",
@@ -152,7 +152,7 @@
         "a": "As a unit weight under standard gravity, yes: 1 tf/m³ corresponds to a density of 1 t/m³."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "tfm3__knm3": {
     "context": "tf/m³ to kN/m³ is used to convert soil and concrete unit weights from older reports into SI units for modern design.",
@@ -183,6 +183,6 @@
         "a": "Metric technical units were standard in Korean and Japanese geotechnical practice before SI adoption."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   }
 }

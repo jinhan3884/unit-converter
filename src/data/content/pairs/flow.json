@@ -28,7 +28,7 @@
         "a": "No. Imperial gpm uses the 4.546 L gallon, so 1 m³/h = 3.67 imperial gpm."
       }
     ],
-    "reviewed": false,
+    "reviewed": true,
     "pitfall": "Check whether a pump curve uses US or imperial gallons per minute."
   },
   "gpm__m3h": {
@@ -60,7 +60,7 @@
         "a": "Exactly 3.785 411 784 L/min."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "cfm__m3h": {
     "context": "cfm to m³/h is used to convert airflow ratings of fans, ventilation units, and compressors from US catalogs into metric units.",
@@ -91,7 +91,7 @@
         "a": "Usually free air delivery at atmospheric conditions; check the rating standard."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "m3h__cfm": {
     "context": "m³/h to cfm is used to express metric ventilation and airflow requirements in US units for HVAC equipment selection.",
@@ -122,6 +122,6 @@
         "a": "Volume flow; the mass of air it represents depends on air density."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   }
 }

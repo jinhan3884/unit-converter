@@ -9,7 +9,7 @@
         "url": "https://www.bipm.org/en/publications/si-brochure"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "mpa": {
     "definition": "The megapascal (MPa) is a unit of pressure and stress equal to one million pascals: 1 MPa = 1 000 000 Pa = 1 N/mm².",
@@ -21,7 +21,7 @@
         "url": "https://www.bipm.org/en/publications/si-brochure"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "bar": {
     "definition": "The bar is a unit of pressure equal to exactly 100 000 Pa (100 kPa). It is not an SI unit but is widely used.",
@@ -37,7 +37,7 @@
         "url": "https://www.nist.gov/pml/special-publication-811"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "psi": {
     "definition": "The pound-force per square inch (psi) is a unit of pressure equal to one pound-force on one square inch, about 6 894.757 Pa.",
@@ -49,7 +49,7 @@
         "url": "https://www.nist.gov/pml/special-publication-811"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "atm": {
     "definition": "The standard atmosphere (atm) is a unit of pressure defined as exactly 101 325 Pa. It is close to the mean atmospheric pressure at sea level.",
@@ -61,7 +61,7 @@
         "url": "https://www.nist.gov/pml/special-publication-811"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "mmhg": {
     "definition": "The millimeter of mercury (mmHg) is a unit of pressure defined as exactly 133.322 387 415 Pa, the pressure of a 1 mm column of mercury under standard conditions.",
@@ -73,7 +73,7 @@
         "url": "https://www.nist.gov/pml/special-publication-811"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "kgfcm2": {
     "definition": "The kilogram-force per square centimeter (kgf/cm²) is a unit of pressure equal to exactly 98 066.5 Pa, or 98.0665 kPa. It is also called the technical atmosphere (at).",
@@ -85,7 +85,7 @@
         "url": "https://www.nist.gov/pml/special-publication-811"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "ksi": {
     "definition": "The ksi (kilopound-force per square inch) is a unit of stress equal to 1 000 psi, about 6.894 757 MPa.",
@@ -97,7 +97,7 @@
         "url": "https://www.nist.gov/pml/special-publication-811"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "tfm2": {
     "definition": "The ton-force per square meter (tf/m²) is a unit of pressure equal to exactly 9 806.65 Pa, or about 9.807 kPa.",
@@ -109,6 +109,6 @@
         "url": "https://www.nist.gov/pml/special-publication-811"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   }
 }

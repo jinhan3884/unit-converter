@@ -9,7 +9,7 @@
         "url": "https://www.bipm.org/en/publications/si-brochure"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "ft2": {
     "definition": "The square foot (ft²) is the area of a square with sides of one foot, exactly 0.092 903 04 m².",
@@ -25,7 +25,7 @@
         "url": "https://www.nist.gov/pml/owm/publications/nist-handbooks/handbook-44"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "ac": {
     "definition": "The acre (ac) is a unit of land area equal to 43 560 square feet. The international acre is exactly 4 046.856 422 4 m², about 0.404 69 ha.",
@@ -41,7 +41,7 @@
         "url": "https://www.nist.gov/pml/owm/publications/nist-handbooks/handbook-44"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "ha": {
     "definition": "The hectare (ha) is a unit of area equal to 10 000 m², the area of a square 100 m on each side. It is accepted for use with the SI.",
@@ -53,7 +53,7 @@
         "url": "https://www.bipm.org/en/publications/si-brochure"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "km2": {
     "definition": "The square kilometer (km²) is the area of a square with sides of one kilometer: 1 km² = 1 000 000 m² = 100 ha.",
@@ -65,7 +65,7 @@
         "url": "https://www.bipm.org/en/publications/si-brochure"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "mi2": {
     "definition": "The square mile (mi²) is the area of a square with sides of one mile, equal to 640 acres or exactly 2.589 988 110 336 km².",
@@ -81,6 +81,6 @@
         "url": "https://www.nist.gov/pml/owm/publications/nist-handbooks/handbook-44"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   }
 }

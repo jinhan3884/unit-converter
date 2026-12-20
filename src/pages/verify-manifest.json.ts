@@ -17,6 +17,8 @@ export const GET: APIRoute = async () => {
         slug: unitIdToSlug(cat.id, unit.id),
         reviewed: unit.content?.reviewed === true,
         published: isUnitPublished(unit),
+        symbol: unit.symbol,
+        toBase: unit.toBase,
         path: `/${cat.slug}/units/${unitIdToSlug(cat.id, unit.id)}/`,
       });
     }

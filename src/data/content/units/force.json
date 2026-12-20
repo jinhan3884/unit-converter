@@ -9,7 +9,7 @@
         "url": "https://www.bipm.org/en/publications/si-brochure"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "kn": {
     "definition": "The kilonewton (kN) is one thousand newtons: 1 kN = 1 000 N. It is roughly the weight of a 102 kg mass under standard gravity.",
@@ -21,7 +21,7 @@
         "url": "https://www.bipm.org/en/publications/si-brochure"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "lbf": {
     "definition": "The pound-force (lbf) is a unit of force equal to the weight of one pound of mass under standard gravity, exactly 4.448 221 615 260 5 N.",
@@ -33,7 +33,7 @@
         "url": "https://www.nist.gov/pml/special-publication-811"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "kgf": {
     "definition": "The kilogram-force (kgf) is a unit of force equal to the weight of one kilogram of mass under standard gravity, exactly 9.806 65 N. In German-speaking countries it was called the kilopond (kp).",
@@ -45,7 +45,7 @@
         "url": "https://www.nist.gov/pml/special-publication-811"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "tf": {
     "definition": "The metric ton-force (tf) is a unit of force equal to the weight of one tonne under standard gravity, exactly 9 806.65 N or about 9.807 kN.",
@@ -57,6 +57,6 @@
         "url": "https://www.nist.gov/pml/special-publication-811"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   }
 }

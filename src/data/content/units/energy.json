@@ -13,7 +13,7 @@
         "url": "https://www.nist.gov/pml/special-publication-811"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "kj": {
     "definition": "The kilojoule (kJ) is one thousand joules. The joule, one newton meter of work or one watt for one second, is the SI unit of energy.",
@@ -25,7 +25,7 @@
         "url": "https://www.bipm.org/en/publications/si-brochure"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "mj": {
     "definition": "The megajoule (MJ) is one million joules: 1 MJ = 1 000 000 J. One kilowatt-hour is exactly 3.6 MJ.",
@@ -37,7 +37,7 @@
         "url": "https://www.bipm.org/en/publications/si-brochure"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "kcal": {
     "definition": "The kilocalorie (kcal) is one thousand calories. QConvert uses the thermochemical calorie, so 1 kcal = exactly 4.184 kJ. The food Calorie (capital C) is a kilocalorie.",
@@ -49,7 +49,7 @@
         "url": "https://www.nist.gov/pml/special-publication-811"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "btu": {
     "definition": "The British thermal unit (BTU) is a unit of energy. QConvert uses the International Table BTU, exactly 1 055.055 852 62 J.",
@@ -61,7 +61,7 @@
         "url": "https://www.nist.gov/pml/special-publication-811"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "therm": {
     "definition": "The US therm is a unit of energy equal to exactly 105 480 400 J, about 100 000 BTU or 29.3 kWh.",
@@ -73,6 +73,6 @@
         "url": "https://www.nist.gov/pml/special-publication-811"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   }
 }

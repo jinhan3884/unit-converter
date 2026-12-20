@@ -28,7 +28,7 @@
         "a": "No. lbf is force; lb is mass. 1 lbf is the weight of 1 lb under standard gravity."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "lbf__n": {
     "context": "Pound-force to newtons is used to convert US loads, thrusts, and capacities into SI units for design and analysis.",
@@ -59,7 +59,7 @@
         "a": "1 kip = 1 000 lbf = 4.4482 kN."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "kgf__n": {
     "context": "kgf to newtons is used to convert forces on older drawings, scales, test machines, and equipment labels into SI units.",
@@ -90,7 +90,7 @@
         "a": "Yes, under standard gravity. Local gravity varies by about ±0.3% over the Earth's surface."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "n__kgf": {
     "context": "Newtons to kgf is used to relate SI forces to an intuitive weight scale, and to compare with older specifications and equipment in kilogram-force.",
@@ -121,7 +121,7 @@
         "a": "Using 10 instead of 9.806 65 introduces a 2% error."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "kn__tf": {
     "context": "kN to tf is used to compare SI loads with older Korean and Japanese calculations, pile test reports, and crane and jack ratings in metric ton-force.",
@@ -152,7 +152,7 @@
         "a": "No. 1 tf (metric) = 9.807 kN; a US short ton-force (2 000 lbf) = 8.896 kN."
       }
     ],
-    "reviewed": false,
+    "reviewed": true,
     "pitfall": "Dividing by 10 understates the load in tf by 2%."
   },
   "tf__kn": {
@@ -184,6 +184,6 @@
         "a": "tf is a force; t (tonne) is a mass. A 1 t mass weighs 1 tf under standard gravity."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   }
 }

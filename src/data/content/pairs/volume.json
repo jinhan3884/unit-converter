@@ -28,7 +28,7 @@
         "a": "No. A UK gallon is 4.546 L, so 1 L = 0.22 UK gal."
       }
     ],
-    "reviewed": false,
+    "reviewed": true,
     "pitfall": "Check whether a source means US or UK (imperial) gallons."
   },
   "gal-us__l": {
@@ -60,7 +60,7 @@
         "a": "Yes. The US gallon is defined as 231 in³, exactly 3.785 411 784 L."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "gal-us__gal-uk": {
     "context": "US gallons to UK gallons is used to compare fuel economy, tank sizes, and pump ratings between American and British sources.",
@@ -91,7 +91,7 @@
         "a": "An MPG figure in UK gallons is about 20% higher than the same car's MPG in US gallons."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "gal-uk__gal-us": {
     "context": "UK gallons to US gallons is used to read British fuel economy, older pump curves, and tank capacities in US terms.",
@@ -122,7 +122,7 @@
         "a": "Historically yes; Canada now uses liters, but older documents may use imperial gallons."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "ml__floz-us": {
     "context": "Milliliters to US fluid ounces is used for beverages, cosmetics, and travel liquid limits when labels and rules use different systems.",
@@ -153,7 +153,7 @@
         "a": "No. A UK fluid ounce is 28.41 mL, about 4% smaller than the US fluid ounce."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "floz-us__ml": {
     "context": "US fluid ounces to milliliters is used for drink sizes, liquid ingredients, and medicine or cosmetic packaging labeled in fluid ounces.",
@@ -184,7 +184,7 @@
         "a": "Close but not exact: 1 US fl oz of water weighs about 29.6 g, while 1 oz is 28.35 g."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "cup-us__ml": {
     "context": "US cups to milliliters is used to follow American recipes with metric measuring jugs, and to compare drink and serving sizes.",
@@ -215,7 +215,7 @@
         "a": "A metric cup of 250 mL. QConvert's cup is the US customary cup."
       }
     ],
-    "reviewed": false,
+    "reviewed": true,
     "pitfall": "Recipe cups differ by country: 236.6 mL (US), 240 mL (US labels), 250 mL (metric)."
   },
   "ml__cup-us": {
@@ -247,7 +247,7 @@
         "a": "1.057 US customary cups, or exactly 1 metric cup."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "tbsp-us__ml": {
     "context": "US tablespoons to milliliters is used for liquid ingredients in American recipes when measuring with metric spoons or syringes.",
@@ -278,7 +278,7 @@
         "a": "Three."
       }
     ],
-    "reviewed": false,
+    "reviewed": true,
     "pitfall": "An Australian tablespoon is 20 mL, a third larger than the US tablespoon."
   },
   "ml__tbsp-us": {
@@ -310,7 +310,7 @@
         "a": "Almost: 15 mL is 1.014 US tablespoons. 15 mL is exactly one metric tablespoon."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "tsp-us__ml": {
     "context": "US teaspoons to milliliters is used for small recipe quantities such as baking powder, salt, and extracts.",
@@ -341,7 +341,7 @@
         "a": "No. Household spoons vary widely; use the dosing device that comes with the medicine."
       }
     ],
-    "reviewed": false,
+    "reviewed": true,
     "pitfall": "Never measure medicine with kitchen teaspoons."
   },
   "ml__tsp-us": {
@@ -373,7 +373,7 @@
         "a": "Three."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "m3__l": {
     "context": "Cubic meters to liters is used for tank capacities, water consumption, concrete admixture dosing, and dewatering volumes.",
@@ -404,7 +404,7 @@
         "a": "About 1 000 kg (1 tonne), depending slightly on temperature."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "l__m3": {
     "context": "Liters to cubic meters is used to total tank volumes, pumped water, or liquid deliveries into cubic meters for metering and billing.",
@@ -435,6 +435,6 @@
         "a": "Yes, since 1964."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   }
 }

@@ -28,7 +28,7 @@
         "a": "Same size. lb-ft (lbf·ft) is usual for torque, ft-lb for work and energy."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "lbfft__nm": {
     "context": "lbf·ft to N·m is used to convert US torque specifications, engine torque, and wrench settings into SI units.",
@@ -59,7 +59,7 @@
         "a": "The SI reserves the joule for energy; torque is written in N·m."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "nm__lbfin": {
     "context": "N·m to lbf·in is used for small fasteners, electrical terminals, and instruments whose US specifications are given in inch-pounds.",
@@ -90,7 +90,7 @@
         "a": "For small torques, inch-pounds give convenient whole numbers."
       }
     ],
-    "reviewed": false,
+    "reviewed": true,
     "pitfall": "Do not mix lbf·in and lbf·ft: they differ by a factor of 12."
   },
   "lbfin__nm": {
@@ -122,7 +122,7 @@
         "a": "Exactly 12."
       }
     ],
-    "reviewed": false,
+    "reviewed": true,
     "pitfall": "An inch-pound value used as foot-pounds overtightens by 12 times."
   },
   "nm__kgfm": {
@@ -154,7 +154,7 @@
         "a": "Mostly in older manuals and some Asian vehicle specifications."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "kgfm__nm": {
     "context": "kgf·m to N·m is used to convert bolt torques and engine torque from older manuals, wrench scales, and equipment into SI units.",
@@ -185,6 +185,6 @@
         "a": "100."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   }
 }

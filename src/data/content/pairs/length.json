@@ -28,7 +28,7 @@
         "a": "170 cm is 66.93 in, which is 5 ft 6.9 in."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "inches__cm": {
     "context": "Inches to centimeters is needed when reading US or UK sizes in a metric context: TV and monitor sizes, bicycle wheels, body height, and dimensions on imported furniture and tools.",
@@ -59,7 +59,7 @@
         "a": "Yes. 1 in = 2.54 cm exactly by international definition, so any rounding comes only from how many digits you keep."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "mm__inches": {
     "context": "Millimeters to inches is common in engineering and trades when metric drawings meet imperial tooling: drill and bolt sizes, plate thickness, pipe outside diameters, and machining tolerances.",
@@ -90,7 +90,7 @@
         "a": "Exactly 25.4 mm."
       }
     ],
-    "reviewed": false,
+    "reviewed": true,
     "pitfall": "Drill and fastener charts often round to the nearest 1/64 in; check clearance when substituting imperial sizes for metric ones."
   },
   "inches__mm": {
@@ -122,7 +122,7 @@
         "a": "Not necessarily. Nominal pipe sizes are trade names; a 1-inch nominal steel pipe has an outside diameter of 33.4 mm. Check the pipe standard, not just the conversion."
       }
     ],
-    "reviewed": false,
+    "reviewed": true,
     "pitfall": "Nominal sizes (pipe, lumber) are names, not measurements; convert the actual dimension from the standard."
   },
   "m__ft": {
@@ -154,7 +154,7 @@
         "a": "1.8 m = 5.906 ft = 5 ft 10.9 in."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "ft__m": {
     "context": "Feet to meters is needed for aircraft altitudes, US building and site dimensions, and elevations on older drawings when the work is done in metric units.",
@@ -185,7 +185,7 @@
         "a": "Yes, slightly. The US survey foot (1200/3937 m) is about 2 ppm longer. NIST retired it at the end of 2022, but older land records may use it."
       }
     ],
-    "reviewed": false,
+    "reviewed": true,
     "pitfall": "Older US survey data may use the survey foot; the difference grows to about 0.6 m over 300 km."
   },
   "km__mi": {
@@ -217,7 +217,7 @@
         "a": "Yes. One mile is 1.609 344 km, so a kilometer is about 0.62 mile."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "mi__km": {
     "context": "Miles to kilometers is needed to read US or UK road distances, speed-related distances, and running or cycling distances in metric terms.",
@@ -248,7 +248,7 @@
         "a": "No. A nautical mile is 1.852 km, about 15% longer than a statute mile."
       }
     ],
-    "reviewed": false,
+    "reviewed": true,
     "pitfall": "Do not mix statute miles with nautical miles at sea or in aviation."
   },
   "inches__ft": {
@@ -280,7 +280,7 @@
         "a": "No. 6.5 ft is 6 ft 6 in, because 0.5 ft is 6 in."
       }
     ],
-    "reviewed": false,
+    "reviewed": true,
     "pitfall": "Decimal feet and feet-inches are easy to confuse: 0.1 ft is 1.2 in, not 1 in."
   },
   "ft__inches": {
@@ -312,7 +312,7 @@
         "a": "5 × 12 + 9 = 69 inches."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "m__yd": {
     "context": "Meters to yards is used for fabric and sports: swimming pools, track events, golf distances, and textile lengths sold by the yard.",
@@ -343,7 +343,7 @@
         "a": "No. A yard is 0.9144 m, about 8.6% shorter than a meter."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "yd__m": {
     "context": "Yards to meters is used for American football fields, golf yardages, and fabric, and for US construction quantities when working in metric units.",
@@ -374,7 +374,7 @@
         "a": "365.76 m, which is why older 440-yard tracks were slightly longer than 400 m tracks."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "nmi__km": {
     "context": "Nautical miles to kilometers is used to turn sea and air distances into metric units: distances to offshore wind farms, territorial water limits, ferry routes, and flight planning.",
@@ -405,7 +405,7 @@
         "a": "One nautical mile is about one minute of latitude, which makes distances easy to measure on navigation charts."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "km__nmi": {
     "context": "Kilometers to nautical miles is needed when metric distances must be used in navigation, aviation, or marine regulations that are written in nautical miles.",
@@ -436,6 +436,6 @@
         "a": "Yes, by international definition since 1929."
       }
     ],
-    "reviewed": false
+    "reviewed": true
   }
 }

@@ -9,7 +9,7 @@
         "url": "https://www.bipm.org/en/publications/si-brochure"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "fahrenheit": {
     "definition": "The degree Fahrenheit (°F) is a temperature unit in which water freezes at 32 °F and boils at 212 °F at standard atmospheric pressure. One Fahrenheit degree is 5/9 of a kelvin, and t(°F) = t(°C) × 9/5 + 32.",
@@ -21,7 +21,7 @@
         "url": "https://www.nist.gov/pml/special-publication-811"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "kelvin": {
     "definition": "The kelvin (K) is the SI base unit of thermodynamic temperature. It is defined by fixing the Boltzmann constant at exactly 1.380 649 × 10⁻²³ J/K. Zero kelvin is absolute zero.",
@@ -33,6 +33,6 @@
         "url": "https://www.bipm.org/en/publications/si-brochure"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   }
 }

@@ -9,7 +9,7 @@
         "url": "https://www.bipm.org/en/publications/si-brochure"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "kw": {
     "definition": "The kilowatt (kW) is a unit of power equal to one thousand watts: 1 kW = 1 000 W = 1 kJ/s.",
@@ -21,7 +21,7 @@
         "url": "https://www.bipm.org/en/publications/si-brochure"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "hp-mech": {
     "definition": "Mechanical horsepower (hp) is a unit of power equal to 550 foot-pound-force per second, about 745.70 W.",
@@ -33,7 +33,7 @@
         "url": "https://www.nist.gov/pml/special-publication-811"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   },
   "btuh": {
     "definition": "The BTU per hour (BTU/h) is a unit of power equal to one International Table BTU per hour, about 0.293 07 W.",
@@ -45,6 +45,6 @@
         "url": "https://www.nist.gov/pml/special-publication-811"
       }
     ],
-    "reviewed": false
+    "reviewed": true
   }
 }

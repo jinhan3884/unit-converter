@@ -10,6 +10,7 @@
 import { existsSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { runNumcheck } from './numcheck.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -268,7 +269,7 @@ for (const pair of legacyPairs) {
 
 // ---------- checks on real pages ----------
 const placeholderPatterns = [
-  { label: 'TODO|lorem|PLACEHOLDER|undefined|null', re: /\b(TODO|lorem|PLACEHOLDER|undefined|null)\b/i },
+  { label: 'TODO|lorem|PLACEHOLDER', re: /\b(TODO|lorem|PLACEHOLDER)\b/i },
   { label: '[[', re: /\[\[/ },
   { label: ']]', re: /\]\]/ },
   { label: '{{', re: /\{\{/ },
@@ -277,6 +278,22 @@ const placeholderPatterns = [
   { label: '확인:', re: /확인:/ },
 ];
 
+function findBareUndefinedToken(raw) {
+  const stripped = raw
+    .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<!--[\s\S]*?-->/g, ' ');
+  for (const segment of stripped.split(/<[^>]+>/)) {
+    const text = decodeEntities(segment).replace(/\s+/g, ' ').trim();
+    if (!/\b(undefined|null)\b/i.test(text)) continue;
+    const letters = text.replace(/[^A-Za-z]/g, '').toLowerCase();
+    if (letters === 'undefined' || letters === 'null' || /:\s*(undefined|null)$/i.test(text)) {
+      return (text.match(/\b(undefined|null)\b/i) ?? [])[0];
+    }
+  }
+  return null;
+}
+
 for (const page of pages.values()) {
   // 1. placeholder text / unfinished markers
   const text = visibleText(page.raw);
@@ -284,6 +301,10 @@ for (const page of pages.values()) {
     if (pattern.re.test(text)) {
       contentIssue(`${page.url}: placeholder-like text "${pattern.label}" in rendered text`);
     }
+  }
+  const bareToken = findBareUndefinedToken(page.raw);
+  if (bareToken) {
+    contentIssue(`${page.url}: placeholder-like bare token "${bareToken}" in rendered text`);
   }
 
   // 2. reviewed gating (production only)
@@ -443,6 +464,18 @@ console.log(`internal references checked: anchors=${internalRefCount.anchors} as
 console.log(`broken internal links: ${broken.length}`);
 const publishedLegacy = legacyPairs.filter((p) => pages.has(p.path)).length;
 console.log(`legacy pair coverage: ${legacyPairs.length} URLs (${publishedLegacy} published, ${redirectRowCount} _redirects)`);
+
+// ---------- numeric statement check ----------
+const numcheck = runNumcheck({ root: ROOT, units: manifest.units });
+console.log(`numcheck: checked ${numcheck.checked} statements, excluded ${numcheck.excluded}, errors ${numcheck.errors.length}`);
+const excludedSummary = Object.entries(numcheck.excludedReasons).map(([k, v]) => `${k}=${v}`).join(', ');
+if (excludedSummary) console.log(`numcheck excluded: ${excludedSummary}`);
+for (const err of numcheck.errors) {
+  console.log(
+    `  NUMCHECK FAIL ${err.file} [${err.field}]: '${err.sentence}' expected ${err.expected.toPrecision(8)} got ${err.actual} (off ${err.percent.toFixed(3)}%)`,
+  );
+  failures.push(`numcheck: ${err.file}: '${err.sentence}'`);
+}
 
 // ---------- content readiness gate ----------
 const strictMode = !DRAFT && !ALLOW_CONTENT_GAPS;
