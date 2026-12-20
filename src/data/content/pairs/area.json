@@ -68,7 +68,7 @@
       "scenario": "A farm is 160 acres (a quarter section); express the area in hectares.",
       "value": 160
     },
-    "shortcut": "Multiply by 0.4 for a quick estimate (exact 0.404 69).",
+    "shortcut": "Multiply by 0.4 for a quick estimate (precise factor 0.404 69).",
     "tableValues": [
       0.25,
       0.5,
@@ -99,7 +99,7 @@
       "scenario": "A development site covers 12 ha; express it in acres.",
       "value": 12
     },
-    "shortcut": "Multiply by 2.5 for a quick estimate (exact 2.471).",
+    "shortcut": "Multiply by 2.5 for a quick estimate (precise factor 2.471).",
     "tableValues": [
       0.1,
       0.5,
@@ -130,7 +130,7 @@
       "scenario": "A parcel is 2.5 acres; find its area in square meters.",
       "value": 2.5
     },
-    "shortcut": "Multiply by 4 000 for a quick estimate (exact 4 046.86).",
+    "shortcut": "Multiply by 4 000 for a quick estimate (precise factor 4 046.86).",
     "tableValues": [
       0.1,
       0.25,
@@ -223,7 +223,7 @@
       "scenario": "A national park covers 3 472 mi²; express it in square kilometers.",
       "value": 3472
     },
-    "shortcut": "Multiply by 2.6 for a quick estimate (exact 2.59).",
+    "shortcut": "Multiply by 2.6 for a quick estimate (precise factor 2.59).",
     "tableValues": [
       1,
       5,

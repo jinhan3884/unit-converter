@@ -7,7 +7,7 @@ reviewed: true
 
 _Effective date: December 20, 2026_
 
-These Terms of Use ("Terms") apply to your use of the website at qconvert.app ("QConvert", "the site", "we", "us"). By using the site, you agree to these Terms. If you do not agree, please do not use the site.
+These Terms of Use ("Terms") apply to your use of the website at qconvert.app ("QConvert", "the site", "we", "us"), operated by Coding-is, a sole proprietorship based in South Korea. By using the site, you agree to these Terms. If you do not agree, please do not use the site.
 
 ## 1. The service
 

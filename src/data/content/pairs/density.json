@@ -67,7 +67,7 @@
       "scenario": "A concrete mix has a density of 2 400 kg/m³; express it in lb/ft³.",
       "value": 2400
     },
-    "shortcut": "Divide by 16 for a quick estimate (exact 16.018).",
+    "shortcut": "Divide by 16 for a quick estimate (precise factor 16.018).",
     "tableValues": [
       1,
       100,

@@ -9,7 +9,7 @@ relatedUnits: ["power:hp-mech", "power:kw", "power:w"]
 relatedPairs: ["power:kw__hp-mech", "power:hp-mech__kw"]
 draft: false
 ---
-Horsepower is one of the few units still in everyday use that predates the metric system — and it exists in several versions that differ by up to about 1.4%.
+Horsepower is one of the few units still in everyday use that predates the metric system — and its three common versions differ by up to about 1.4%.
 
 ## Where horsepower came from
 

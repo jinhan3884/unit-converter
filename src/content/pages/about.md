@@ -17,7 +17,7 @@ QConvert is operated by **Coding-is**, a sole proprietorship based in South Kore
 
 - **Exact definitions first.** Every unit is defined by its exact relationship to the SI wherever an exact relationship exists (for example, 1 inch = 25.4 mm exactly, and 1 kgf = 9.806 65 N exactly). The definitions and their sources are listed on the [Sources & Methodology](/sources/) page.
 - **Written explanations, not just numbers.** Category, unit, and conversion pages explain what a unit is, where it is used, and which mistakes are common — for example, gauge vs. absolute pressure, US vs. UK gallons, or mass vs. force.
-- **Automatically verified numbers.** Explanatory text is drafted with the help of AI tools. Every conversion factor comes from the exact definitions on the Sources page, and every worked example and stated conversion is recalculated from those definitions each time the site is built; the build fails if any value disagrees.
+- **Automatically checked numbers.** Explanatory text is drafted with the help of AI tools. Every conversion result and reference table is calculated from the exact definitions on the Sources page. Stated conversions written in a standard form (for example, "1 in = 25.4 mm") are recalculated from those definitions each time the site is built, and the build fails if any of them disagrees. Quick-estimate rules are deliberately approximate and are labeled as such.
 - **Corrections.** If you find an error, please report it through the [Contact](/contact/) page. Confirmed corrections are applied promptly and recorded on the Sources page.
 
 ## What QConvert is not

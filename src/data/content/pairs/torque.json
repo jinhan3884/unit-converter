@@ -162,7 +162,7 @@
       "scenario": "An older manual lists a bolt torque of 6 kgf·m; express it in N·m.",
       "value": 6
     },
-    "shortcut": "Multiply by 9.81, or by 10 for a rough estimate.",
+    "shortcut": "Multiply by 9.81, or by 10 for a rough estimate (2% high). For bolt torques, use the exact factor 9.806 65.",
     "tableValues": [
       0.5,
       1,

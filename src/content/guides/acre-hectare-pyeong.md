@@ -27,7 +27,7 @@ US land records may use the survey acre, about 4 parts per million larger, which
 
 ## The pyeong (평)
 
-The pyeong is a traditional Korean unit of area, defined as 400/121 m², about 3.3058 m². It is roughly the area of two tatami mats in the related Japanese unit, the tsubo.
+The pyeong is a traditional Korean unit of area, defined as 400/121 m², about 3.3058 m². It is the same size as the Japanese tsubo, which is roughly the area of two tatami mats.
 
 - 1 pyeong ≈ 3.3058 m²
 - 1 m² ≈ 0.3025 pyeong

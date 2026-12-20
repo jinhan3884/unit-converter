@@ -39,8 +39,8 @@ A gas furnace turns perhaps 80 to 95% of the fuel energy into heat in the house.
 - **kW** and **BTU/h** are power — the rate of energy use. An air conditioner rated at 12 000 BTU/h has a cooling capacity of about 3.52 kW.
 - **kWh** and **BTU** are energy — power multiplied by time. That 3.52 kW unit running for 5 hours at full capacity delivers about 17.6 kWh of cooling.
 
-Billing is always for energy, never for power alone (although some tariffs add a demand charge based on peak power).
+Billing is mainly for energy, although some tariffs also add a demand or capacity charge based on peak or contracted power.
 
 ## Gas volume units
 
-Gas meters measure volume, not energy. Utilities convert volume to energy using the gas's heating value, typically around 38 MJ/m³ for natural gas, which varies with gas composition. The conversion factor is printed on the bill; QConvert cannot know it, so convert volume to energy using the utility's own factor.
+Gas meters measure volume, not energy. Utilities convert volume to energy using the gas's heating value, typically around 38 MJ/m³ for natural gas, which varies with gas composition. The conversion factor is usually printed on the bill or published by the utility; QConvert cannot know it, so convert volume to energy using the utility's own factor.

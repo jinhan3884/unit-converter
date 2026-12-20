@@ -37,7 +37,7 @@
       "scenario": "A boat engine is rated at 250 hp; express its power in kilowatts.",
       "value": 250
     },
-    "shortcut": "Multiply by 0.75 (exact 0.7457).",
+    "shortcut": "Multiply by 0.75 (precise factor 0.7457).",
     "tableValues": [
       1,
       5,
@@ -84,7 +84,7 @@
     "faq": [
       {
         "q": "How many watts is 12 000 BTU/h?",
-        "a": "3517 W, which is one ton of refrigeration."
+        "a": "3 517 W, which is one ton of refrigeration."
       },
       {
         "q": "Is BTU/h the same as BTU?",
@@ -115,7 +115,7 @@
     "faq": [
       {
         "q": "How many BTU/h is 1 kW?",
-        "a": "3412.1 BTU/h."
+        "a": "3 412.1 BTU/h."
       },
       {
         "q": "Why convert equipment watts to BTU/h?",

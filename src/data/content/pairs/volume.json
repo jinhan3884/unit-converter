@@ -96,7 +96,7 @@
   "gal-uk__gal-us": {
     "context": "UK gallons to US gallons is used to read British fuel economy, older pump curves, and tank capacities in US terms.",
     "example": {
-      "scenario": "A British car reports 50 mpg (UK gallons); the fuel per trip used 2 UK gallons. Convert 2 UK gallons to US gallons.",
+      "scenario": "A British home-brewing recipe calls for 2 UK gallons of water; convert the volume to US gallons.",
       "value": 2
     },
     "shortcut": "Multiply by 1.2.",
@@ -161,7 +161,7 @@
       "scenario": "A can of soda holds 12 US fl oz; find the volume in milliliters.",
       "value": 12
     },
-    "shortcut": "Multiply by 30 for a quick estimate (exact 29.57).",
+    "shortcut": "Multiply by 30 for a quick estimate (precise factor 29.57).",
     "tableValues": [
       0.5,
       1,
@@ -192,7 +192,7 @@
       "scenario": "A recipe calls for 1.5 cups of milk; find the volume in milliliters.",
       "value": 1.5
     },
-    "shortcut": "Multiply by 240 for a quick estimate (exact 236.59 for the customary cup).",
+    "shortcut": "Multiply by 240 for a quick estimate (precise factor 236.59 for the customary cup).",
     "tableValues": [
       0.25,
       0.333,
@@ -255,7 +255,7 @@
       "scenario": "A dressing recipe calls for 3 tablespoons of olive oil; find the volume in milliliters.",
       "value": 3
     },
-    "shortcut": "Multiply by 15 (exact 14.79).",
+    "shortcut": "Multiply by 15 (precise factor 14.79).",
     "tableValues": [
       0.5,
       1,
@@ -318,7 +318,7 @@
       "scenario": "A recipe calls for 2 teaspoons of vanilla extract; find the volume in milliliters.",
       "value": 2
     },
-    "shortcut": "Multiply by 5 (exact 4.93).",
+    "shortcut": "Multiply by 5 (precise factor 4.93).",
     "tableValues": [
       0.125,
       0.25,

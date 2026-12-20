@@ -35,8 +35,8 @@ These relationships are exact by definition. QConvert derives every other factor
 | pound-force (lbf) | 4.448 221 615 260 5 N | 1 lb × gₙ |
 | standard atmosphere (atm) | 101 325 Pa | 10th CGPM (1954) |
 | bar | 100 000 Pa | — |
-| pound-force per square inch (psi) | 6 894.757 293 168 361 Pa | 1 lbf / 1 in² |
-| pound-force per square foot (psf) | 47.880 258 980 335 84 Pa | 1 lbf / 1 ft² |
+| pound-force per square inch (psi) | 6 894.757 293 168… Pa (exact ratio, shown rounded) | 1 lbf / 1 in² |
+| pound-force per square foot (psf) | 47.880 258 980 335… Pa (exact ratio, shown rounded) | 1 lbf / 1 ft² |
 | millimeter of mercury (mmHg) | 133.322 387 415 Pa | Conventional value, NIST SP 811 |
 | calorie (cal, thermochemical) | 4.184 J | — |
 | British thermal unit (BTU, International Table) | 1 055.055 852 62 J | — |
@@ -56,7 +56,7 @@ These relationships are exact by definition. QConvert derives every other factor
 
 ## Editorial process
 
-Explanatory text on category, unit, conversion, and guide pages is drafted with AI assistance and checked against the references above. Conversion results and reference tables are calculated by the site from the exact definitions listed on this page, and numerical statements in the text are recalculated automatically each time the site is built; a build with any mismatch is not published. Reader reports of errors are reviewed and corrected. Each page shows the date of its last update.
+Explanatory text on category, unit, conversion, and guide pages is drafted with AI assistance and checked against the references above. Conversion results and reference tables are calculated by the site from the exact definitions listed on this page. Stated conversions in the text that follow a standard pattern (such as "1 kgf = 9.806 65 N") are recalculated automatically each time the site is built, and a build with any mismatch is not published; quick-estimate rules are deliberately approximate and are not part of that check. Reader reports of errors are reviewed and corrected. Each page shows the date of its last update.
 
 ## Corrections log
 

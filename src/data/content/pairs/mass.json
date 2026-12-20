@@ -188,7 +188,7 @@
     "reviewed": true
   },
   "kg__g": {
-    "context": "Kilograms to grams is used in cooking, laboratory work, and dosing, and when scaling recipes or material quantities between bulk and portion sizes.",
+    "context": "Kilograms to grams is used in cooking, laboratory work, and portioning, and when scaling recipes or material quantities between bulk and portion sizes.",
     "example": {
       "scenario": "A bag holds 2.5 kg of rice; find the mass in grams to divide it into 200 g portions.",
       "value": 2.5
@@ -255,7 +255,7 @@
       "scenario": "A crane lift weighs 12 t (tonnes); express the load in pounds for a US rigging chart.",
       "value": 12
     },
-    "shortcut": "Multiply by 2 205 for a quick estimate (exact 2 204.62).",
+    "shortcut": "Multiply by 2 205 for a quick estimate (precise factor 2 204.62).",
     "tableValues": [
       0.5,
       1,
@@ -271,7 +271,7 @@
     "faq": [
       {
         "q": "How many pounds is a metric ton?",
-        "a": "1 t = 2,204.62 lb."
+        "a": "1 t = 2 204.62 lb."
       },
       {
         "q": "Is a metric ton the same as a US ton?",
@@ -307,7 +307,7 @@
       },
       {
         "q": "How many pounds make one tonne?",
-        "a": "2,204.6226 lb."
+        "a": "2 204.622 6 lb."
       }
     ],
     "reviewed": true

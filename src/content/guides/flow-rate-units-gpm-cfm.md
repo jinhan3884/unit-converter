@@ -32,7 +32,7 @@ Ventilation requirements are often given per person or per area; convert the tot
 
 ## The time unit
 
-Mixing per-second, per-minute, and per-hour values is the most common error. A factor of 60 or 3 600 is easy to spot when the result is unreasonable, but a factor of 60 can look plausible for pumps. Always write the time unit explicitly (m³/h, not m³).
+Mixing per-second, per-minute, and per-hour values is the most common error. A factor of 3 600 usually produces an obviously unreasonable result, but a factor of 60 can look plausible for pumps. Always write the time unit explicitly (m³/h, not m³).
 
 ## Volume is not mass
 

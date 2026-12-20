@@ -21,7 +21,7 @@
     "faq": [
       {
         "q": "How many BTU is 1 kWh?",
-        "a": "3412.14 BTU (International Table)."
+        "a": "3 412.14 BTU (International Table)."
       },
       {
         "q": "Is kWh energy or power?",
@@ -87,7 +87,7 @@
       },
       {
         "q": "How many kJ is 2 000 kcal?",
-        "a": "8,368 kJ."
+        "a": "8 368 kJ."
       }
     ],
     "reviewed": true
