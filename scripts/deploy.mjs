@@ -74,11 +74,19 @@ const buildEnv = { ...process.env };
 delete buildEnv.QCONVERT_DRAFT;
 delete buildEnv.QCONVERT_ALLOW_GAPS;
 console.log('deploy: running strict build (npm run build)...');
-const buildRes = spawnSync('npm', ['run', 'build'], {
+let buildCmd = 'npm';
+let buildArgs = ['run', 'build'];
+if (isWindows) {
+  // Launch npm via Node so arguments are never reinterpreted by cmd.exe.
+  const npmCli = path.join(path.dirname(process.execPath), 'node_modules', 'npm', 'bin', 'npm-cli.js');
+  if (!existsSync(npmCli)) fail(`npm CLI not found at ${npmCli}`);
+  buildCmd = process.execPath;
+  buildArgs = [npmCli, 'run', 'build'];
+}
+const buildRes = spawnSync(buildCmd, buildArgs, {
   cwd: root,
   stdio: 'inherit',
   env: buildEnv,
-  shell: isWindows,
 });
 if (buildRes.error) console.error(buildRes.error);
 if (buildRes.status !== 0) {
@@ -152,9 +160,13 @@ if (!yes) {
   }
 }
 
-// 7. Upload with wrangler.
+// 7. Upload with wrangler (local CLI via Node avoids Windows shell argument splitting).
+const wranglerCli = path.join(root, 'node_modules', 'wrangler', 'bin', 'wrangler.js');
+if (!existsSync(wranglerCli)) {
+  fail(`local wrangler CLI not found at ${wranglerCli}; run npm ci first`);
+}
 const deployArgs = [
-  'wrangler',
+  wranglerCli,
   'pages',
   'deploy',
   'dist',
@@ -163,12 +175,11 @@ const deployArgs = [
   `--commit-hash=${commitHash}`,
   `--commit-message=${commitSubject}`,
 ];
-console.log(`deploy: npx ${deployArgs.join(' ')}`);
-const deployRes = spawnSync('npx', deployArgs, {
+console.log(`deploy: npx wrangler ${deployArgs.slice(1).join(' ')}`);
+const deployRes = spawnSync(process.execPath, deployArgs, {
   cwd: root,
   stdio: 'inherit',
   env: buildEnv,
-  shell: isWindows,
 });
 if (deployRes.error) console.error(deployRes.error);
 if (deployRes.status !== 0) {

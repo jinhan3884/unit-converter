@@ -3,6 +3,7 @@ import solid from '@astrojs/solid-js';
 import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
 import { qconvertBuildGate } from './scripts/astro-integration.mjs';
+import rehypeWrapTables from './src/lib/rehype-wrap-tables.mjs';
 
 const SITE_URL = 'https://qconvert.app';
 
@@ -18,6 +19,9 @@ export default defineConfig({
     }),
     qconvertBuildGate(),
   ],
+  markdown: {
+    rehypePlugins: [rehypeWrapTables],
+  },
   build: {
     inlineStylesheets: 'auto',
   },
