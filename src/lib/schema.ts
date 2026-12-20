@@ -87,7 +87,7 @@ export function articleSchema(input: {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: input.headline,
-    author: { '@type': 'Person', name: input.author },
+    author: { '@type': 'Organization', name: input.author },
     datePublished: pub,
     dateModified: mod,
     mainEntityOfPage: absoluteUrl(input.url),

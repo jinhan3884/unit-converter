@@ -1,0 +1,21 @@
+---
+import type { GuideEntry } from '@/lib/guides';
+
+interface Props {
+  heading: string;
+  guides: GuideEntry[];
+}
+const { heading, guides } = Astro.props;
+---
+{guides.length > 0 && (
+  <section class="mt-10">
+    <h2 class="text-lg font-semibold text-slate-900">{heading}</h2>
+    <ul class="mt-3 grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
+      {guides.map((guide) => (
+        <li>
+          <a href={`/guides/${guide.id}/`} class="text-brand-700 hover:underline">{guide.data.title}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

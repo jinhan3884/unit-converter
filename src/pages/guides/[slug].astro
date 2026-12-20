@@ -54,15 +54,16 @@ const breadcrumbs: BreadcrumbItem[] = [
 const publishedIso = data.datePublished.toISOString();
 const modifiedIso = (data.dateModified ?? data.datePublished).toISOString();
 const description = data.description || data.title;
+const authorName = 'Coding-is';
 
 const schemas: unknown[] = [
   breadcrumbSchema(breadcrumbs),
   articleSchema({
     headline: data.title,
     description: data.description,
-    author: data.author,
+    author: authorName,
     datePublished: data.datePublished,
-    dateModified: data.dateModified,
+    dateModified: data.dateModified ?? data.datePublished,
     url: `/guides/${entry.id}/`,
   }),
 ];
@@ -72,10 +73,8 @@ const schemas: unknown[] = [
     <header>
       <h1 class="text-2xl font-bold text-slate-900 sm:text-3xl">{data.title}</h1>
       <p class="mt-2 text-sm text-slate-500">
-        By {data.author} · Published <time datetime={publishedIso}>{publishedIso.slice(0, 10)}</time>
-        {data.dateModified && (
-          <> · Updated <time datetime={modifiedIso}>{modifiedIso.slice(0, 10)}</time></>
-        )}
+        By {authorName} · Published <time datetime={publishedIso}>{publishedIso.slice(0, 10)}</time>
+        {' '}· Updated <time datetime={modifiedIso}>{modifiedIso.slice(0, 10)}</time>
       </p>
     </header>
 

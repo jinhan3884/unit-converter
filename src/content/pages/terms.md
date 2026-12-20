@@ -29,7 +29,7 @@ Linking to any page of QConvert is welcome.
 
 ## 4. Intellectual property
 
-The site's written content, design, and code are owned by the operator of QConvert, except where third-party material is credited. Unit definitions and numerical conversion factors are facts and are not claimed as our property. You may quote short excerpts with a link back to the source page.
+The site's written content, design, and code are owned by Coding-is, except where third-party material is credited. Unit definitions and numerical conversion factors are facts and are not claimed as our property. You may quote short excerpts with a link back to the source page.
 
 ## 5. Third-party content and advertising
 
@@ -37,7 +37,7 @@ The site displays advertising served by Google AdSense and may link to external 
 
 ## 6. Limitation of liability
 
-To the fullest extent permitted by law, the operator of QConvert is not liable for any direct, indirect, incidental, consequential, or special damages arising from your use of the site or from reliance on any result or information on it, including losses resulting from design, construction, manufacturing, medical, financial, or legal decisions.
+To the fullest extent permitted by law, Coding-is is not liable for any direct, indirect, incidental, consequential, or special damages arising from your use of the site or from reliance on any result or information on it, including losses resulting from design, construction, manufacturing, medical, financial, or legal decisions.
 
 ## 7. Changes to these Terms
 

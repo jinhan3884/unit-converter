@@ -7,11 +7,11 @@ reviewed: true
 
 ## Why QConvert exists
 
-QConvert is a unit converter built by a practicing engineer for everyday and engineering work. Most online converters handle centimeters and pounds well, but become unreliable once you need kilonewtons per cubic meter, kgf/cm², ton-force per square meter, or torque in kgf·m — units that still appear daily in geotechnical reports, structural drawings, equipment data sheets, and older design codes. QConvert started as a personal reference for those conversions and grew into a public site.
+QConvert is a unit converter for everyday and engineering work. Most online converters handle centimeters and pounds well, but become unreliable once you need kilonewtons per cubic meter, kgf/cm², ton-force per square meter, or torque in kgf·m — units that still appear daily in geotechnical reports, structural drawings, equipment data sheets, and older design codes. QConvert covers those engineering units alongside everyday ones, with explanations of where each is used.
 
 ## Who is behind it
 
-QConvert is operated by **Coding-is**, a sole proprietorship based in South Korea. The site is maintained by its founder, a geotechnical engineer who works on offshore foundations, including suction bucket foundations for offshore wind, and on ground investigation and monitoring data. Converting between SI, metric-technical (kgf-based), and US customary units is a routine part of that work, especially when Korean, Japanese, European, and American documents are used on the same project.
+QConvert is operated by **Coding-is**, a sole proprietorship based in South Korea. The site covers SI, metric-technical (kgf-based), and US customary units side by side, because all three still appear together when Korean, Japanese, European, and American documents are used on the same project.
 
 ## How we work
 

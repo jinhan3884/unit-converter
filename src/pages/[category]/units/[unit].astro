@@ -2,12 +2,14 @@
 import type { CategoryId } from '@/types/units';
 import { categories, getUnits, getUnit, unitIdToSlug } from '@/data';
 import { getPublishedFeaturedPairs, isUnitPublished } from '@/lib/publish';
+import { getPublishedGuides, guidesForUnit } from '@/lib/guides';
 import { isDraftBuild } from '@/lib/buildMode';
 import { convert, convertTemperature, isTemperatureCategory } from '@/lib/convert';
 import { formatNumber } from '@/lib/format';
 import { breadcrumbSchema, pairUrl, unitUrl, type BreadcrumbItem } from '@/lib/schema';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Converter from '@/components/Converter';
+import GuideLinks from '@/components/GuideLinks.astro';
 
 export function getStaticPaths() {
   const paths: Array<{ params: { category: string; unit: string }; props: { category: CategoryId; unitId: string } }> = [];
@@ -53,6 +55,8 @@ const relatedPairs = getPublishedFeaturedPairs(category)
     label: `${unitMap[p.from].name} to ${unitMap[p.to].name}`,
     href: pairUrl(category, p.from, p.to),
   }));
+
+const relatedGuides = guidesForUnit(await getPublishedGuides(), category, unitId);
 
 const breadcrumbs: BreadcrumbItem[] = [
   { name: 'Home', url: '/' },
@@ -144,6 +148,8 @@ const description = `${unit.name} (${unit.symbol}) unit information, conversions
         </ul>
       </section>
     )}
+
+    <GuideLinks heading="Related guides" guides={relatedGuides} />
 
     {content?.sources && content.sources.length > 0 && (
       <section>

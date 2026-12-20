@@ -1,12 +1,14 @@
 ---
 import { categories, getUnits, unitIdToSlug } from '@/data';
 import { getPublishedFeaturedPairs, isUnitPublished } from '@/lib/publish';
+import { getPublishedGuides, guidesForCategory } from '@/lib/guides';
 import { isDraftBuild } from '@/lib/buildMode';
 import { formatFactor } from '@/lib/format';
 import { breadcrumbSchema, faqPage, unitUrl, type BreadcrumbItem } from '@/lib/schema';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Converter from '@/components/Converter';
 import FAQ from '@/components/FAQ.astro';
+import GuideLinks from '@/components/GuideLinks.astro';
 
 export function getStaticPaths() {
   return categories.map((c) => ({ params: { category: c.slug }, props: { cat: c } }));
@@ -37,6 +39,9 @@ const commonConversionItems = publishedPairs.map((p) => ({
   label: `${unitMap[p.from].name} to ${unitMap[p.to].name}`,
   href: `/${cat.slug}/${unitIdToSlug(cat.id, p.from)}-to-${unitIdToSlug(cat.id, p.to)}/`,
 }));
+
+const publishedGuides = await getPublishedGuides();
+const categoryGuides = guidesForCategory(publishedGuides, cat.slug);
 
 const title = `${cat.name} Converter | Convert ${cat.shortName} Units`;
 const description = cat.description;
@@ -172,6 +177,8 @@ if (content?.reviewed === true && content.faq && content.faq.length > 0) {
         </ul>
       </section>
     )}
+
+    <GuideLinks heading="Guides" guides={categoryGuides} />
 
     <div class="mt-10">
       <h2 class="text-lg font-semibold text-slate-900">Related Categories</h2>

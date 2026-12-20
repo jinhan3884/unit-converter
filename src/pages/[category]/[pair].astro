@@ -3,6 +3,7 @@ import type { CategoryId } from '@/types/units';
 import { getUnits, unitIdToSlug } from '@/data';
 import { featuredPairs, getFeaturedPair } from '@/data/featuredPairs';
 import { getPublishedFeaturedPairs, isPairPublished } from '@/lib/publish';
+import { getPublishedGuides, guidesForPair } from '@/lib/guides';
 import { isDraftBuild } from '@/lib/buildMode';
 import { buildPageContext } from '@/lib/pages';
 import { convert, convertTemperature, isTemperatureCategory } from '@/lib/convert';
@@ -16,6 +17,7 @@ import Formula from '@/components/Formula.astro';
 import HowTo from '@/components/HowTo.astro';
 import RelatedConversions from '@/components/RelatedConversions.astro';
 import FAQ from '@/components/FAQ.astro';
+import GuideLinks from '@/components/GuideLinks.astro';
 
 export function getStaticPaths() {
   const paths: Array<{ params: { category: string; pair: string }; props: { category: CategoryId; fromId: string; toId: string } }> = [];
@@ -86,6 +88,7 @@ const relatedItems = getPublishedFeaturedPairs(category)
   }));
 
 const reversePublished = isPairPublished(category, toId, fromId);
+const relatedGuides = guidesForPair(await getPublishedGuides(), category, fromId, toId);
 
 const title = `${ctx.from.name} to ${ctx.to.name} | Convert ${ctx.from.name} to ${ctx.to.name}`;
 const description = `Free online ${ctx.from.name.toLowerCase()} to ${ctx.to.name.toLowerCase()} converter. ${ctx.answer}`;
@@ -196,6 +199,8 @@ const hr1 = `${fromName} to ${toName} Converter`;
     </section>
 
     <RelatedConversions items={relatedItems} />
+
+    <GuideLinks heading="Related guides" guides={relatedGuides} />
 
     {faqItems.length > 0 && <FAQ items={faqItems} />}
   </article>
